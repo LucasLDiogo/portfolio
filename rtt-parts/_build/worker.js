@@ -1,5 +1,6 @@
 // lldworks-rtt · serve rtt.lldworks.com.br a partir do GitHub (LucasLDiogo/portfolio, branch rtt-site, pasta rtt-parts)
 const RAW = 'https://raw.githubusercontent.com/LucasLDiogo/portfolio/rtt-site';
+const BUST = '2'; // troque para invalidar o cache da borda
 const PAGES = {
   '/': 'index.html', '/index.html': 'index.html',
   '/apresentacao': 'apresentacao.html', '/apresentacao.html': 'apresentacao.html', '/apresentacao-rtt.html': 'apresentacao.html',
@@ -20,13 +21,14 @@ export default {
     if (!src) return Response.redirect(url.origin + '/', 302);
     const ext = src.split('.').pop().toLowerCase();
     const isHtml = ext === 'html';
+    const short = isHtml || ext === 'pdf' || src.endsWith('og-rtt.jpg');
     const h = new Headers();
     const range = req.headers.get('range'); if (range) h.set('range', range);
-    const up = await fetch(src, { headers: h, cf: { cacheEverything: true, cacheTtl: isHtml ? 300 : 3600 } });
+    const up = await fetch(`${src}?v=${BUST}`, { headers: h, cf: { cacheEverything: true, cacheTtl: short ? 300 : 3600 } });
     if (!up.ok && up.status !== 206) return new Response('Não encontrado', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     const out = new Headers();
     out.set('content-type', TYPES[ext] || 'application/octet-stream');
-    out.set('cache-control', isHtml ? 'public, max-age=300' : 'public, max-age=86400');
+    out.set('cache-control', short ? 'public, max-age=300' : 'public, max-age=86400');
     out.set('x-content-type-options', 'nosniff');
     out.set('referrer-policy', 'strict-origin-when-cross-origin');
     out.set('x-frame-options', 'SAMEORIGIN');
