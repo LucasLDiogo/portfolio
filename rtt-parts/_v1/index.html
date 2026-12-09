@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas L. Diogo · Transportes</title>
+<meta name="claude:search" content="Currículo e portfólio on-line de um profissional de logística e transporte, com aderência a uma vaga de coordenação de transportes, cases de inteligência de frete, auditoria de CT-e por XML, estudos de viabilidade e plano de 90 dias. Fundo branco e faixas azul-cobalto, foto realista de torre de controle, simulador de auditoria de frete e apresentação da empresa em janela sobreposta. Também chamado de CV on-line, página pessoal ou portfólio profissional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executiva e concreta, como um relatório de resultados de operação.
+   IDEA: um painel de torre de controle de transportes, onde cada requisito da vaga vira um controle já entregue.
+   PICTURE: foto real de torre de controle num quadro 3D inclinado, com etiquetas dos controles que ele monta.
+   COLOUR and TYPE: azul-cobalto #1739a6 dominante (marca LLD), branco e aço #eef2fa apoio, azul-céu #29b6f6 acento; Montserrat + Inter + IBM Plex Mono para valores.
+   LAYOUT: faixa cobalto no topo, tabela de aderência, cases com foto, simulador, plano 30-60-90, trajetória. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--bg2:light-dark(#eef2fa,#101a2e);--ink:light-dark(#0e1a33,#e8eefb);--mut:light-dark(#4a5873,#a9b6cf);--co:#1739a6;--co2:#0f2a80;--sky:#29b6f6;--line:light-dark(#d6deee,#24324d);--card:light-dark(#ffffff,#121d33);--ok:light-dark(#0f7a4a,#5fd39a);--bad:light-dark(#b42318,#ff8a80);--kc:light-dark(#1739a6,#9fdcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mut)}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:Montserrat,sans-serif;font-weight:800;white-space:nowrap}
+.logo b{color:var(--sky)}
+.links{display:flex;gap:18px;overflow-x:auto;margin-left:auto;font-size:14px;font-weight:500}
+.links a{text-decoration:none;white-space:nowrap;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.hero{background:linear-gradient(135deg,var(--co2),var(--co) 60%,#1f56d8);color:#fff;padding:clamp(40px,6vw,90px) max(5vw,16px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#d7e2ff}
+.role{font-weight:600;color:#9fdcff;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.p{background:#fff;color:var(--co2)}
+.btn.s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.stage{perspective:1200px}
+.frame{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;transform:rotateY(-12deg) rotateX(4deg);box-shadow:30px 40px 80px rgba(0,0,0,.45);background:#0f2a80 center/cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.stage:hover .frame{transform:rotateY(-4deg) rotateX(1deg)}
+.chip{position:absolute;background:rgba(10,24,60,.84);border:1px solid rgba(159,220,255,.45);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;backdrop-filter:blur(6px);white-space:nowrap}
+.chip i{font-style:normal;color:#9fdcff;font-family:"IBM Plex Mono",monospace;font-weight:500;display:block;font-size:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th{text-align:left;font-family:Montserrat,sans-serif;font-size:14px;color:var(--mut);padding:10px 12px;border-bottom:2px solid var(--co)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;width:24%}
+td .k{display:inline-block;font-size:12px;font-weight:600;color:var(--kc);background:color-mix(in srgb,var(--co) 12%,transparent);border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin-top:34px}
+.case.r{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.case.r .ph{order:2}
+.ph{border-radius:18px;background:#0f2a80 center/cover;min-height:340px;position:relative;overflow:hidden}
+.ph span{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;opacity:.85}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:10px}
+.box ul{margin:0;padding-left:20px;color:var(--mut)}
+.box li{margin-bottom:6px}
+.res{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:stretch}
+.sim label{display:grid;grid-template-columns:1fr 140px;align-items:center;gap:10px;font-size:15px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.sim input{font:16px "IBM Plex Mono",monospace;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;text-align:right;min-height:44px}
+.ln{display:flex;justify-content:space-between;gap:14px;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ln b{font-family:"IBM Plex Mono",monospace;font-weight:500;white-space:nowrap}
+.ln.t{font-weight:700}
+.verdict{margin-top:auto;border-radius:14px;padding:18px;font-weight:600;font-size:16px}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.verdict .big{font-family:Montserrat,sans-serif;font-size:clamp(26px,3vw,36px);font-weight:800;display:block;white-space:nowrap}
+.small{font-size:13px;color:var(--mut)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;align-items:stretch}
+.plan h3 span{display:block;font-size:14px;color:var(--kc);font-weight:700;margin-bottom:6px}
+.tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px;align-items:stretch}
+.tr .box{border-top:4px solid var(--co)}
+.when{font-size:13px;color:var(--mut);font-weight:600}
+.fill{color:var(--bad);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+dialog{width:min(1200px,96vw);height:min(760px,90vh);padding:0;border:0;border-radius:18px;overflow:hidden;background:#082a1f;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,12,30,.72);backdrop-filter:blur(4px)}
+.mbar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 18px;background:#0c3a2b;color:#eef3ee;font-weight:600;font-size:15px}
+.mbar a,.mbar button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(238,243,238,.3);background:transparent;color:#eef3ee;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.mbar a{margin-left:auto}
+dialog iframe{width:100%;height:calc(100% - 56px);border:0;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi{border-top:2px solid rgba(159,220,255,.5);padding-top:10px}
+.kpi b{display:block;font-family:Montserrat,sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:800;white-space:nowrap}
+.kpi span{font-size:13px;color:#d7e2ff}
+.prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;align-items:stretch}
+.prod a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--co);color:#fff;font-weight:600;text-decoration:none;align-self:flex-start;margin-top:auto}
+.rech{margin-top:18px;border-left:4px solid var(--sky)}
+.tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.prod{grid-template-columns:minmax(0,1fr)}.hero .in,.case,.case.r,.sim{grid-template-columns:minmax(0,1fr)}.case.r .ph{order:0}.plan,.skills{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{transform:none}.ph{min-height:220px}}
+@media(max-width:600px){.links{display:none}.tr{grid-template-columns:minmax(0,1fr)}.sim label{grid-template-columns:1fr 120px}.chip{display:none}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600;font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame,.stage:hover .frame{transition:none;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">Lucas L. Diogo <b>·</b> LLD</div>
+  <nav class="links"><a href="#vaga">Para a vaga</a><a href="#cases">Cases</a><a href="#simulador">Auditoria</a><a href="#produtos">Produtos</a><a href="#plano">Plano 90 dias</a><a href="#trajetoria">Trajetória</a></nav>
+</div></header>
+
+<section class="hero">
+  <div class="in">
+    <div class="rv">
+      <div class="role">Logística, transporte e inteligência de dados</div>
+      <h1>Transporte com custo auditado e decisão por dado</h1>
+      <p class="lead">Transformo desafios logísticos em soluções inteligentes que reduzem custos, automatizam processos e geram resultados mensuráveis. Esta página mostra o que eu já entrego e como levo isso para a logística da RTT Parts.</p>
+      <div class="btns">
+        <button class="btn p" id="openDeck" type="button">Ver apresentação da RTT Parts</button>
+        <a class="btn s" href="apresentacao-rtt.html" target="_blank" rel="noopener">Abrir em nova aba</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>6+ anos</b><span>na operação de transporte</span></div>
+        <div class="kpi"><b>300 mil+</b><span>CT-e analisados</span></div>
+        <div class="kpi"><b>200+</b><span>transportadoras gerenciadas</span></div>
+        <div class="kpi"><b>R$ 1 mi+</b><span>por mês em contratos de frete negociados</span></div>
+      </div>
+    </div>
+    <div class="stage rv">
+      <div class="frame" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/961As8mzj1oRTIFjJNisp/WnkEiI0aOSPUwdUl7Z8ku.jpg')">
+        <div class="chip" style="left:5%;top:8%"><i>auditoria</i>CT-e x tabela negociada</div>
+        <div class="chip" style="right:5%;top:32%"><i>malha</i>Custo por rota e por CD</div>
+        <div class="chip" style="left:8%;bottom:10%"><i>serviço</i>SLA por transportadora</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vaga">
+  <div class="in">
+    <h2>Cada item da vaga, com o que eu já fiz</h2>
+    <p class="lead">A vaga pede quem lidere transportes numa malha multi-CD. Abaixo, o que já construí e como aplico na RTT.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>O que a vaga pede</th><th>Onde eu já fiz</th><th>Como entrego na RTT</th></tr></thead>
+      <tbody id="fit"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="cases">
+  <div class="in">
+    <h2>Três entregas que mostram o método</h2>
+    <p class="lead">Dado primeiro, decisão depois. Cada indicador nasce do documento fiscal ou da operação.</p>
+
+    <div class="case rv">
+      <div class="ph" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/amVWRxakpptJAjYx2MFW3/HU9koO07wLxOrp2LCiYeH.jpg')"><span>Foto ilustrativa</span></div>
+      <div class="box">
+        <div class="tags"><span>XML de CT-e</span><span>Power BI</span><span>Mapa interativo</span></div>
+        <h3>Indicador de frete por XML de CT-e e o BE8 GeoFlow Intelligence</h3>
+        <p>Criei um mecanismo que lê os XML dos CT-e, normaliza origem, destino e transportadora e transforma a base fiscal em indicador de frete.</p>
+        <ul>
+          <li>Base histórica de CT-e da operação multiplanta da Be8 em modelo estrela no Power BI</li>
+          <li>De/Para de cidades, clientes e transportadoras, curva ABC e benchmark de custo por rota</li>
+          <li>Oportunidades de economia quantificadas por rota e por transportadora</li>
+          <li>BE8 GeoFlow Intelligence: mapa interativo de volume e custo por região e rota</li>
+        </ul>
+        <div class="res">Na RTT: a mesma base vira auditoria automática antes do pagamento e base de custo para cada BID.</div>
+      </div>
+    </div>
+
+    <div class="case r rv">
+      <div class="ph" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/YqbeI4twWR571TyfCVrnc/0hZvVNszm86qCPF2xpbLU.jpg')"><span>Foto ilustrativa</span></div>
+      <div class="box">
+        <div class="tags"><span>Novos negócios</span><span>Multimodal</span><span>Business case</span></div>
+        <h3>Viabilidade de novos negócios com inteligência</h3>
+        <p>Na Be8 sou responsável por novos negócios e estudos de viabilidade logística. Cada estudo compara modais, custo por rota e risco antes da decisão.</p>
+        <ul>
+          <li>Cabotagem Sul → Nordeste: rota até Suape (PE) como alternativa ao rodoviário de longa distância</li>
+          <li>Rotas do farelo de Passo Fundo ao Porto do Rio Grande: hidrovia pela Lagoa dos Patos, ferrovia via Santa Maria e rodovia, com visita técnica a terminais do porto</li>
+          <li>Business case de uma Torre de Controle com TMS e YMS, com Opex, savings e premissas, e visita de benchmark a outra torre de controle</li>
+        </ul>
+        <div class="res">Na RTT: escolha de modal e desenho da malha entre CDs e filiais com o mesmo rigor de um estudo de viabilidade.</div>
+      </div>
+    </div>
+
+    <div class="case rv">
+      <div class="ph" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/0rUT6gzok232a9tHeD7iP/UbuCki7cgCLhDHOWxDOWo.jpg')"><span>Foto ilustrativa</span></div>
+      <div class="box">
+        <div class="tags"><span>Pátio e docas</span><span>Apps próprios</span><span>Agendamento</span></div>
+        <h3>Pátio, docas e agendamento sob controle</h3>
+        <p>Construo as ferramentas que a operação usa no dia a dia, sem esperar um projeto grande de TI.</p>
+        <ul>
+          <li>App Visão Docas para o CD 107 do Stok Center, usado na operação real de docas</li>
+          <li>Painel de pátio em Power BI integrando sistemas de agendamento e portaria</li>
+          <li>Monitor de agendamento do contrato ao pedido, com integração ao SAP em desenho</li>
+        </ul>
+        <div class="res">Na RTT: coletas de fornecedores programadas com Compras, janelas de doca e status de carga em tempo real.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="simulador">
+  <div class="in">
+    <h2>Como funciona a auditoria de um CT-e</h2>
+    <p class="lead">O mecanismo lê o XML, recalcula o frete pela tabela negociada e só libera o pagamento se bater. Mude os valores para ver.</p>
+    <div class="sim">
+      <div class="box">
+        <h3>Tabela negociada e carga</h3>
+        <label for="peso">Peso taxado (kg)<input id="peso" type="number" inputmode="decimal" value="1850"></label>
+        <label for="rkg">Frete peso (R$/kg)<input id="rkg" type="number" inputmode="decimal" step="0.01" value="0.42"></label>
+        <label for="nf">Valor da NF (R$)<input id="nf" type="number" inputmode="decimal" value="48000"></label>
+        <label for="adv">Ad valorem (%)<input id="adv" type="number" inputmode="decimal" step="0.01" value="0.30"></label>
+        <label for="gris">GRIS (%)<input id="gris" type="number" inputmode="decimal" step="0.01" value="0.20"></label>
+        <label for="ped">Pedágio (R$ por 100 kg)<input id="ped" type="number" inputmode="decimal" step="0.01" value="4.50"></label>
+        <label for="tde">TDE (R$)<input id="tde" type="number" inputmode="decimal" step="0.01" value="0"></label>
+        <label for="cte">Cobrado no CT-e (R$)<input id="cte" type="number" inputmode="decimal" step="0.01" value="1140.00"></label>
+        <p class="small" style="margin-top:10px">Exemplo ilustrativo com valores fictícios.</p>
+      </div>
+      <div class="box">
+        <h3>Recalculado pela tabela</h3>
+        <div id="lines"></div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="produtos">
+  <div class="in">
+    <h2>Produtos entregues e no ar</h2>
+    <p class="lead">Ferramentas que eu construí e que já estão publicadas.</p>
+    <div class="prod">
+      <div class="box rv">
+        <div class="tags"><span>Entregue à Be8</span><span>No ar</span></div>
+        <h3>NewsReader Be8: painel de notícias do agro</h3>
+        <p>Leitor que reúne as notícias do setor numa página só: biodiesel, agronegócio, regulação, logística, câmbio e clima, com busca, filtro por fonte e tema e marcação de lido.</p>
+        <p>Na RTT: o mesmo motor pode acompanhar safra, frete, combustível e o mercado de máquinas que a empresa atende.</p>
+        <a class="go" href="https://newreader.lldworks.com.br" target="_blank" rel="noopener">Abrir o NewsReader</a>
+      </div>
+      <div class="box rv">
+        <div class="tags"><span>LLD Intelligence</span><span>No ar</span></div>
+        <h3>Página profissional da LLD Intelligence</h3>
+        <p>Meu site de soluções em logística, transporte e tecnologia, com a trajetória completa, os módulos que desenvolvo e os canais de contato.</p>
+        <p>Na RTT: a mesma capacidade de colocar uma ferramenta no ar em dias, sem depender de um projeto grande de TI.</p>
+        <a class="go" href="https://lucasldiogo.lldworks.com.br" target="_blank" rel="noopener">Abrir meu site</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="plano">
+  <div class="in">
+    <h2>Plano para os primeiros 90 dias</h2>
+    <div class="plan">
+      <div class="box rv"><h3><span>Dias 1 a 30</span>Enxergar a malha</h3><ul><li>Mapear fluxos entre CDs, filiais e clientes B2B e B2C</li><li>Montar a base de CT-e e faturas por empresa, CD e modal</li><li>Conhecer transportadoras, a Portolog em Navegantes e o time</li><li>Definir papéis e a rotina da equipe de transportes</li></ul><div class="res">Linha de base de custo e serviço</div></div>
+      <div class="box rv"><h3><span>Dias 31 a 60</span>Auditar e negociar</h3><ul><li>Ligar a auditoria de CT-e contra tabela antes do pagamento</li><li>Painel de SLA por transportadora, atrasos e reentregas</li><li>Preparar o primeiro BID com custo real por rota</li><li>Controle de canhotos e comprovantes</li></ul><div class="res">Cobrança indevida barrada na origem</div></div>
+      <div class="box rv"><h3><span>Dias 61 a 90</span>Otimizar e orçar</h3><ul><li>Estudo de consolidação de cargas e ocupação de veículos</li><li>Revisão de modal nas rotas de maior custo</li><li>Orçamento anual de fretes por empresa, CD e modal</li><li>Alerta de desvio de prazo para Comercial e CDs</li></ul><div class="res">Orçamento e malha com decisão por dado</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trajetoria">
+  <div class="in">
+    <h2>Trajetória</h2>
+    <p class="lead">Seis anos no transporte, passando por cinco segmentos.</p>
+    <div class="tr">
+      <div class="box rv"><div class="when">2020</div><h3>Indústria em Santa Catarina</h3><p>Início no transporte: inbound, outbound, negociação spot e de tabelas e auditoria de custos.</p></div>
+      <div class="box rv"><div class="when">2022</div><h3>Distribuição multicanal</h3><p>Mais de 200 transportadoras e contratos de frete acima de R$ 1 milhão por mês.</p></div>
+      <div class="box rv"><div class="when">2023</div><h3>E-commerce de alto volume</h3><p>Auditoria de fretes em escala, performance de transportadoras, malha e rotas, com mais de 200 mil entregas por mês.</p></div>
+      <div class="box rv"><div class="when">2024</div><h3>Comercial Zaffari · Stok Center, CD 107</h3><p>Analista e depois Coordenador de Logística. App de gestão de docas e Key User no projeto de automação com sorter.</p></div>
+      <div class="box rv"><div class="when">2026 até hoje</div><h3>Be8 · Passo Fundo (RS)</h3><p>Analista de Logística em performance e responsável por novos negócios e estudos de viabilidade numa operação multiplanta de bioenergia.</p></div>
+      <div class="box rv"><div class="when">Hoje também</div><h3>LLD Intelligence</h3><p>Marca própria de soluções em logística, dados e automação: dashboards, business cases e apps para operações.</p></div>
+    </div>
+    <div class="box rech rv"><h3>RECH, hoje RTT Parts</h3><p>Já trabalhei na casa e conheço a cultura por dentro. Foi lá que comecei a formar gente: um jovem aprendiz da época me acompanhou nas empresas seguintes. <span class="fill">Cargo e período a confirmar.</span></p></div>
+    <div class="skills">
+      <div class="box rv"><h3>Transporte</h3><div class="tags"><span>Tabelas de frete</span><span>TDE, TDA, GRIS, ad valorem</span><span>Auditoria de CT-e</span><span>BID</span><span>Malha e modal</span><span>Cabotagem</span><span>SLA</span></div></div>
+      <div class="box rv"><h3>Dados e tecnologia</h3><div class="tags"><span>Key User SAP</span><span>Power BI e DAX</span><span>Python e pandas</span><span>XML fiscal</span><span>OCR</span><span>Dashboards HTML</span><span>Firebase</span><span>IA aplicada</span></div></div>
+      <div class="box rv"><h3>Gestão</h3><div class="tags"><span>Coordenação de CD</span><span>Business case e EVTE</span><span>Pátio e docas</span><span>Automação com sorter</span><span>Formação de pessoas</span><span>Apresentação à diretoria</span></div></div>
+    </div>
+    <div class="box rv" style="margin-top:18px"><h3>Formação</h3><p class="fill">A preencher: curso superior, instituição e ano.</p></div>
+  </div>
+</section>
+
+<footer><div class="in">Lucas L. Diogo · <a href="https://www.linkedin.com/in/lucasldiogo" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://lucasldiogo.lldworks.com.br" target="_blank" rel="noopener">lucasldiogo.lldworks.com.br</a> · Fotos ilustrativas geradas com IA no Gamma · Desenvolvido por Lucas L. Diogo, 2026.</div></footer>
+
+<dialog id="dlg" aria-label="Apresentação RTT Parts">
+  <div class="mbar">Apresentação RTT Parts<a href="apresentacao-rtt.html" target="_blank" rel="noopener">Abrir em nova aba</a><button id="closeDeck" type="button">Fechar</button></div>
+  <iframe id="frm" title="Apresentação RTT Parts"></iframe>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const fit=[
+ ['Auditar CT-es e faturas contra a tabela','Mecanismo de indicador de frete que lê o XML do CT-e, com mais de 300 mil CT-e analisados, e auditoria de fretes em escala no e-commerce','Recalcular cada CT-e pela tabela (frete peso, TDE, TDA, pedágio, GRIS, ad valorem) e segurar o pagamento quando houver divergência'],
+ ['BIDs e negociação de tabelas de frete','Negociação spot e de tabelas desde 2020, BID com mais de 200 transportadoras e contratos acima de R$ 1 milhão por mês','BID com custo real por rota, cenário por transportadora e reajuste negociado com dado na mesa'],
+ ['Orçamento anual por empresa, CD e modal','Business case com Opex, savings e premissas para a Torre de Controle','Orçamento a partir do histórico de CT-e e acompanhamento mensal de real contra orçado'],
+ ['Malha entre CDs e filiais, consolidação e modal','Estudos de viabilidade de cabotagem e de rotas hidroviária e ferroviária','Desenho da malha CD a filial, consolidação de cargas e revisão de modal, incluindo Navegantes'],
+ ['Nível de serviço, status de cargas e canhotos','Torre de Controle com TMS e YMS e gestão de pátio e docas','Painel de SLA por transportadora, alertas de atraso para Comercial e CDs e controle de canhotos'],
+ ['Homologar e desenvolver transportadoras','Performance de transportadoras, malha e rotas no e-commerce, com mais de 200 mil entregas por mês no B2C','Nota de cada transportadora com custo, prazo, avarias e reentregas, revisada com cada parceiro'],
+ ['Liderar a equipe de transportes','Coordenador da operação de transporte no CD 107 do Stok Center e Key User no projeto de automação com sorter','Papéis claros, rotina semanal de indicadores e desenvolvimento de cada pessoa'],
+ ['Abertura a novas tecnologias','Key User SAP nos processos de transporte, apps próprios de docas e agendamento, mapa de frete e automações com IA','Automatizar o que é repetitivo para o time cuidar do que exige decisão']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('fit').innerHTML=fit.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="k">Já fiz</span><br>${esc(r[1])}</td><td><span class="k">Na RTT</span><br>${esc(r[2])}</td></tr>`).join('');
+
+const ids=['peso','rkg','nf','adv','gris','ped','tde','cte'];
+const v=id=>{const x=parseFloat(document.getElementById(id).value);return isFinite(x)?x:0};
+const brl=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const calc=()=>{
+ const peso=v('peso'),fp=peso*v('rkg'),adv=v('nf')*v('adv')/100,gris=v('nf')*v('gris')/100,ped=Math.ceil(peso/100)*v('ped'),tde=v('tde');
+ const tot=fp+adv+gris+ped+tde,cob=v('cte'),dif=cob-tot;
+ const rows=[['Frete peso',fp],['Ad valorem',adv],['GRIS',gris],['Pedágio',ped],['TDE',tde]];
+ document.getElementById('lines').innerHTML=rows.map(r=>`<div class="ln"><span>${r[0]}</span><b>${brl(r[1])}</b></div>`).join('')+`<div class="ln t"><span>Total pela tabela</span><b>${brl(tot)}</b></div><div class="ln t"><span>Cobrado no CT-e</span><b>${brl(cob)}</b></div>`;
+ const el=document.getElementById('verdict');
+ if(Math.abs(dif)<=0.5){el.className='verdict ok';el.innerHTML='<span class="big">Liberado</span>O CT-e bate com a tabela negociada.'}
+ else if(dif>0){el.className='verdict bad';el.innerHTML=`<span class="big">${brl(dif)} a mais</span>Pagamento retido e divergência enviada à transportadora (${tot>0?(dif/tot*100).toLocaleString('pt-BR',{maximumFractionDigits:1}):'—'}% acima da tabela).`}
+ else{el.className='verdict ok';el.innerHTML=`<span class="big">${brl(-dif)} abaixo</span>Cobrado abaixo da tabela: vale conferir se falta algum componente.`}
+};
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+
+const dlg=document.getElementById('dlg'),frm=document.getElementById('frm');
+document.getElementById('openDeck').addEventListener('click',()=>{if(!frm.getAttribute('src'))frm.setAttribute('src','apresentacao-rtt.html');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+document.getElementById('closeDeck').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.hero .rv',{y:40,opacity:0,duration:1,stagger:.15,ease:'power3.out'});
+ gsap.utils.toArray('.band .rv').forEach(el=>gsap.from(el,{y:40,opacity:0,rotationX:-10,transformPerspective:900,duration:.8,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ gsap.from('#fit tr',{x:-20,opacity:0,duration:.5,stagger:.06,scrollTrigger:{trigger:'#fit',start:'top 85%',once:true}});
+}
+}
+</script>
+</body>
+</html>

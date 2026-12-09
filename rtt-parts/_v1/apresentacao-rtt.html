@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTT Parts em movimento</title>
+<meta name="claude:search" content="Apresentação em slides sobre o grupo RTT Parts, união de Rech, Telmac e Tractor Parts, com história, linha do tempo, números, mapa de CDs e cultura. Fundo verde profundo com destaques em amarelo, fotos realistas de armazém, campo, rodovia e porto, engrenagem 3D animada. Também chamada de deck institucional ou apresentação de empresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;100,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: industrial, direta, confiante, como um catálogo técnico de peças pesadas.
+   IDEA: a engrenagem que move o mundo; linha verde (agrícola) e linha amarela (pesada).
+   PICTURE: engrenagem 3D girando devagar sobre foto real de CD; mapa da malha com CDs.
+   COLOUR and TYPE: verde profundo #0c3a2b dominante, aço claro #e9efe9 apoio, amarelo #f3c623 acento; Archivo larga + Inter.
+   LAYOUT: slides de tela cheia com encaixe vertical, cards que ocupam toda a altura, foto sangrando até a borda. */
+:root{color-scheme:dark;--bg:#0c3a2b;--bg2:#082a1f;--ink:#eef3ee;--mut:#b7c8bd;--acc:#f3c623;--line:rgba(238,243,238,.16);--card:rgba(8,42,31,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg2);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+#deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{position:relative;min-height:100svh;scroll-snap-align:start;padding:clamp(56px,7vh,90px) max(5vw,18px) clamp(40px,6vh,70px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--bg)}
+.slide.alt{background:var(--bg2)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,42,31,.96) 0%,rgba(8,42,31,.82) 42%,rgba(8,42,31,.35) 100%)}
+.in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,92px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;margin-bottom:.5em}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--mut)}
+.y{color:var(--acc)}
+.kick{font-weight:600;color:var(--acc);margin-bottom:14px;font-size:15px}
+.grid{display:grid;gap:18px;align-items:stretch}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:10px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card:hover{transform:perspective(900px) rotateX(3deg) rotateY(-4deg) translateZ(10px);border-color:rgba(243,198,35,.55)}
+.card .big{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(34px,4vw,54px);color:var(--acc);line-height:1}
+.card .tag{font-size:15px;color:var(--mut)}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}
+.card .foot{margin-top:auto;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+.tall{min-height:clamp(260px,46vh,440px)}
+#gear{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:min(58vw,720px);height:min(58vw,720px);z-index:1;pointer-events:none}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;background:rgba(8,42,31,.6)}
+.by{font-size:14px;color:var(--mut)}
+.tl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;position:relative;margin-top:30px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:linear-gradient(90deg,var(--acc),#6fbf8f)}
+.ev{position:relative;padding-top:56px;display:flex;flex-direction:column;min-height:clamp(200px,36vh,320px)}
+.ev::before{content:"";position:absolute;top:26px;left:0;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.ev b{font-family:Archivo,sans-serif;font-stretch:112%;font-size:24px;color:var(--acc);margin-bottom:8px}
+.ev span{font-size:14px;color:var(--mut);line-height:1.4}
+.ev .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;flex:1}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.fig{position:relative;min-height:420px;height:calc(100% - 34px);background:radial-gradient(circle at 40% 40%,rgba(111,191,143,.12),transparent 65%);border:1px solid var(--line);border-radius:16px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:2.6em 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;flex:1}
+.row i{font-style:normal;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;color:var(--acc)}
+.row small{color:var(--mut);display:block;font-size:14px}
+.val{font-family:Archivo,sans-serif;font-stretch:112%;font-size:clamp(18px,1.8vw,22px);font-weight:700;line-height:1.2}
+.vals .card{min-height:clamp(110px,18vh,170px);justify-content:center}
+.nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:20}
+.nav button{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer;opacity:.55}
+.nav button.on{background:var(--acc);border-color:var(--acc);opacity:1}
+.ctl{position:fixed;left:16px;bottom:14px;z-index:20;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.ctl button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(8,42,31,.85);color:var(--ink);font-size:18px;cursor:pointer}
+.ctl button:focus-visible,.nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.src{font-size:15px;color:var(--mut);padding-left:18px}
+.src li{margin-bottom:8px}
+.src a{color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.tl::before{display:none}.ev{min-height:0}.mapwrap{grid-template-columns:minmax(0,1fr)}.fig{height:auto}#gear{opacity:.35}}
+@media(max-width:640px){.g3,.g2,.g4{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.tall{min-height:0}#deck{scroll-snap-type:none}.fig{min-height:340px}}
+@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main id="deck">
+
+<section class="slide" id="s-capa">
+  <div class="photo" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/ggQc17NvgV2jbzRu8vy4A/NTQ5hdLRBIsXKhfDA_LsM.jpg')"></div>
+  <canvas id="gear" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="kick">Peças para máquinas pesadas, agrícolas e industriais</div>
+    <h1>RTT Parts:<br><span class="y">a engrenagem</span><br>que move o mundo</h1>
+    <div class="brands"><span class="pill">Rech</span><span class="pill">Telmac</span><span class="pill">Tractor Parts</span></div>
+    <p class="lead">História, estrutura e malha do grupo, reunidas a partir de fontes públicas da própria empresa e da imprensa do setor.</p>
+    <p class="by">Apresentação preparada por Lucas L. Diogo · dezembro de 2026</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quem">
+  <div class="in">
+    <div class="kick">Quem é a RTT Parts</div>
+    <h2>Três especialistas, uma só plataforma de reposição</h2>
+    <p class="lead">A RTT Parts nasce da união de três empresas com décadas de estrada no mercado de reposição de máquinas.</p>
+    <div class="grid g3" style="margin-top:22px">
+      <article class="card tall rv">
+        <div class="big">1994</div><h3>Rech</h3>
+        <p class="tag">Fundada em Sinop (MT) por Gilberto Rech. Sede corporativa em Itajaí (SC).</p>
+        <ul><li>Linha amarela e linha agrícola</li><li>Motores e tratores</li><li>Lojas próprias, franquias e e-commerce</li></ul>
+        <div class="foot">Atende Caterpillar, John Deere, JCB, Case, New Holland, Hyundai e Volvo</div>
+      </article>
+      <article class="card tall rv">
+        <div class="big">1985</div><h3>Telmac</h3>
+        <p class="tag">Fundada em Ribeirão Preto (SP), com mais de 35 anos de atuação.</p>
+        <ul><li>Abastece indústrias, lojas e montadoras</li><li>Peças agrícolas, rolamentos e componentes industriais</li><li>Foco em confiabilidade e atendimento</li></ul>
+        <div class="foot">Incorporada ao grupo em 2022</div>
+      </article>
+      <article class="card tall rv">
+        <div class="big">1987</div><h3>Tractor Parts</h3>
+        <p class="tag">Reposição para máquinas agrícolas, caminhões e utilitários.</p>
+        <ul><li>Mais de 600 itens da marca própria JR&amp;S</li><li>Tratores pequenos e médios e implementos</li><li>Parcerias com grandes indústrias</li></ul>
+        <div class="foot">Adquirida em 2022</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-linha">
+  <div class="in">
+    <div class="kick">Linha do tempo</div>
+    <h2>De uma loja em Sinop a um grupo nacional</h2>
+    <div class="tl">
+      <div class="ev rv"><b>1985</b><div class="box"><span>Telmac nasce em Ribeirão Preto (SP)</span></div></div>
+      <div class="ev rv"><b>1987</b><div class="box"><span>Tractor Parts começa na reposição agrícola</span></div></div>
+      <div class="ev rv"><b>1994</b><div class="box"><span>Rech Tratores é fundada em Sinop (MT)</span></div></div>
+      <div class="ev rv"><b>2008</b><div class="box"><span>Nasce a Rech Agrícola, focada na linha verde</span></div></div>
+      <div class="ev rv"><b>2018</b><div class="box"><span>Aqua Capital, fundo de agronegócio, entra no negócio</span></div></div>
+      <div class="ev rv"><b>2020</b><div class="box"><span>Verde Agrícola entra na plataforma</span></div></div>
+      <div class="ev rv"><b>2021</b><div class="box"><span>Rech Tratores volta ao grupo e surge uma só Rech, com nova marca</span></div></div>
+      <div class="ev rv"><b>2022</b><div class="box"><span>Tractor Parts e Telmac chegam; CD de Hidrolândia (GO) e 1º caminhão 100% elétrico</span></div></div>
+      <div class="ev rv"><b>Hoje</b><div class="box"><span>Rech, Telmac e Tractor Parts unidas como RTT Parts</span></div></div>
+    </div>
+    <p class="note">A fundação da Rech Agrícola aparece como 2008 no relatório de sustentabilidade e como 2011 em um post do blog da Rech; aqui vale o relatório.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-numeros">
+  <div class="photo" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/gNwvXHfWWIl6rief4BdXe/fTDVKcObvRMjR2NTAQ45e.jpg')"></div>
+  <div class="in">
+    <div class="kick">Escala, segundo o Relatório de Sustentabilidade 2022</div>
+    <h2>Uma operação do tamanho do agro brasileiro</h2>
+    <div class="grid g4" style="margin-top:22px">
+      <div class="card tall rv"><div class="big"><span class="ct" data-to="57">57</span></div><h3>lojas</h3><p class="tag">39 próprias e 18 franquias, em 18 estados</p><div class="foot">Eram 25 lojas na consolidação de 2021</div></div>
+      <div class="card tall rv"><div class="big"><span class="ct" data-to="4">4</span> CDs</div><h3>centros de distribuição</h3><p class="tag">Primavera do Leste (MT), Hidrolândia (GO), Itajaí (SC) e Navegantes (SC)</p><div class="foot">Hidrolândia começou a operar em 2022</div></div>
+      <div class="card tall rv"><div class="big">R$ <span class="ct" data-to="897">897</span> mi</div><h3>receita líquida em 2022</h3><p class="tag">Alta de 60,5% sobre os R$ 559 mi de 2021, já com a Tractor Parts</p><div class="foot">Dados financeiros do relatório</div></div>
+      <div class="card tall rv"><div class="big"><span class="ct" data-to="1013">1.013</span></div><h3>colaboradores diretos</h3><p class="tag">Mais de 64 milhões de peças em estoque no total</p><div class="foot">Posição de 2022</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-malha">
+  <div class="in">
+    <div class="kick">Malha e presença</div>
+    <h2>CDs nos polos do agro e no litoral catarinense</h2>
+    <div class="mapwrap">
+      <div>
+        <div class="fig"><svg id="map" viewBox="0 0 420 420" role="img" aria-label="Mapa do Brasil com CDs e unidades citadas"></svg></div>
+        <div class="legend"><span><i class="dot" style="background:#f3c623"></i>CD</span><span><i class="dot" style="background:#6fbf8f"></i>Unidade citada no site ou na imprensa</span><span><i class="dot" style="background:#eef3ee"></i>Origem das marcas</span></div>
+      </div>
+      <div class="list">
+        <div class="row rv"><i>CD</i><div>Itajaí e Navegantes (SC)<small>Sede corporativa em Itajaí. Navegantes é onde a vaga cita os embarques com a Portolog.</small></div></div>
+        <div class="row rv"><i>CD</i><div>Primavera do Leste (MT)<small>No coração da soja e do algodão de Mato Grosso</small></div></div>
+        <div class="row rv"><i>CD</i><div>Hidrolândia (GO)<small>Megaestrutura aberta em 2022, ponto de partida do caminhão elétrico</small></div></div>
+        <div class="row rv"><i>RS</i><div>Horizontina<small>Centro de vendas remotas e relacionamento para todo o país, prédio de 3.000 m²</small></div></div>
+        <div class="row rv"><i>+</i><div>Lojas citadas<small>Diamantino (MT), Uruçuí (PI) e Aparecida de Goiânia (GO) no site; em 2021 a Rech Tratores listava Sinop, Várzea Grande, Porto Alegre, Porto Velho, Rio Branco, Altamira, Recife, Goiânia e Luís Eduardo Magalhães</small></div></div>
+      </div>
+    </div>
+    <p class="note">Posições aproximadas. A lista completa de lojas fica no site da empresa e não foi reproduzida aqui.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-portfolio">
+  <div class="photo" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/Xec0XZDJnpoq88oIYYVzW/4rAqU8k1O6-hkxtIEV-KG.jpg')"></div>
+  <div class="in">
+    <div class="kick">O que a RTT vende e como vende</div>
+    <h2>Linha verde, linha amarela e um modelo omnicanal</h2>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card tall rv"><h3>Portfólio</h3>
+        <ul><li>Linha amarela: máquinas pesadas e de construção</li><li>Linha agrícola: tratores, colheitadeiras, plantadeiras e pulverizadores</li><li>Motores, filtros, rolamentos, correias, discos e pneus</li><li>Mais de 50 mil itens no catálogo já em 2022</li><li>Cerca de 30% do portfólio desenvolvido com exclusividade em 2022</li></ul>
+        <div class="foot">Marcas parceiras citadas: Optibelt, Donaldson, Titan e SKF</div></div>
+      <div class="card tall rv"><h3>Canais</h3>
+        <ul><li>Lojas próprias nas principais regiões agrícolas</li><li>Franquias com lojas a partir de 500 m²</li><li>E-commerce com compra on-line e retirada na loja</li><li>Vendas remotas por telefone e WhatsApp a partir de Horizontina (RS)</li></ul>
+        <div class="foot">Cerca de 80% do volume transportado vinha dos 40 principais fornecedores em 2022</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-agro">
+  <div class="in">
+    <div class="kick">Agrocompetence</div>
+    <h2>O nome por trás da estrutura corporativa</h2>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card tall rv"><h3>O que as fontes mostram</h3><p class="tag">O Relatório de Sustentabilidade 2022 diz que a marca Agrocompetence foi lançada, mas não foi consolidada naquele ano.</p><div class="foot">Fonte: relatório Rech 2022</div></div>
+      <div class="card tall rv"><h3>Onde aparece hoje</h3><p class="tag">O Canal Confidencial de ética do site da Rech funciona sob o nome Agrocompetence.</p><div class="foot">Fonte: rech.com</div></div>
+      <div class="card tall rv"><h3>Controle</h3><p class="tag">A Aqua Capital, gestora de private equity voltada ao agronegócio, aparece como controladora da Rech no relatório de 2022.</p><div class="foot">O papel exato da Agrocompetence não está detalhado em fonte pública</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-cultura">
+  <div class="photo" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/0rUT6gzok232a9tHeD7iP/UbuCki7cgCLhDHOWxDOWo.jpg')"></div>
+  <div class="in">
+    <div class="kick">#NossoJeito · #RTT em Movimento</div>
+    <h2>“Ajudar o mundo a se alimentar e se movimentar de um jeito sempre melhor”</h2>
+    <div class="grid g3 vals" style="margin-top:22px">
+      <div class="card rv"><div class="val">Trabalhar duro, ser legal com as pessoas e se divertir</div></div>
+      <div class="card rv"><div class="val">Seguir sempre em frente, sem atalhos</div></div>
+      <div class="card rv"><div class="val">Juntos é melhor que separados</div></div>
+      <div class="card rv"><div class="val">Estar onde o cliente está ou vai estar</div></div>
+      <div class="card rv"><div class="val">Feito é melhor que perfeito, mas nunca malfeito</div></div>
+      <div class="card rv"><div class="val y">Sonhar grande e fazer acontecer</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-desafio">
+  <div class="photo" style="background-image:url('https://cdn.gamma.app/i7orzr9nceqr165/design-anything/nAHGQyzsaic3JFk2QZnfb/pK8Sq5WVJ00ndJGKFXtZB.jpg')"></div>
+  <div class="in">
+    <div class="kick">O desafio de transportes</div>
+    <h2>Uma malha multi-CD que pede inteligência</h2>
+    <div class="grid g4" style="margin-top:22px">
+      <div class="card tall rv"><h3>Malha</h3><p class="tag">CDs, filiais, vendas B2B e B2C, consolidação de cargas e escolha de modal, incluindo os embarques de Navegantes.</p></div>
+      <div class="card tall rv"><h3>Custo</h3><p class="tag">BIDs, tabelas de frete com TDE, TDA, pedágio, GRIS e ad valorem, e orçamento anual por empresa, CD e modal.</p></div>
+      <div class="card tall rv"><h3>Controle</h3><p class="tag">Auditoria de CT-e e faturas contra a tabela, status de cargas, canhotos, devoluções e reentregas.</p></div>
+      <div class="card tall rv"><h3>Pessoas</h3><p class="tag">SLA com transportadoras, comunicação com Comercial e CDs, e uma equipe de transportes com papéis claros.</p></div>
+    </div>
+    <p class="lead" style="margin-top:24px">É aqui que eu entro. O portfólio mostra como.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-fontes">
+  <div class="in">
+    <div class="kick">Fontes</div>
+    <h2>Onde cada fato foi lido</h2>
+    <ul class="src">
+      <li><a href="https://rttparts.gupy.io/" target="_blank" rel="noopener">Página de carreiras da RTT Parts</a>: união de Rech, Telmac e Tractor Parts, fundação da Telmac e da Tractor Parts</li>
+      <li><a href="https://institucional.rech.com/wp-content/uploads/2023/07/relatorio-sustentabilidade-Rech-atualizacao-agosto-2023.pdf" target="_blank" rel="noopener">Relatório de Sustentabilidade Rech 2022</a>: linha do tempo, lojas, CDs, colaboradores, receita, valores e Agrocompetence</li>
+      <li><a href="https://rech.com/" target="_blank" rel="noopener">Site da Rech</a>: sede, unidades, linhas, marcas atendidas e canal confidencial</li>
+      <li><a href="https://www.agrolink.com.br/noticias/fundo-de-investimentos-compra-revendedora-mato-grossense_448337.html" target="_blank" rel="noopener">Agrolink, 05/04/2021</a> e <a href="https://amanha.com.br/categoria/negocios-do-sul1/aqua-capital-compra-a-rech-tratores-de-itajai" target="_blank" rel="noopener">Grupo Amanhã</a>: compra da Rech Tratores e lojas de 2021</li>
+      <li><a href="https://blog.rech.com/somos-a-rech-saiba-tudo-sobre-o-novo-momento-da-empresa/" target="_blank" rel="noopener">Blog da Rech, 25/08/2021</a>: uma só Rech</li>
+      <li><a href="https://revistacultivar.com.br/noticias/rech-anuncia-investimento-em-horizontina-para-reforcar-plataforma-de-vendas-e-relacionamento-com-clientes" target="_blank" rel="noopener">Revista Cultivar, 24/05/2022</a> e <a href="https://revistacultivar.com.br/noticias/rech-estreia-na-tecnoshow-e-apresenta-portfolio-de-mais-de-50-mil-itens" target="_blank" rel="noopener">30/03/2022</a>: Horizontina, catálogo e canais</li>
+    </ul>
+    <p class="note">Fotos ilustrativas geradas com IA no Gamma. Material independente, sem vínculo oficial com a empresa.</p>
+  </div>
+</section>
+</main>
+
+<nav class="nav" id="nav" aria-label="Slides"></nav>
+<div class="ctl"><button id="prev" aria-label="Slide anterior">↑</button><button id="next" aria-label="Próximo slide">↓</button><span id="cnt"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...document.querySelectorAll('.slide')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.getElementById('nav'),cnt=document.getElementById('cnt');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Ir para o slide '+(i+1));b.addEventListener('click',()=>s.scrollIntoView({behavior:reduce?'auto':'smooth'}));nav.appendChild(b)});
+let cur=0;
+const mark=i=>{cur=i;[...nav.children].forEach((b,j)=>b.classList.toggle('on',j===i));cnt.textContent=(i+1)+' / '+slides.length};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5)mark(slides.indexOf(e.target))})},{root:deck,threshold:[.5,.75]});
+slides.forEach(s=>io.observe(s));mark(0);
+const go=d=>{const t=Math.max(0,Math.min(slides.length-1,cur+d));slides[t].scrollIntoView({behavior:reduce?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(-1)}});
+
+const br=[[-73.9,-7.3],[-72.9,-9.4],[-70.5,-11],[-68.7,-11.1],[-65.3,-10.9],[-63.5,-12.6],[-61.2,-13.5],[-60,-15.1],[-58.4,-16.3],[-58.2,-17.5],[-57.5,-18.2],[-57.7,-20.7],[-58.1,-22],[-55.6,-22.6],[-54.6,-24],[-54.4,-25.6],[-53.6,-26.2],[-53.8,-27.2],[-55.8,-28.3],[-57.6,-30.2],[-56,-30.9],[-53.4,-33.7],[-52,-32],[-50.2,-30],[-48.6,-28],[-48.5,-26],[-48.3,-25.4],[-46.5,-24],[-44.5,-23.2],[-42,-22.9],[-41,-21.9],[-40,-19.8],[-39.2,-17.5],[-38.9,-15],[-38.5,-13],[-37,-11],[-35.3,-9],[-34.8,-7.1],[-35.2,-5.4],[-37.5,-4.6],[-39,-3.2],[-41.5,-2.9],[-44,-2.4],[-46,-1],[-48.5,-.9],[-50,0],[-50.5,1.8],[-51.2,4],[-52.5,2.3],[-54,2.2],[-56,1.9],[-58,1.5],[-59.6,1.3],[-60,5.2],[-60.7,5.2],[-61.4,4.3],[-62.8,4],[-64,2.5],[-63.4,2.2],[-64.8,1.3],[-66.8,1.2],[-69.4,1.1],[-69.8,-.2],[-69.4,-1.1],[-69.9,-4.2],[-72.8,-5]];
+const P=(lo,la)=>[+((lo+75)*10).toFixed(1),+((6-la)*10.2+10).toFixed(1)];
+const pts=[
+ ['Itajaí',-48.66,-26.91,'cd'],['Navegantes',-48.2,-26.4,'cd'],['Primavera do Leste',-54.3,-15.56,'cd'],['Hidrolândia',-49.23,-16.96,'cd'],
+ ['Sinop',-55.5,-11.86,'og'],['Ribeirão Preto',-47.81,-21.18,'og'],
+ ['Horizontina',-54.31,-27.63,'un'],['Diamantino',-56.44,-14.41,'un'],['Uruçuí',-44.55,-7.23,'un'],['Porto Alegre',-51.23,-30.03,'un'],['Porto Velho',-63.9,-8.76,'un'],['Rio Branco',-67.81,-9.97,'un'],['Altamira',-52.21,-3.2,'un'],['Recife',-34.9,-8.05,'un'],['Luís Eduardo Magalhães',-45.79,-12.09,'un'],['Várzea Grande',-56.13,-15.65,'un']];
+const col={cd:'#f3c623',un:'#6fbf8f',og:'#eef3ee'};
+const lab=new Set(['Itajaí','Primavera do Leste','Hidrolândia','Sinop','Ribeirão Preto','Horizontina','Recife','Porto Velho']);
+const svg=document.getElementById('map');
+let h='<path d="M'+br.map(p=>P(p[0],p[1]).join(',')).join('L')+'Z" fill="rgba(111,191,143,.13)" stroke="rgba(238,243,238,.45)" stroke-width="1.2"/>';
+const hub=P(-48.66,-26.91);
+pts.filter(p=>p[3]==='cd'&&p[0]!=='Itajaí'&&p[0]!=='Navegantes').forEach(p=>{const q=P(p[1],p[2]);h+=`<path class="lnk" d="M${hub[0]},${hub[1]} Q${(hub[0]+q[0])/2-40},${(hub[1]+q[1])/2} ${q[0]},${q[1]}" fill="none" stroke="#f3c623" stroke-width="1.6" stroke-dasharray="4 4" opacity=".85"/>`});
+pts.forEach(p=>{const q=P(p[1],p[2]);const r=p[3]==='cd'?6:4;h+=`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="${r}" fill="${col[p[3]]}" stroke="#082a1f" stroke-width="1.5"/>`;
+ if(lab.has(p[0])){const left=q[0]>300;h+=`<text x="${q[0]+(left?-9:9)}" y="${q[1]+4}" text-anchor="${left?'end':'start'}" font-size="11.5" font-family="Inter,sans-serif" fill="#eef3ee" paint-order="stroke" stroke="#082a1f" stroke-width="3">${p[0]}</text>`}});
+svg.innerHTML=h;
+
+const cv=document.getElementById('gear');
+if(window.THREE&&cv){
+ const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,9);
+ const gear=(R,n,depth,color)=>{const s=new THREE.Shape(),ri=R*.82,step=Math.PI*2/n;
+  for(let i=0;i<n;i++){const a=i*step;[[ri,a],[R,a+step*.18],[R,a+step*.42],[ri,a+step*.6]].forEach(([rr,aa],k)=>{const x=Math.cos(aa)*rr,y=Math.sin(aa)*rr;if(i===0&&k===0)s.moveTo(x,y);else s.lineTo(x,y)})}
+  s.closePath();const hole=new THREE.Path();hole.absarc(0,0,R*.28,0,Math.PI*2,true);s.holes.push(hole);
+  const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:3,curveSegments:24});g.center();
+  return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,metalness:.85,roughness:.32}))};
+ const g1=gear(2.1,18,.55,0xf3c623),g2=gear(1.25,11,.5,0x9fb3a8);
+ g2.position.set(-2.95,-1.55,.1);g2.rotation.z=.12;
+ const grp=new THREE.Group();grp.add(g1,g2);grp.rotation.set(-.35,.55,0);sc.add(grp);
+ sc.add(new THREE.AmbientLight(0xffffff,.35));const d1=new THREE.DirectionalLight(0xffffff,1.3);d1.position.set(4,5,6);sc.add(d1);
+ const d2=new THREE.DirectionalLight(0x6fbf8f,.9);d2.position.set(-5,-2,3);sc.add(d2);
+ const size=()=>{const w=cv.clientWidth,hh=cv.clientHeight;if(!w||!hh)return;r.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()};
+ const gro=new ResizeObserver(size);gro.observe(cv);size();
+ let visible=true;const gio=new IntersectionObserver(e=>{visible=e[0].isIntersecting},{root:deck});gio.observe(cv);
+ const tick=()=>{if(visible){if(!reduce){g1.rotation.z+=.0035;g2.rotation.z-=.0035*18/11}r.render(sc,cam)}requestAnimationFrame(tick)};tick();
+}
+
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('#s-capa .in > *',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
+ gsap.from('#gear',{opacity:0,duration:1.6,ease:'power2.out'});
+ slides.slice(1).forEach(s=>{
+  const t={trigger:s,scroller:deck,start:'top 70%',once:true};
+  gsap.from(s.querySelectorAll('.kick,h2,.lead'),{y:30,opacity:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:t});
+  const rv=s.querySelectorAll('.rv');
+  if(rv.length)gsap.from(rv,{y:50,opacity:0,rotationX:-18,transformPerspective:900,transformOrigin:'50% 100%',duration:.9,stagger:.07,ease:'power3.out',clearProps:'transform',scrollTrigger:t});
+  s.querySelectorAll('.ct').forEach(el=>{const to=+el.dataset.to,o={v:0};gsap.to(o,{v:to,duration:1.6,ease:'power2.out',scrollTrigger:t,onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('pt-BR')}})});
+ });
+ const mt={trigger:'#s-malha',scroller:deck,start:'top 60%',once:true};
+ gsap.from('#map .lnk',{opacity:0,duration:1.2,stagger:.15,scrollTrigger:mt});
+ gsap.from('#map .pt',{scale:0,transformOrigin:'center',transformBox:'fill-box',duration:.5,stagger:.04,scrollTrigger:mt});
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · portfólio RTT · Lucas L. Diogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Ubuntu:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07090f;--ink-2:#0b0f19;--line:rgba(255,255,255,.1);--text:#eaf0fa;--muted:#9aa7bf;--co:#1739a6;--co-3:#2f5bff;--sky:#29b6f6;--rtt:#0a5576;--rtt-sky:#7cc8ea;
+--f-display:"Inter Tight",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"IBM Plex Mono",monospace;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.6 var(--f-body)}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto;padding:72px 0 96px}
+a{color:var(--sky)}
+h1{font:800 clamp(40px,6vw,76px)/1 var(--f-display);letter-spacing:-.03em;margin:16px 0}
+h2{font:700 30px/1.1 var(--f-display);margin:72px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:19px;max-width:70ch}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.note{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);opacity:0;transform:translateY(16px)}
+.sw i{display:block;height:84px}
+.sw div{padding:12px 14px;font:400 12px/1.5 var(--f-mono);color:var(--muted)}
+.sw b{display:block;color:var(--text);font:600 13px var(--f-body)}
+.type div{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.type code{font:400 12px var(--f-mono);color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.sp{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sp div{text-align:center;font:400 11px var(--f-mono);color:var(--muted)}
+.sp i{display:block;background:var(--co);border-radius:3px;margin:0 auto 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;border:1px solid transparent;background:var(--co);color:#fff;font:600 14px/1 var(--f-display);cursor:pointer}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.18)}.btn.rtt{background:var(--rtt)}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);font:500 12px var(--f-mono);color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));max-width:360px}
+.rttpill{padding:14px 26px;border-radius:999px;background:#eceef1;color:#074c6b;font:500 20px Ubuntu}
+.motion{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.motion article{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--ink-2)}
+.motion h3{margin:0 0 6px;font:700 17px var(--f-display)}
+.motion p{margin:0;color:var(--muted);font-size:14px}
+.demo{height:56px;margin-top:16px;border-radius:12px;background:rgba(255,255,255,.04);position:relative;overflow:hidden}
+.demo i{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--sky)}
+.rules li{margin:8px 0;color:#cfd8e8}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font:500 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="eyebrow">Design system · v2 · dezembro de 2026</span>
+  <h1>Os tokens por trás do portfólio e da apresentação.</h1>
+  <p class="lead">Duas identidades que conversam: o cobalto da LLD no portfólio e o azul-petróleo da RTT na apresentação. Tudo sai de tokens CSS: cor, tipo, espaço, forma e movimento. <a href="/">← voltar ao portfólio</a></p>
+
+  <h2>Cor · LLD (portfólio)</h2><p class="note">Fundo noir com acentos cobalto e céu. Contraste calculado contra o fundo <code>--ink</code>.</p>
+  <div class="grid" id="lld"></div>
+  <h2>Cor · RTT (apresentação)</h2><p class="note">Azul-petróleo, gelo das pílulas e ciano dos detalhes, lidos da página de carreiras da RTT.</p>
+  <div class="grid" id="rtt"></div>
+
+  <h2>Tipografia</h2><p class="note">Inter Tight para títulos, Inter para texto, IBM Plex Mono para rótulos e números técnicos. Ubuntu na apresentação da RTT.</p>
+  <div class="type">
+    <div><code>--t-h1 · 800</code><span style="font:800 56px/1 var(--f-display);letter-spacing:-.035em">Decisão por dado</span></div>
+    <div><code>--t-h2 · 700</code><span style="font:700 36px/1.1 var(--f-display)">Cinco frentes de IA</span></div>
+    <div><code>--t-h3 · 650</code><span style="font:650 24px var(--f-display)">Nenhum CT-e pago sem conferência</span></div>
+    <div><code>body · 400</code><span>Texto corrido em Inter, 16 px, altura de linha 1,6.</span></div>
+    <div><code>mono · eyebrow</code><span class="eyebrow">Auditoria de frete · 300 mil+ CT-e</span></div>
+    <div><code>RTT · Ubuntu</code><span style="font:300 40px Ubuntu">RTT <b style="font-weight:700">Parts</b></span></div>
+  </div>
+
+  <h2>Espaço e forma</h2><p class="note">Escala base 4. Raios de 8 a 32 px e pílula de 999 px.</p>
+  <div class="sp" id="sp"></div>
+
+  <h2>Componentes</h2><p class="note">Botões, chips, cards e pílulas usados nas páginas.</p>
+  <div class="row"><button class="btn">Primário</button><button class="btn ghost">Secundário</button><button class="btn rtt">Ação RTT</button><span class="chip">chip técnico</span><span class="rttpill">pílula RTT</span></div>
+  <div class="row" style="margin-top:18px"><div class="card"><span class="eyebrow">Card</span><h3 style="font:650 22px var(--f-display);margin:10px 0">Superfície com borda de 1 px</h3><p style="color:var(--muted);margin:0">Gradiente quase transparente e brilho radial que segue o mouse.</p></div></div>
+
+  <h2>Movimento · GSAP 3.13</h2><p class="note">Só transform e opacity. Tudo dentro de <code>gsap.matchMedia()</code> e desligado em <code>prefers-reduced-motion</code>. Nenhuma tremida.</p>
+  <table><thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead><tbody>
+  <tr><td><code>--ease</code></td><td>cubic-bezier(.16,1,.3,1) · expo.out</td><td>entradas e reveals</td></tr>
+  <tr><td><code>--d-fast</code></td><td>0,25 s</td><td>hover e estados</td></tr>
+  <tr><td><code>--d-base</code></td><td>0,6–0,9 s</td><td>reveal de bloco</td></tr>
+  <tr><td><code>--d-slow</code></td><td>1,1 s</td><td>título do hero e troca de slide</td></tr></tbody></table>
+  <div class="motion" style="margin-top:18px" id="mo"></div>
+
+  <h2>Regras da casa</h2>
+  <ul class="rules">
+    <li>Fotos de cena realistas, nunca desenho vetorial ou cartoon.</li>
+    <li>Cards preenchem a altura disponível, sem áreas vazias.</li>
+    <li>Nenhum efeito de tremida ou oscilação de tela.</li>
+    <li>Nenhum dado inventado: número sem fonte não entra; o que não foi confirmado vira “a preencher”.</li>
+    <li>Dados de empregadores só de forma genérica; simuladores com valores fictícios e marcados.</li>
+    <li>Toda apresentação termina com as fontes.</li>
+  </ul>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+const L=[['--ink','#07090f','fundo'],['--ink-2','#0b0f19','superfície'],['--text','#eaf0fa','texto'],['--muted','#9aa7bf','texto secundário'],['--co','#1739a6','cobalto LLD'],['--co-2','#0f2a80','cobalto escuro'],['--co-3','#2f5bff','hover'],['--sky','#29b6f6','acento'],['--rtt','#0a5576','ponte RTT'],['--rtt-sky','#7cc8ea','acento RTT'],['--ok','#3ddc97','dentro da tabela'],['--bad','#ff5d6c','divergência']];
+const R=[['--pt','#074c6b','petróleo'],['--pt-2','#0a5a80','petróleo médio'],['--deep','#04324a','fundo profundo'],['--ice','#eceef1','pílulas'],['--cy','#7dc6e6','ciano'],['--cy-2','#b9e3f5','ciano claro']];
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function ratio(a,b){const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1);}
+function fill(id,arr,bg){document.getElementById(id).innerHTML=arr.map(([n,h,u])=>`<div class="sw"><i style="background:${h}"></i><div><b>${n}</b>${h} · ${u}<br>contraste ${ratio(h,bg)}:1 com o fundo</div></div>`).join('');}
+fill('lld',L,'#07090f'); fill('rtt',R,'#074c6b');
+document.getElementById('sp').innerHTML=[4,8,12,16,24,32,48,64,96,140].map((s,i)=>`<div><i style="width:${Math.min(s,96)}px;height:${Math.min(s,96)}px"></i>--s-${i+1}<br>${s}px</div>`).join('');
+const M=[['Reveal em lote','ScrollTrigger.batch: opacity 0→1 e y 28→0, stagger 0,08 s.','reveal'],['Título dividido','SplitText em palavras sobe de 110% com expo.out.','split'],['Contador','Valor 0→alvo em 1,8 s com power2.out quando entra na tela.','count'],['Rolagem horizontal','Seção fixada (pin) com scrub 0,6 no desktop; vertical no celular.','hscroll'],['Parallax suave','Foto desloca ±7% no eixo Y com scrub.','par'],['Troca de slide','Máscara circular (clip-path) de 1 s com power3.inOut.','clip']];
+document.getElementById('mo').innerHTML=M.map(([t,d,k])=>`<article><h3>${t}</h3><p>${d}</p><div class="demo" data-k="${k}"><i></i></div></article>`).join('');
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.to('.sw',{opacity:1,y:0,stagger:.03,duration:.8,ease:'expo.out'});
+  document.querySelectorAll('.demo').forEach(d=>{const i=d.querySelector('i'),k=d.dataset.k,w=d.clientWidth-56;
+    const tl=gsap.timeline({repeat:-1,repeatDelay:.6});
+    if(k==='clip'){gsap.set(i,{width:'100%',height:'100%',left:0,top:0,borderRadius:0});tl.fromTo(i,{clipPath:'circle(0% at 90% 50%)'},{clipPath:'circle(150% at 90% 50%)',duration:1,ease:'power3.inOut'});}
+    else if(k==='count'){i.style.background='none';i.style.width='auto';i.style.font='800 24px Inter Tight';i.style.color='#fff';const o={v:0};tl.fromTo(o,{v:0},{v:300,duration:1.8,ease:'power2.out',onUpdate:()=>i.textContent=Math.round(o.v)+' mil+'});}
+    else tl.fromTo(i,{x:0,opacity:k==='reveal'?0:1,y:k==='reveal'?20:0},{x:k==='reveal'?0:w,opacity:1,y:0,duration:k==='par'?2.4:1.1,ease:k==='hscroll'||k==='par'?'none':'expo.out'});});
+} else document.querySelectorAll('.sw').forEach(s=>{s.style.opacity=1;s.style.transform='none'});
+</script>
+</body>
+</html>

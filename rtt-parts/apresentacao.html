@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTT Parts · história, marcas e malha · por Lucas L. Diogo</title>
+<meta name="description" content="Apresentação independente sobre a RTT Parts (Rech, Telmac, Tractor Parts e Agro Competence), preparada por Lucas L. Diogo a partir de fontes públicas.">
+<meta name="theme-color" content="#074c6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23074c6b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='20' r='4.2'/%3E%3Ccircle cx='20' cy='9' r='2.2'/%3E%3Ccircle cx='20' cy='31' r='2.2'/%3E%3Ccircle cx='10.5' cy='14.5' r='2.2'/%3E%3Ccircle cx='29.5' cy='14.5' r='2.2'/%3E%3Ccircle cx='10.5' cy='25.5' r='2.2'/%3E%3Ccircle cx='29.5' cy='25.5' r='2.2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens · identidade RTT (azul-petróleo, pílulas, círculos, Ubuntu) ===== */
+:root{
+  --pt:#074c6b; --pt-2:#0a5a80; --pt-3:#0e6f9a; --deep:#04324a; --abyss:#021f2f;
+  --ice:#eceef1; --cy:#7dc6e6; --cy-2:#b9e3f5; --white:#fff; --soft:rgba(255,255,255,.74); --faint:rgba(255,255,255,.48);
+  --line:rgba(255,255,255,.16); --glass:rgba(255,255,255,.07);
+  --f:"Ubuntu",system-ui,sans-serif; --m:"Ubuntu Mono",ui-monospace,monospace;
+  --r-pill:999px; --r:28px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--abyss);color:var(--white);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 70% 10%,#0b5c83 0%,var(--pt) 35%,var(--deep) 75%,var(--abyss) 100%)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:radial-gradient(110% 90% at 75% 0%,#0c6690 0%,var(--pt) 38%,var(--deep) 100%)}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.rings{position:absolute;inset:0;pointer-events:none}
+.rings i{position:absolute;border-radius:50%;border:1.5px solid rgba(185,227,245,.14)}
+.slide{position:absolute;inset:0;padding:96px 140px 165px;display:flex;flex-direction:column;visibility:hidden;background:inherit}
+.slide.on{visibility:visible}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em;line-height:1.05}
+p{margin:0}
+.kick{font:400 22px/1 var(--m);letter-spacing:.18em;text-transform:uppercase;color:var(--cy);display:flex;gap:16px;align-items:center}
+.kick::before{content:"";width:44px;height:2px;background:currentColor}
+.title{font-size:70px;margin:24px 0 18px;max-width:1550px;font-weight:300}
+.title b{font-weight:700}
+.sub{font-size:30px;line-height:1.45;color:var(--soft);max-width:1250px;font-weight:300}
+.src{position:absolute;left:140px;bottom:92px;font:400 18px/1.35 var(--m);color:var(--faint);max-width:1500px}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:var(--r-pill);background:var(--ice);color:var(--pt);font:500 24px/1 var(--f)}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:var(--r-pill);border:1.5px solid var(--line);font:400 20px/1 var(--m);color:var(--cy-2);background:var(--glass)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1.5px solid var(--line);border-radius:var(--r)}
+.photo{position:absolute;overflow:hidden;background:#000}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 1 · capa ---------- */
+.cover .capsules{position:absolute;left:-40px;top:-120px;width:900px;height:1320px}
+.cover .cap{position:absolute;border-radius:200px;overflow:hidden;transform:rotate(-38deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.cover .cap img{width:100%;height:100%;object-fit:cover;transform:rotate(38deg) scale(1.7)}
+.cover .c1{width:340px;height:900px;left:30px;top:290px}
+.cover .c2{width:250px;height:640px;left:370px;top:40px}
+.cover .c3{width:220px;height:220px;border-radius:50%;left:440px;top:720px;transform:none}
+.cover .c3 img{transform:scale(1.15)}
+.cover .c4{width:210px;height:560px;left:610px;top:-70px}
+.cover .txt{position:absolute;left:880px;top:220px;width:740px}
+.cover h1{font-size:160px;font-weight:300;line-height:.92;letter-spacing:-.03em}
+.cover h1 b{font-weight:700;display:block}
+.cover .sub{margin-top:38px;font-size:34px}
+.cover .brands{position:absolute;right:110px;top:220px;width:150px;padding:40px 0;border-radius:90px;background:linear-gradient(180deg,#fff,#dfe3e8);display:grid;gap:40px;justify-items:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.cover .brands span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 26px/1 var(--f);color:var(--pt);letter-spacing:.08em}
+.cover .by{position:absolute;left:880px;bottom:100px;font:400 22px/1.5 var(--m);color:var(--cy-2)}
+
+/* ---------- 2 · quem é ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px;flex:1}
+.brandcard{position:relative;padding:40px 44px 36px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.brandcard .yr{font:700 88px/.9 var(--f);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--cy)}
+.brandcard h3{font-size:54px;font-weight:700}
+.brandcard .where{font:400 22px/1 var(--m);color:var(--cy-2)}
+.brandcard ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.brandcard li{font-size:25px;line-height:1.35;color:var(--soft);padding-left:28px;position:relative}
+.brandcard li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--cy)}
+.brandcard .foot{margin-top:auto;align-self:flex-start}
+.totals{display:flex;gap:28px;align-items:center;margin-top:30px}
+.totals .big{font:700 64px/1 var(--f)}
+.totals .big small{font-size:28px;font-weight:400;color:var(--soft)}
+
+/* ---------- 3 · linha do tempo ---------- */
+.tline{position:relative;margin:auto 0;height:600px}
+.tline .axis{position:absolute;left:0;right:0;top:280px;height:4px;border-radius:4px;background:rgba(255,255,255,.14)}
+.tline .axis i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,var(--cy),#fff);transform-origin:0 50%}
+.ev{position:absolute;width:190px;top:0;height:600px}
+.ev .yr{position:absolute;top:222px;left:0;font:700 40px/1 var(--f)}
+.ev .pin{position:absolute;top:270px;left:0;width:24px;height:24px;border-radius:50%;background:var(--pt);border:4px solid #fff}
+.ev p{position:absolute;left:0;width:188px;font-size:23px;line-height:1.3;color:var(--soft)}
+.ev.up p{bottom:400px}.ev.dn p{top:326px}
+.ev.up p::after,.ev.dn p::before{content:"";display:block;width:2px;height:26px;background:rgba(255,255,255,.3);margin:10px 0}
+.ev.hl .pin{background:var(--cy);box-shadow:0 0 0 10px rgba(125,198,230,.25)}
+
+/* ---------- marcas ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;flex:1;margin-top:26px;min-height:0}
+.split .ph{position:relative;border-radius:var(--r);overflow:hidden}
+.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .ph .lbl{position:absolute;left:24px;bottom:24px;background:rgba(2,31,47,.55)}
+.facts{display:grid;gap:16px;align-content:start}
+.fact{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:start;padding:20px 26px}
+.fact .ic{width:58px;height:58px;border-radius:50%;background:var(--ice);display:grid;place-items:center;color:var(--pt);font:700 22px/1 var(--f)}
+.fact h4{margin:0 0 6px;font-size:30px;font-weight:500}
+.fact p{font-size:22px;line-height:1.4;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.slide>.trio,.slide>.split,.slide>.nums,.slide>.channels,.slide>.pillars,.slide>.values{flex:1}
+.values{grid-auto-rows:1fr}
+
+/* ---------- números ---------- */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:44px}
+.num{padding:36px 34px;display:flex;flex-direction:column;gap:14px}
+.num b{font:700 100px/.95 var(--f);letter-spacing:-.04em;white-space:nowrap}
+.num b small{font-size:44px;font-weight:500}
+.num h4{margin:0;font-size:30px;font-weight:500}
+.num p{font-size:22px;line-height:1.35;color:var(--soft);margin-top:auto}
+.today{margin-top:30px;display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:26px;align-items:center;padding:28px 36px;border-radius:var(--r);background:var(--ice);color:var(--pt)}
+.today .k{font:700 22px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;padding-right:24px;border-right:2px solid rgba(7,76,107,.2)}
+.today div b{display:block;font:700 46px/1 var(--f);margin-bottom:6px}
+.today div span{font-size:21px;opacity:.8}
+
+/* ---------- mapa ---------- */
+.mapwrap{position:absolute;left:150px;top:230px;width:740px;height:762px}
+.mapwrap svg{width:100%;height:100%;overflow:visible}
+.uf{fill:rgba(255,255,255,.06);stroke:rgba(185,227,245,.35);stroke-width:1.4}
+.uf.hi{fill:rgba(125,198,230,.22)}
+.arc{fill:none;stroke:var(--cy);stroke-width:3.5;stroke-linecap:round;opacity:.9}
+.pt circle.c{fill:#fff;stroke:var(--pt);stroke-width:5}
+.pt.cd circle.c{fill:var(--cy)}
+.pt circle.halo{fill:none;stroke:#fff;stroke-width:2;opacity:.6}
+.pt text{font:500 26px var(--f);fill:#fff;paint-order:stroke;stroke:var(--deep);stroke-width:7px;stroke-linejoin:round}
+.legend{position:absolute;right:140px;top:250px;width:860px;display:grid;gap:18px}
+.legend .row{display:grid;grid-template-columns:40px 1fr;gap:20px;align-items:start;padding:22px 28px}
+.legend .row h4{margin:0 0 6px;font-size:28px;font-weight:500}
+.legend .row p{font-size:22px;line-height:1.4;color:var(--soft)}
+.legend .mk{width:28px;height:28px;border-radius:50%;margin-top:4px}
+
+/* ---------- vídeo ---------- */
+.vid{position:relative;margin-top:30px;flex:1;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 50px 100px -40px #000}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.vid .playb{position:absolute;inset:0;margin:auto;width:180px;height:180px;border-radius:50%;border:0;background:var(--ice);color:var(--pt);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 18px rgba(255,255,255,.15)}
+.vid .playb svg{width:70px;height:70px;margin-left:10px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .cap{position:absolute;left:30px;top:28px;padding:12px 20px;border-radius:999px;background:rgba(2,31,47,.75);font-size:22px}
+
+/* ---------- canais ---------- */
+.channels{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:40px}
+.ch{padding:32px 28px;display:flex;flex-direction:column;gap:16px;min-height:300px}
+.ch .ic{width:72px;height:72px;border-radius:50%;background:var(--ice);color:var(--pt);display:grid;place-items:center}
+.ch .ic svg{width:36px;height:36px}
+.ch h4{margin:0;font-size:30px;font-weight:500}
+.ch p{font-size:22px;line-height:1.4;color:var(--soft)}
+.band{margin-top:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.band .glass{padding:28px 34px;font-size:25px;line-height:1.45;color:var(--soft)}
+.band b{color:#fff;font-weight:500}
+
+/* ---------- cultura ---------- */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.val{padding:36px 36px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.val .n{font:400 22px/1 var(--m);color:var(--cy)}
+.val p{font-size:36px;line-height:1.22;font-weight:500}
+.motto{margin-top:30px;display:flex;align-items:center;gap:26px;font-size:30px;font-weight:300}
+.motto b{font-weight:700}
+
+/* ---------- desafios ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+.pil{padding:34px 30px;display:flex;flex-direction:column;gap:16px;min-height:430px}
+.pil h4{margin:0;font-size:40px;font-weight:700}
+.pil p{font-size:23px;line-height:1.4;color:var(--soft)}
+.pil .ai{margin-top:auto;padding-top:18px;border-top:1.5px solid var(--line);color:var(--cy-2)}
+.pil .ai b{display:block;font:400 18px/1 var(--m);letter-spacing:.14em;color:var(--cy);margin-bottom:8px}
+.me{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 40px;border-radius:var(--r);background:var(--ice);color:var(--pt)}
+.me p{font-size:32px;font-weight:500}
+.me a{display:inline-flex;gap:12px;align-items:center;padding:20px 32px;border-radius:var(--r-pill);background:var(--pt);color:#fff;text-decoration:none;font:500 26px/1 var(--f);white-space:nowrap}
+
+/* ---------- fontes ---------- */
+.sources{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}
+.sources div{padding:20px 0;border-bottom:1.5px solid var(--line);font-size:24px;line-height:1.4;color:var(--soft)}
+.sources a{color:#fff;font-weight:500;text-decoration:none;border-bottom:2px solid var(--cy)}
+
+/* ---------- UI ---------- */
+.ui{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:10;display:flex;align-items:center;gap:8px;padding:7px;border-radius:999px;background:rgba(2,31,47,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);transition:opacity .4s}
+.ui button,.ui a{appearance:none;border:0;background:rgba(255,255,255,.1);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.ui button:hover,.ui a:hover{background:rgba(255,255,255,.22)}
+.ui svg{width:18px;height:18px}
+.ui .cnt{font:400 14px/1 var(--m);min-width:60px;text-align:center;color:var(--cy-2)}
+.dots{display:flex;gap:6px;padding:0 6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:background .3s,width .3s}
+.dots i.on{background:#fff;width:22px;border-radius:6px}
+.hint{position:fixed;right:18px;top:14px;z-index:10;font:400 13px/1 var(--m);color:rgba(255,255,255,.5)}
+.embed .hint{display:none}
+@media (max-width:720px){.dots{display:none}}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage" role="region" aria-roledescription="apresentação" aria-label="RTT Parts">
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- 1 · CAPA -->
+  <section class="slide cover" data-title="Capa">
+    <div class="rings" aria-hidden="true"><i style="width:900px;height:900px;left:1300px;top:-420px"></i><i style="width:520px;height:520px;left:1500px;top:-200px"></i><i style="width:180px;height:180px;left:1180px;top:880px"></i></div>
+    <div class="capsules" aria-hidden="true">
+      <div class="cap c1 photo" data-a><img src="/assets/linha-agricola-sm.webp" alt=""></div>
+      <div class="cap c2 photo" data-a><img src="/assets/linha-amarela-sm.webp" alt=""></div>
+      <div class="cap c3 photo" data-a><img src="/assets/telmac-transmissao-sm.webp" alt=""></div>
+      <div class="cap c4 photo" data-a><img src="/assets/doca-carregamento-sm.webp" alt=""></div>
+    </div>
+    <div class="txt">
+      <span class="kick" data-a>Peças para máquinas agrícolas, pesadas e industriais</span>
+      <h1 data-a style="margin-top:34px">RTT<b>Parts</b></h1>
+      <p class="sub" data-a>A união de especialistas que mantém o campo, a obra e a indústria em movimento: Rech, Telmac e Tractor Parts.</p>
+    </div>
+    <div class="brands" data-a aria-label="Marcas do grupo"><span>RECH</span><span>TELMAC</span><span>TRACTOR</span></div>
+    <p class="by" data-a>Apresentação independente preparada por Lucas L. Diogo<br>candidatura a Coordenador de Transporte · dezembro de 2026</p>
+  </section>
+
+  <!-- 2 · QUEM É -->
+  <section class="slide" data-title="Quem é a RTT">
+    <div class="rings" aria-hidden="true"><i style="width:700px;height:700px;left:1450px;top:-380px"></i></div>
+    <span class="kick" data-a>Quem é a RTT Parts</span>
+    <h2 class="title" data-a>Três especialistas, <b>uma plataforma</b> de reposição.</h2>
+    <div class="trio">
+      <article class="glass brandcard" data-a>
+        <span class="yr">1994</span><h3>Rech</h3><span class="where">Sinop (MT) · sede em Itajaí (SC)</span>
+        <ul><li>Linha agrícola e linha amarela</li><li>Motores e tratores</li><li>Lojas próprias, franquias e e-commerce</li></ul>
+        <span class="tag foot">do campo à obra</span>
+      </article>
+      <article class="glass brandcard" data-a>
+        <span class="yr">1985</span><h3>Telmac</h3><span class="where">Ribeirão Preto (SP)</span>
+        <ul><li>Abastece indústrias, lojas e montadoras</li><li>Peças agrícolas e industriais</li><li>Marcas próprias de transmissão</li></ul>
+        <span class="tag foot">referência agroindustrial</span>
+      </article>
+      <article class="glass brandcard" data-a>
+        <span class="yr">1987</span><h3>Tractor Parts</h3><span class="where">reposição agrícola e rodoviária</span>
+        <ul><li>Máquinas agrícolas, caminhões e utilitários</li><li>Mais de 600 itens da marca própria JR&amp;S</li><li>Parcerias com grandes indústrias</li></ul>
+        <span class="tag foot">a peça que move a máquina</span>
+      </article>
+    </div>
+    <div class="totals" data-a><span class="big"><span data-n="70">70</span>+ <small>anos de experiência somados</small></span><span class="pill">RTT Parts · fundada em 2021 · sede em Itajaí (SC)</span></div>
+    <p class="src">Fontes: página de carreiras da RTT Parts (Gupy), rech.com e página da RTT Parts no LinkedIn.</p>
+  </section>
+
+  <!-- 3 · LINHA DO TEMPO -->
+  <section class="slide" data-title="Linha do tempo">
+    <span class="kick" data-a>Linha do tempo</span>
+    <h2 class="title" data-a>De uma loja em Sinop a <b>um grupo nacional</b>.</h2>
+    <div class="tline">
+      <div class="axis"><i id="axis"></i></div>
+      <div class="ev up" style="left:0"><p>Telmac nasce em Ribeirão Preto (SP)</p><span class="yr">1985</span><i class="pin"></i></div>
+      <div class="ev dn" style="left:205px"><span class="yr">1987</span><i class="pin"></i><p>Tractor Parts começa na reposição agrícola</p></div>
+      <div class="ev up hl" style="left:410px"><p>Rech Tratores é fundada em Sinop (MT)</p><span class="yr">1994</span><i class="pin"></i></div>
+      <div class="ev dn" style="left:615px"><span class="yr">2008</span><i class="pin"></i><p>Nasce a Rech Agrícola, focada na linha verde</p></div>
+      <div class="ev up" style="left:820px"><p>Aqua Capital, gestora de private equity do agro, investe na Rech</p><span class="yr">2018</span><i class="pin"></i></div>
+      <div class="ev dn" style="left:1025px"><span class="yr">2021</span><i class="pin"></i><p>Surge uma só Rech e a RTT Parts é fundada</p></div>
+      <div class="ev up hl" style="left:1230px"><p>Chegam Tractor Parts e Telmac; abre o CD de Hidrolândia (GO)</p><span class="yr">2022</span><i class="pin"></i></div>
+      <div class="ev dn hl" style="left:1435px"><span class="yr">Hoje</span><i class="pin"></i><p>Rech, Telmac e Tractor Parts unidas como RTT Parts</p></div>
+    </div>
+    <p class="src">Fontes: Relatório de Sustentabilidade Rech 2022, página de carreiras da RTT e LinkedIn da RTT Parts. A fundação da Rech Agrícola aparece como 2008 no relatório e 2011 num post do blog da Rech; aqui vale o relatório.</p>
+  </section>
+
+  <!-- 4 · RECH -->
+  <section class="slide" data-title="Rech">
+    <span class="kick" data-a>Rech · desde 1994</span>
+    <h2 class="title" data-a>Do campo <b>à obra</b>, há mais de 30 anos.</h2>
+    <div class="split">
+      <div class="ph" data-a><img src="/assets/linha-amarela.webp" alt="Mão segurando componente hidráulico com escavadeira ao fundo" data-kb><span class="lbl tag">foto ilustrativa</span></div>
+      <div class="facts">
+        <div class="glass fact" data-a><span class="ic">01</span><div><h4>Linhas de produto</h4><p>Linha agrícola, linha amarela, motores e tratores, com marcas próprias e parcerias com os principais fabricantes.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">02</span><div><h4>Para máquinas de</h4><div class="chips" style="margin-top:10px"><span class="tag">Caterpillar</span><span class="tag">John Deere</span><span class="tag">JCB</span><span class="tag">Case</span><span class="tag">New Holland</span><span class="tag">Hyundai</span><span class="tag">Volvo</span></div></div></div>
+        <div class="glass fact" data-a><span class="ic">03</span><div><h4>Presença multicanal</h4><p>Lojas físicas, franquias, e-commerce e televendas, para que o cliente nunca fique parado por falta de peça.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">04</span><div><h4>Posição</h4><p>Nasceu em Sinop (MT), tem sede em Itajaí (SC) e se apresenta como a maior empresa de peças de reposição para máquinas pesadas e agrícolas do Brasil.</p></div></div>
+      </div>
+    </div>
+    <p class="src">Fonte: rech.com (página inicial e “Nossa história”).</p>
+  </section>
+
+  <!-- 5 · TELMAC -->
+  <section class="slide" data-title="Telmac">
+    <span class="kick" data-a>Telmac · desde 1985</span>
+    <h2 class="title" data-a>A força da distribuição <b>agroindustrial</b>.</h2>
+    <div class="split" style="grid-template-columns:1fr 1.1fr">
+      <div class="facts">
+        <div class="glass fact" data-a><span class="ic">01</span><div><h4>Para quem vende</h4><p>Abastece indústrias, lojas e montadoras de diferentes segmentos em todo o Brasil.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">02</span><div><h4>Marcas próprias</h4><div class="chips" style="margin-top:10px"><span class="tag">correntes</span><span class="tag">engrenagens</span><span class="tag">rolamentos</span><span class="tag">correias</span></div></div></div>
+        <div class="glass fact" data-a><span class="ic">03</span><div><h4>Centro de distribuição</h4><p>CD em Ribeirão Preto (SP), no coração do agronegócio paulista.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">04</span><div><h4>Mais de 40 anos</h4><p>Tradição com controle de qualidade junto aos clientes. Incorporada ao grupo em 2022.</p></div></div>
+      </div>
+      <div class="ph" data-a><img src="/assets/telmac-transmissao.webp" alt="Correntes, engrenagens, rolamentos e correias numa bancada" data-kb><span class="lbl tag">foto ilustrativa</span></div>
+    </div>
+    <p class="src">Fontes: telmac.com.br, página de carreiras da RTT Parts e Relatório de Sustentabilidade Rech 2022.</p>
+  </section>
+
+  <!-- 6 · TRACTOR PARTS -->
+  <section class="slide" data-title="Tractor Parts">
+    <span class="kick" data-a>Tractor Parts · desde 1987</span>
+    <h2 class="title" data-a>A peça que <b>move a máquina</b>.</h2>
+    <div class="split">
+      <div class="ph" data-a><img src="/assets/rodovia-soja.webp" alt="Rodovia entre lavouras de soja com caminhões" data-kb><span class="lbl tag">foto ilustrativa</span></div>
+      <div class="facts">
+        <div class="glass fact" data-a><span class="ic">01</span><div><h4>Reposição ampla</h4><p>Peças para máquinas agrícolas, caminhões e utilitários, no campo e nas estradas do Brasil.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">02</span><div><h4>Marca própria JR&amp;S</h4><p>Mais de 600 itens com a marca da casa, ao lado de parcerias com as maiores indústrias do setor.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">03</span><div><h4>DNA</h4><p>Qualidade, ética e parceria, com produtos originais e soluções para quem trabalha no campo e na estrada.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">04</span><div><h4>No grupo desde 2022</h4><p>Aquisição pela Rech Agrícola registrada em junho de 2022.</p></div></div>
+      </div>
+    </div>
+    <p class="src">Fontes: página de carreiras da RTT Parts e CB Insights (aquisição de 07/06/2022).</p>
+  </section>
+
+  <!-- 7 · AGRO COMPETENCE -->
+  <section class="slide" data-title="Agro Competence">
+    <span class="kick" data-a>Agro Competence</span>
+    <h2 class="title" data-a>A estrutura <b>por trás das marcas</b>.</h2>
+    <div class="split" style="grid-template-columns:1.1fr 1fr">
+      <div class="facts">
+        <div class="glass fact" data-a><span class="ic">01</span><div><h4>Marca corporativa</h4><p>O Relatório de Sustentabilidade 2022 registra o lançamento da marca Agrocompetence, ainda em consolidação naquele ano.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">02</span><div><h4>Onde aparece hoje</h4><p>O Canal Confidencial de ética do grupo funciona sob o nome Agrocompetence.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">03</span><div><h4>Controle</h4><p>A Aqua Capital, gestora de private equity voltada ao agronegócio, aparece como controladora no relatório de 2022.</p></div></div>
+        <div class="glass fact" data-a><span class="ic">04</span><div><h4>Endereço corporativo</h4><p>A sede corporativa fica em Itajaí (SC), a mesma cidade da vaga de Coordenador de Transporte.</p></div></div>
+      </div>
+      <div data-a style="padding:46px;display:flex;flex-direction:column;gap:20px;border-radius:var(--r);background:linear-gradient(160deg,#f1f3f5,#dfe5ea);color:var(--pt)">
+        <span class="kick" style="color:var(--pt-3)">Eu estive aqui</span>
+        <h3 style="font-size:52px;font-weight:700">Especialista em frete</h3>
+        <p style="font:400 24px var(--m)">Agro Competence · jan/2022 – jun/2023 · Itajaí (SC)</p>
+        <ul style="margin:0;padding-left:28px;font-size:25px;line-height:1.5">
+          <li>Frete multicanal: B2C, B2B, inbound e intercompany</li>
+          <li>Contratos acima de R$ 1 mi/mês e mais de 200 transportadoras</li>
+          <li>Auditoria de frete e desempenho das transportadoras</li>
+          <li>Estudos de malha e suporte às franquias</li>
+          <li>Logística reversa e liderança da equipe de transporte</li>
+        </ul>
+        <p style="font-size:22px;margin-top:auto;opacity:.8">Antes disso: analista de transporte na Rech, de jan/2020 a jan/2022.</p>
+      </div>
+    </div>
+    <p class="src">Fontes: Relatório de Sustentabilidade Rech 2022, rech.com (canal confidencial) e meu perfil no LinkedIn.</p>
+  </section>
+
+  <!-- 8 · NÚMEROS -->
+  <section class="slide" data-title="Números">
+    <div class="rings" aria-hidden="true"><i style="width:600px;height:600px;left:1500px;top:-300px"></i></div>
+    <span class="kick" data-a>Escala · Relatório de Sustentabilidade 2022</span>
+    <h2 class="title" data-a>Uma operação do tamanho <b>do agro brasileiro</b>.</h2>
+    <div class="nums">
+      <div class="glass num" data-a><b data-n="57">57</b><h4>lojas</h4><p>39 próprias e 18 franquias, em 18 estados. Eram 25 na consolidação de 2021.</p></div>
+      <div class="glass num" data-a><b data-n="4">4</b><h4>CDs em 2022</h4><p>Primavera do Leste (MT), Hidrolândia (GO), Itajaí e Navegantes (SC).</p></div>
+      <div class="glass num" data-a><b><small>R$ </small><span data-n="897">897</span><small> mi</small></b><h4>receita líquida</h4><p>Alta de 60,5% sobre os R$ 559 mi de 2021, já com a Tractor Parts.</p></div>
+      <div class="glass num" data-a><b data-n="1013">1.013</b><h4>colaboradores</h4><p>Diretos, na posição de 2022, com mais de 50 mil itens no catálogo.</p></div>
+    </div>
+    <div class="today" data-a><span class="k">Hoje</span><div><b>2 CDs</b><span>centros de distribuição citados no site</span></div><div><b>30 mil+</b><span>itens à pronta entrega</span></div><div><b>501–1.000</b><span>funcionários (faixa do LinkedIn)</span></div></div>
+    <p class="src">Fontes: Relatório de Sustentabilidade Rech 2022; rech.com, “Nossa história”; página da RTT Parts no LinkedIn.</p>
+  </section>
+
+  <!-- 9 · MAPA -->
+  <section class="slide" data-title="Malha e presença">
+    <span class="kick" data-a>Malha e presença</span>
+    <h2 class="title" data-a style="font-size:64px;max-width:none">CDs nos polos do agro e <b>no litoral catarinense</b>.</h2>
+    <div class="mapwrap" data-a>
+      <svg viewBox="0 0 1000 1030" aria-label="Mapa do Brasil com unidades citadas">
+        <g id="ufs"><path class="uf" data-uf="AC" d="M12,331L37,342L95,356L136,378L190,403L179,412L170,414L162,423L153,422L149,430L141,434L137,435L136,431L119,429L106,429L96,433L91,429L88,431L88,400L90,398L89,393L92,390L73,404L49,405L49,399L46,398L44,391L22,389L28,384L30,378L21,368L21,365L14,361L12,353L8,350L11,346L3,340L4,335L10,334L8,329L12,331Z"/><path class="uf" data-uf="AL" d="M981,374L989,376L957,418L953,416L951,411L944,408L942,404L922,395L910,387L922,375L924,378L929,377L943,388L945,385L952,387L961,383L960,381L965,376L981,374Z"/><path class="uf" data-uf="AM" d="M172,89L178,96L178,111L184,110L198,122L203,122L209,117L216,115L218,119L216,123L217,125L223,117L226,118L228,111L230,113L236,107L237,110L246,102L248,106L254,99L256,90L265,89L272,84L278,85L281,89L289,91L287,100L291,104L296,116L294,129L302,151L300,159L294,162L306,171L310,179L316,180L320,183L317,179L318,167L321,159L327,155L335,156L341,165L350,161L348,155L357,135L386,135L387,151L390,153L391,160L398,165L400,172L405,174L408,171L410,179L424,187L430,187L433,192L441,195L440,199L442,200L457,195L448,206L449,206L402,312L396,318L405,335L399,348L401,355L398,365L398,371L400,371L399,373L318,373L314,370L307,375L304,373L302,368L299,368L298,362L294,362L286,352L266,351L262,361L258,361L258,367L253,371L253,377L235,378L228,390L226,390L225,385L220,387L220,391L216,389L211,394L206,389L195,389L193,395L185,400L136,378L95,356L37,342L8,329L12,320L24,313L22,300L29,290L33,276L56,261L80,257L87,250L88,252L96,251L99,257L101,254L103,256L105,255L119,172L114,162L114,155L103,147L103,127L114,125L117,123L120,126L127,125L123,114L108,113L108,97L115,95L151,96L148,94L150,90L156,94L170,83L172,89Z"/><path class="uf" data-uf="AP" d="M582,37L584,40L586,62L594,86L600,84L606,95L614,97L614,111L609,123L601,126L595,137L581,145L569,163L568,170L566,172L561,171L559,174L550,169L551,165L547,164L548,157L545,157L543,150L537,146L531,132L533,124L525,117L525,109L522,110L522,107L519,107L519,105L508,103L502,96L491,95L491,84L488,78L493,78L493,81L499,84L511,83L516,79L522,83L527,80L530,82L529,85L537,85L547,76L552,59L570,36L572,26L580,32L582,37Z"/><path class="uf" data-uf="BA" d="M884,367L885,371L896,373L899,378L902,374L904,378L909,379L911,389L916,391L916,402L921,405L923,413L920,416L921,423L916,425L911,423L910,429L917,436L917,441L921,444L928,445L933,443L915,474L907,482L904,484L901,482L892,491L894,500L891,503L893,508L889,528L895,559L885,593L887,607L876,617L874,624L860,614L860,608L850,599L853,586L858,586L859,583L857,583L858,577L861,578L869,565L860,557L851,557L845,553L836,556L832,556L831,549L820,539L812,541L785,527L776,531L767,527L769,519L759,516L750,519L736,529L711,543L710,541L714,535L712,532L713,521L716,519L706,512L707,502L709,499L707,495L712,491L705,491L705,486L710,481L705,482L706,473L709,470L707,470L704,466L703,458L709,455L704,454L705,448L711,448L701,444L698,439L706,428L708,422L718,416L720,409L723,407L729,416L728,421L732,426L740,429L749,421L755,419L761,421L773,405L773,400L769,398L768,393L777,385L782,390L790,389L795,395L809,386L819,385L830,371L837,371L849,383L846,390L850,391L857,388L859,380L867,380L868,374L874,373L873,369L884,367Z"/><path class="uf" data-uf="CE" d="M865,216L884,227L899,238L904,239L916,253L935,269L925,271L912,298L909,302L905,302L902,307L901,310L903,310L899,318L901,320L897,326L903,334L900,341L892,348L889,348L887,345L883,343L883,340L874,334L859,337L852,336L856,321L847,317L842,301L842,278L834,270L838,251L837,248L834,248L834,239L831,239L833,234L829,230L834,223L832,219L853,215L865,216Z"/><path class="uf" data-uf="ES" d="M847,690L841,702L822,697L822,690L818,687L820,680L818,677L821,673L830,672L832,666L835,664L836,659L841,654L842,649L838,642L840,640L834,637L842,636L839,631L840,627L835,626L836,623L839,619L846,619L843,614L848,615L852,612L874,624L872,637L873,649L870,658L862,666L855,684L847,690Z"/><path class="uf" data-uf="GO" d="M608,468L604,479L628,491L629,485L634,478L638,482L641,478L647,485L648,492L650,487L651,491L658,487L658,492L661,490L667,492L671,496L672,486L677,491L694,483L702,483L703,479L704,483L710,481L705,486L706,493L712,491L707,495L709,499L707,502L706,512L716,519L713,521L711,534L706,534L700,528L700,537L690,538L689,542L692,544L689,551L693,559L680,563L680,552L677,549L657,549L655,564L680,564L676,575L681,580L685,588L674,601L681,605L678,610L681,616L664,628L656,624L642,625L639,623L632,626L627,632L623,628L617,632L611,631L604,633L598,644L591,649L590,654L584,649L552,637L550,633L538,632L537,629L542,624L533,623L532,617L534,614L529,603L535,585L545,576L544,570L553,564L555,559L564,558L573,538L578,535L580,537L584,534L587,517L591,512L590,503L596,492L600,476L608,468Z"/><path class="uf" data-uf="MA" d="M687,378L693,363L699,360L701,354L698,349L687,353L675,337L673,337L675,334L671,334L669,331L674,325L678,307L675,287L666,283L665,280L653,278L643,282L668,262L672,262L680,248L686,243L687,235L696,223L696,218L699,217L696,213L703,208L702,201L706,198L708,190L705,188L709,186L709,174L714,169L715,174L717,169L717,176L718,173L717,176L721,172L720,179L724,175L725,179L728,176L727,182L731,177L730,188L731,184L735,180L735,182L736,178L737,182L743,179L741,184L743,183L744,185L746,183L748,185L744,186L744,188L746,188L743,190L749,188L748,191L751,190L749,192L752,193L751,198L756,208L763,205L761,207L765,207L764,209L774,200L777,204L785,204L803,213L819,213L820,220L816,226L812,228L810,232L802,232L790,253L793,260L791,268L794,278L794,282L787,290L787,301L794,308L791,317L779,322L771,318L763,320L756,329L750,332L747,336L743,335L727,343L719,368L713,376L719,391L715,411L712,409L704,409L701,400L697,398L699,391L694,389L690,380L686,380L687,378ZM739,177L740,175L743,177L739,179L739,177ZM721,176L723,171L722,178L721,176Z"/><path class="uf" data-uf="MG" d="M759,516L769,519L767,527L776,531L785,527L812,541L820,539L831,549L832,556L848,554L851,557L860,557L868,562L868,570L861,578L858,577L857,583L859,583L858,586L853,586L850,599L861,611L860,614L852,612L848,615L843,614L846,619L839,619L836,623L835,626L840,627L839,631L842,636L834,637L840,640L842,653L836,659L835,664L832,666L830,672L821,673L819,676L820,684L815,692L811,693L813,695L805,710L808,712L787,722L783,720L770,722L729,737L720,735L718,739L720,741L719,742L704,744L705,740L701,738L703,737L703,734L695,728L698,723L695,722L698,720L696,716L700,706L696,703L688,705L682,691L685,684L680,679L681,672L676,666L672,669L666,667L665,671L663,668L660,671L656,668L656,671L642,672L640,679L637,672L632,675L629,670L631,667L623,665L614,666L600,662L586,670L585,659L604,633L611,631L617,632L623,628L627,632L632,626L639,623L642,625L656,624L664,628L681,616L678,610L681,605L675,602L674,599L685,588L681,580L676,575L680,563L693,559L689,551L692,544L689,542L690,538L700,537L700,528L706,534L713,533L711,543L736,529L750,519L759,516Z"/><path class="uf" data-uf="MS" d="M513,613L518,615L534,616L532,617L534,624L542,624L537,629L538,632L547,632L561,641L585,650L588,656L585,660L586,670L585,674L578,677L571,684L571,692L564,697L564,703L559,707L559,712L551,724L520,745L517,755L511,758L507,772L503,774L493,768L486,772L476,772L471,763L471,751L468,742L469,737L463,727L454,727L449,722L438,728L425,726L418,722L409,722L413,692L410,691L412,689L410,688L412,687L409,686L409,679L404,672L412,667L405,661L414,642L416,641L415,638L420,621L423,621L419,618L414,603L416,603L417,607L423,612L433,608L441,597L448,597L457,593L482,606L495,601L502,606L508,605L518,595L518,606L513,608L511,612L513,613Z"/><path class="uf" data-uf="MT" d="M349,491L356,481L356,473L364,466L355,453L355,446L360,441L358,434L349,434L346,431L319,431L321,416L317,409L320,401L318,397L320,395L316,385L319,385L321,376L318,373L398,373L400,371L398,371L401,355L399,348L404,342L405,335L418,358L419,372L429,377L433,383L439,385L440,389L606,400L596,422L596,433L593,442L596,468L594,473L599,480L596,492L590,503L591,512L587,517L584,534L580,537L578,535L573,538L564,558L555,559L553,564L544,570L545,577L535,585L530,596L529,607L534,616L511,613L514,607L518,606L518,595L508,605L502,606L495,601L482,606L457,593L448,597L441,597L433,608L423,612L417,607L416,602L412,600L408,602L399,593L397,581L400,569L354,569L352,548L344,539L352,539L351,526L345,515L348,509L346,504L340,501L348,495L349,491Z"/><path class="uf" data-uf="PA" d="M689,161L689,165L692,161L692,165L693,166L694,163L694,166L697,163L696,168L702,164L701,167L702,170L703,168L705,170L708,165L706,173L709,168L709,172L711,169L709,186L705,188L708,190L706,198L702,201L703,208L696,213L699,217L696,218L696,223L687,235L686,243L680,248L673,261L668,262L643,282L653,284L659,289L655,293L657,298L651,304L653,310L650,309L647,311L646,317L632,324L632,332L627,340L633,347L632,357L622,374L611,386L606,400L440,389L439,385L433,383L429,377L419,372L418,358L403,329L398,323L396,318L402,312L449,206L448,206L457,195L442,200L440,199L441,195L433,192L430,187L424,187L410,179L408,171L405,174L398,169L398,165L391,160L390,154L387,151L386,110L388,111L391,108L396,109L396,103L399,103L400,100L409,102L409,98L420,97L426,89L428,91L432,89L439,93L448,90L461,93L462,88L456,82L460,75L467,79L475,78L477,76L486,74L491,84L491,95L502,96L508,103L519,105L519,107L522,107L522,110L525,109L525,117L533,124L531,132L537,146L543,150L545,157L548,157L547,164L551,165L550,169L558,174L568,170L569,163L581,145L595,137L601,126L608,123L611,127L610,133L620,132L627,141L639,148L652,149L650,155L663,160L665,156L666,160L667,157L668,159L670,156L672,160L674,158L675,162L677,157L684,159L684,162L686,159L686,163L689,161Z"/><path class="uf" data-uf="PB" d="M936,300L938,304L932,309L929,318L934,318L936,321L946,319L949,325L954,321L954,315L956,316L954,311L957,307L960,308L961,311L965,310L968,312L976,311L988,314L993,312L998,330L997,340L990,336L980,338L979,343L967,347L956,347L956,350L952,351L951,355L942,360L937,356L937,351L933,351L938,346L937,341L942,338L936,333L929,335L923,343L914,348L909,348L907,344L901,346L898,342L903,334L897,326L901,320L899,318L903,310L901,310L905,308L904,310L913,313L922,307L923,305L936,300Z"/><path class="uf" data-uf="PE" d="M937,334L942,338L937,341L938,346L933,351L937,351L937,356L942,360L951,355L952,351L956,350L956,347L967,347L979,343L980,338L990,336L996,340L997,352L989,376L981,374L973,376L970,375L964,377L960,381L961,383L952,387L945,385L943,388L929,377L924,378L922,375L910,387L909,379L904,378L904,374L902,374L900,378L896,373L885,371L881,366L873,369L873,373L868,374L867,380L859,380L857,388L850,391L846,390L849,383L845,380L842,374L840,374L837,371L831,371L851,356L852,348L848,346L847,338L852,336L859,337L874,334L883,340L883,343L887,345L889,348L898,342L901,346L907,344L909,348L914,348L923,343L929,335L937,334Z"/><path class="uf" data-uf="PI" d="M821,216L834,221L829,230L833,234L831,239L834,239L834,248L837,248L838,251L834,270L842,278L842,301L847,317L856,321L852,336L847,338L848,346L852,348L851,356L830,371L819,385L809,386L795,395L790,389L782,390L777,385L768,393L769,398L773,400L773,405L761,421L755,419L749,421L740,429L732,426L728,421L729,416L724,408L718,412L714,410L719,391L713,376L719,368L726,346L730,341L743,335L747,336L750,332L756,329L763,320L771,318L779,322L791,317L794,308L787,301L787,290L794,282L794,278L791,268L793,260L790,253L802,232L810,232L819,221L819,215L821,216Z"/><path class="uf" data-uf="PR" d="M559,734L572,738L580,738L589,741L593,745L612,744L614,748L619,749L623,757L622,769L632,782L629,790L648,790L650,792L648,801L656,798L658,804L662,805L651,816L647,824L633,825L623,831L613,825L605,826L603,829L597,825L593,831L584,831L580,834L581,841L576,844L573,840L564,841L556,837L542,834L533,835L528,832L522,833L514,824L513,815L508,815L508,812L499,817L495,814L504,782L501,776L508,771L511,758L517,755L520,745L536,735L555,738L559,734Z"/><path class="uf" data-uf="RJ" d="M751,754L746,756L742,753L744,746L757,742L760,738L754,735L748,736L744,730L770,722L783,720L787,722L808,712L805,710L813,695L811,693L815,692L818,688L822,690L822,697L841,702L838,707L840,720L823,728L816,734L815,739L818,740L814,744L814,746L788,746L786,745L789,739L787,738L782,740L786,745L782,747L771,748L775,748L768,744L759,748L755,747L755,744L747,748L746,752L748,751L747,754L750,752L751,754ZM758,749L762,751L755,752L758,749Z"/><path class="uf" data-uf="RN" d="M938,272L943,271L950,276L968,274L980,277L986,286L993,312L988,314L976,311L968,312L965,310L961,311L960,308L957,307L954,311L956,316L954,315L954,321L949,325L946,319L936,321L934,318L929,318L929,314L937,304L937,301L923,305L922,307L913,313L902,309L905,302L909,301L913,297L925,271L935,269L938,272Z"/><path class="uf" data-uf="RO" d="M194,401L185,400L193,395L195,389L206,389L211,394L216,389L220,391L220,387L225,385L226,390L228,390L235,378L253,377L253,372L258,367L258,361L262,361L266,351L285,351L294,362L298,362L298,368L302,368L304,373L310,375L314,370L321,376L319,385L316,385L320,395L318,397L320,401L317,409L321,416L319,431L346,431L349,434L358,434L360,441L355,446L355,453L364,466L356,473L356,480L351,486L348,495L340,502L332,496L311,498L303,486L297,487L291,483L287,484L278,473L274,475L262,468L257,471L249,470L244,467L243,463L238,462L238,459L237,461L235,457L230,457L229,450L224,449L226,445L223,444L222,438L225,431L220,417L224,410L224,400L221,397L220,396L217,401L211,398L194,401Z"/><path class="uf" data-uf="RR" d="M360,59L358,71L361,80L365,82L364,93L366,93L366,96L370,97L377,105L386,109L386,135L357,135L348,155L350,161L344,165L339,165L335,156L330,155L322,159L319,162L317,176L320,183L316,180L310,179L306,171L294,162L300,159L302,151L294,129L295,113L287,100L289,91L273,84L271,78L264,79L255,76L257,69L250,60L252,48L244,42L236,30L242,34L252,33L257,40L260,38L264,39L264,36L269,41L271,37L277,38L276,41L283,47L286,44L288,45L288,36L293,36L296,32L303,35L308,32L309,34L313,30L318,30L319,26L325,25L324,23L333,23L335,18L343,12L340,5L347,6L353,3L358,11L354,23L366,27L365,32L370,38L361,48L363,54L360,59Z"/><path class="uf" data-uf="RS" d="M560,972L558,971L559,974L554,979L559,984L558,987L553,992L545,1012L525,1029L522,1025L524,1024L525,1013L527,1010L529,1012L532,1004L536,1002L538,1006L542,1005L546,997L543,991L545,986L541,990L543,993L534,1000L526,998L519,993L517,985L508,981L495,968L479,963L470,952L459,959L459,951L439,933L432,932L428,938L421,938L418,935L435,921L444,907L449,906L452,898L462,890L463,887L467,889L468,886L465,884L480,874L484,874L483,872L486,872L490,865L493,866L495,863L503,863L506,858L508,859L513,855L519,857L526,854L528,857L535,853L536,857L557,859L562,861L564,865L570,864L584,873L596,888L608,891L608,889L618,890L620,894L613,897L613,906L607,910L611,913L609,911L613,909L619,912L603,943L592,959L559,987L561,981L558,978L565,979L574,971L575,973L575,969L580,968L582,958L587,958L587,954L594,950L593,939L596,940L596,939L597,943L597,935L595,938L588,939L588,942L585,940L586,937L580,935L579,930L579,938L584,940L580,942L579,950L576,947L577,953L574,954L575,959L571,960L571,963L563,965L560,975L560,972Z"/><path class="uf" data-uf="SC" d="M517,840L519,832L528,832L533,835L542,834L564,841L573,840L576,844L581,841L580,834L584,831L593,831L597,825L603,829L605,826L613,825L623,831L633,825L646,824L650,831L645,844L648,846L647,855L651,855L647,858L649,860L646,864L648,875L644,891L630,901L619,912L613,909L609,911L610,913L608,909L613,907L613,897L619,894L618,890L608,889L608,891L596,888L584,873L570,864L564,865L562,861L557,859L536,857L535,853L528,857L526,854L523,857L514,856L519,850L517,840ZM652,862L653,863L648,873L649,863L652,862Z"/><path class="uf" data-uf="SE" d="M917,392L942,404L944,408L951,411L953,416L957,418L945,424L933,443L928,445L924,446L917,441L917,436L910,428L911,423L916,425L921,423L920,416L923,413L921,405L916,402L915,393L917,392Z"/><path class="uf" data-uf="SP" d="M710,769L709,772L706,774L703,772L689,780L688,783L666,798L660,807L662,805L658,804L656,798L654,801L652,798L649,801L648,800L650,792L648,790L629,790L632,782L622,769L623,757L620,751L614,748L612,744L593,745L589,741L580,738L568,738L558,734L555,738L546,735L536,735L533,737L533,736L551,724L559,712L559,707L564,703L564,697L571,692L571,684L578,677L585,674L587,668L597,663L630,666L631,675L637,672L640,679L642,672L656,671L656,668L660,671L663,668L665,671L666,667L672,669L676,666L682,673L680,679L685,685L682,691L688,705L696,703L700,706L696,716L698,720L695,722L698,723L695,728L703,734L703,737L701,738L705,740L704,743L719,742L720,741L718,739L720,735L728,737L743,731L748,736L754,735L760,738L757,742L744,746L741,752L746,756L741,755L737,760L728,763L728,768L717,766L710,769ZM730,770L727,770L730,765L733,767L733,771L730,770Z"/><path class="uf" data-uf="TO" d="M687,378L686,380L690,380L694,389L699,391L697,398L701,400L704,409L718,412L721,409L718,416L708,422L706,428L698,439L701,444L711,447L705,448L704,454L709,455L703,458L704,466L707,470L709,470L706,473L705,482L710,482L704,483L703,479L702,483L694,483L677,491L672,486L671,496L667,492L661,490L658,492L658,487L651,491L650,487L648,492L647,485L641,478L638,482L634,478L631,480L628,491L604,479L608,468L602,472L599,480L596,479L594,473L596,468L593,450L595,447L593,443L596,433L596,422L611,386L630,362L633,347L627,340L632,332L632,324L646,317L650,309L653,310L651,304L657,298L655,293L659,290L653,284L644,283L649,278L664,280L666,283L675,287L678,307L674,325L669,331L671,334L675,334L673,337L675,337L687,353L698,349L701,352L700,359L693,363L690,374L687,378Z"/><path class="uf" data-uf="DF" d="M680,563L655,564L657,549L677,549L680,552L678,562L680,563Z"/></g>
+        <g id="arcs"></g>
+        <g id="pts"></g>
+      </svg>
+    </div>
+    <div class="legend">
+      <div class="glass row" data-a><i class="mk" style="background:var(--cy)"></i><div><h4>CDs citados</h4><p>Itajaí e Navegantes (SC), Primavera do Leste (MT) e Hidrolândia (GO), no relatório de 2022; CD da Telmac em Ribeirão Preto (SP).</p></div></div>
+      <div class="glass row" data-a><i class="mk" style="background:#fff"></i><div><h4>Origem e lojas</h4><p>Sinop (MT), onde a Rech nasceu; lojas citadas no site em Diamantino (MT), Uruçuí (PI) e Aparecida de Goiânia (GO).</p></div></div>
+      <div class="glass row" data-a><i class="mk" style="background:transparent;border:4px solid var(--cy)"></i><div><h4>Vendas remotas</h4><p>Horizontina (RS): central de atendimento e loja num prédio de 3 mil m², vendendo para todo o país.</p></div></div>
+      <div class="glass row" data-a><i class="mk" style="background:transparent;border:3px dashed var(--cy-2)"></i><div><h4>Leitura de transporte</h4><p>As linhas saem de Itajaí e Navegantes, onde a vaga cita os embarques com a Portolog, até os outros CDs e Horizontina.</p></div></div>
+    </div>
+    <p class="src" style="left:auto;right:140px;max-width:860px;bottom:150px">Posições aproximadas. O site cita hoje 2 CDs sem nomeá-los; a lista completa de lojas não foi reproduzida.</p>
+  </section>
+
+  <!-- 10 · VÍDEO -->
+  <section class="slide" data-title="Vídeo">
+    <span class="kick" data-a>Vídeo institucional · canal da Rech no YouTube</span>
+    <h2 class="title" data-a style="margin-bottom:0">Somos a Rech <b>2025</b>.</h2>
+    <div class="vid" data-a id="vid"></div>
+  </section>
+
+  <!-- 11 · CANAIS -->
+  <section class="slide" data-title="Portfólio e canais">
+    <span class="kick" data-a>Como a RTT vende</span>
+    <h2 class="title" data-a>Linha verde, linha amarela e <b>um modelo omnicanal</b>.</h2>
+    <div class="channels">
+      <div class="glass ch" data-a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/></svg></span><h4>Lojas próprias</h4><p>Nas principais regiões agrícolas do país.</p></div>
+      <div class="glass ch" data-a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h4>Franquias</h4><p>Modelo de franquia com lojas a partir de 500 m².</p></div>
+      <div class="glass ch" data-a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h4>E-commerce</h4><p>Compra on-line com retirada na loja.</p></div>
+      <div class="glass ch" data-a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h4>Vendas remotas</h4><p>Telefone e WhatsApp a partir de Horizontina (RS).</p></div>
+      <div class="glass ch" data-a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg></span><h4>Indústria</h4><p>A Telmac abastece indústrias, lojas e montadoras.</p></div>
+    </div>
+    <div class="band">
+      <div class="glass" data-a><b>Portfólio:</b> linha amarela, linha agrícola, motores, filtros, rolamentos, correias, discos e pneus. Mais de 50 mil itens no catálogo em 2022, cerca de 30% desenvolvidos com exclusividade.</div>
+      <div class="glass" data-a><b>Para o transporte:</b> cerca de 80% do volume transportado vinha dos 40 principais fornecedores em 2022. Boa parte do custo mora no inbound.</div>
+    </div>
+    <p class="src">Fontes: Revista Cultivar (30/03/2022 e 24/05/2022) e Relatório de Sustentabilidade Rech 2022.</p>
+  </section>
+
+  <!-- 12 · CULTURA -->
+  <section class="slide" data-title="Cultura">
+    <div class="rings" aria-hidden="true"><i style="width:800px;height:800px;left:1400px;top:500px"></i></div>
+    <span class="kick" data-a>#NossoJeito · #RTT em Movimento</span>
+    <h2 class="title" data-a>Somos a engrenagem <b>que move o mundo</b>.</h2>
+    <div class="values">
+      <div class="glass val" data-a><span class="n">01</span><p>Sonhar grande e fazer acontecer</p></div>
+      <div class="glass val" data-a><span class="n">02</span><p>Trabalhar duro, ser legal com as pessoas e se divertir</p></div>
+      <div class="glass val" data-a><span class="n">03</span><p>Seguir sempre em frente, sem pegar atalhos</p></div>
+      <div class="glass val" data-a><span class="n">04</span><p>Juntos é melhor que separados</p></div>
+      <div class="glass val" data-a><span class="n">05</span><p>Estar onde o cliente está ou vai estar</p></div>
+      <div class="glass val" data-a><span class="n">06</span><p>Feito é melhor que perfeito, mas nunca malfeito</p></div>
+    </div>
+    <div class="motto" data-a><span class="pill">Falta você no time</span><span>A vaga pede gente <b>divertida, ousada, colaborativa e obstinada</b>, sem medo de colocar a mão na massa.</span></div>
+    <p class="src">Fontes: página de carreiras da RTT Parts, descrição da vaga de Coordenador de Transporte e Relatório de Sustentabilidade Rech 2022.</p>
+  </section>
+
+  <!-- 13 · DESAFIOS -->
+  <section class="slide" data-title="Desafio de transporte">
+    <span class="kick" data-a>O desafio da vaga</span>
+    <h2 class="title" data-a>Uma malha multi-CD que <b>pede inteligência</b>.</h2>
+    <div class="pillars">
+      <div class="glass pil" data-a><h4>Malha</h4><p>CDs, filiais, vendas B2B e B2C, consolidação de cargas e escolha de modal, incluindo os embarques de Navegantes.</p><p class="ai"><b>COM IA</b>Cenários de rota e consolidação calculados em horas, não em semanas.</p></div>
+      <div class="glass pil" data-a><h4>Custo</h4><p>BIDs, tabelas com TDE, TDA, pedágio, GRIS e ad valorem, e orçamento anual por empresa, CD e modal.</p><p class="ai"><b>COM IA</b>BID com histórico real de CT-e e checagem automática do piso ANTT.</p></div>
+      <div class="glass pil" data-a><h4>Controle</h4><p>Auditoria de CT-e e faturas, status de cargas, canhotos, devoluções e reentregas.</p><p class="ai"><b>COM IA</b>100% dos CT-e conferidos contra a tabela, com a contestação já escrita.</p></div>
+      <div class="glass pil" data-a><h4>Pessoas</h4><p>SLA com transportadoras, comunicação com Comercial e CDs, e uma equipe de transportes com papéis claros.</p><p class="ai"><b>COM IA</b>Alertas diários de desvio e rotina de indicadores com dono.</p></div>
+    </div>
+    <div class="me" data-a><p>É aqui que eu entro. O portfólio mostra como, item por item.</p><a href="/#vaga" target="_top">Ver o portfólio <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <!-- 14 · FONTES -->
+  <section class="slide" data-title="Fontes">
+    <span class="kick" data-a>Fontes</span>
+    <h2 class="title" data-a>Onde cada fato <b>foi lido</b>.</h2>
+    <div class="sources">
+      <div data-a><a href="https://rttparts.gupy.io/" target="_blank" rel="noopener">Página de carreiras da RTT Parts</a>: união de Rech, Telmac e Tractor Parts, fundação da Telmac e da Tractor Parts, cultura e vaga.</div>
+      <div data-a><a href="https://rech.com/nossa-historia/" target="_blank" rel="noopener">rech.com</a>: história, linhas, marcas atendidas, lojas, 2 CDs, 30 mil itens e canal confidencial.</div>
+      <div data-a>Relatório de Sustentabilidade Rech 2022: linha do tempo, lojas, CDs, receita, colaboradores, valores e Agrocompetence.</div>
+      <div data-a><a href="https://telmac.com.br/" target="_blank" rel="noopener">telmac.com.br</a>: distribuição agroindustrial, marcas próprias e CD em Ribeirão Preto.</div>
+      <div data-a><a href="https://br.linkedin.com/company/rttparts" target="_blank" rel="noopener">RTT Parts no LinkedIn</a>: fundação em 2021, sede em Itajaí e faixa de funcionários.</div>
+      <div data-a><a href="https://revistacultivar.com.br/noticias/rech-anuncia-investimento-em-horizontina-para-reforcar-plataforma-de-vendas-e-relacionamento-com-clientes" target="_blank" rel="noopener">Revista Cultivar</a> (2022): Horizontina, catálogo e canais de venda.</div>
+      <div data-a><a href="https://www.youtube.com/watch?v=hbsxoN8usjA" target="_blank" rel="noopener">YouTube · Rech Parts</a>: vídeo “Somos a Rech 2025”.</div>
+      <div data-a><a href="https://www.cbinsights.com/company/rech-agricola" target="_blank" rel="noopener">CB Insights</a>: aquisição da Tractor Parts em junho de 2022.</div>
+    </div>
+    <p class="src">Material independente, sem vínculo oficial com a RTT Parts. Fotos de cena ilustrativas, geradas com IA. Preparado por Lucas L. Diogo · dezembro de 2026.</p>
+  </section>
+</div>
+</div>
+
+<div class="ui" id="ui">
+  <button type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 14</span>
+  <div class="dots" id="dots"></div>
+  <button type="button" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button type="button" id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <a href="/" target="_top" aria-label="Voltar ao portfólio" title="Portfólio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9H3z"/></svg></a>
+</div>
+<span class="hint">← → navegar · F tela cheia</span>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=!!window.gsap && !reduce;
+if(new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+const stage=$('#stage'), slides=$$('.slide'), N=slides.length;
+
+/* escala do palco 1920×1080 */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+fit(); addEventListener('resize',fit);
+
+/* fundo: pontos orbitando, inspirados no símbolo radial da RTT */
+const cv=$('#bg'),cx=cv.getContext('2d'); cv.width=1920; cv.height=1080;
+const P=Array.from({length:150},()=>({a:Math.random()*Math.PI*2,r:140+Math.random()*1000,s:(Math.random()*.6+.2)*(Math.random()<.5?-1:1)*.00025,z:Math.random()*2.4+.6}));
+function bg(t){cx.clearRect(0,0,1920,1080);
+  for(const p of P){const a=p.a+(reduce?0:t*p.s);const x=1560+Math.cos(a)*p.r,y=160+Math.sin(a)*p.r*.62;
+    cx.fillStyle=`rgba(185,227,245,${.07+.1*(p.z/3)})`;cx.beginPath();cx.arc(x,y,p.z,0,6.3);cx.fill();}
+  if(!reduce) requestAnimationFrame(bg);}
+requestAnimationFrame(bg);
+
+/* mapa: pontos e arcos */
+const PTS=[
+ {n:'Itajaí · Navegantes',x:646,y:849,cd:1,dx:22,dy:10},
+ {n:'Primavera do Leste',x:503,y:551,cd:1,dx:-232,dy:44},
+ {n:'Hidrolândia',x:631,y:588,cd:1,dx:22,dy:26},
+ {n:'Ribeirão Preto',x:667,y:698,cd:1,dx:22,dy:8},
+ {n:'Sinop',x:472,y:454,dx:20,dy:-8},
+ {n:'Diamantino',x:448,y:521,dx:-150,dy:-4},
+ {n:'Uruçuí',x:750,y:332,dx:20,dy:8},
+ {n:'Ap. de Goiânia',x:633,y:578,dx:22,dy:-12},
+ {n:'Horizontina',x:502,y:868,ring:1,dx:-160,dy:10}];
+const NS='http://www.w3.org/2000/svg', gp=$('#pts'), ga=$('#arcs'), hub=PTS[0];
+PTS.slice(1).filter(p=>p.cd||p.ring).forEach(p=>{const mx=(hub.x+p.x)/2-(p.y-hub.y)*.22, my=(hub.y+p.y)/2+(p.x-hub.x)*.22;
+  const pa=document.createElementNS(NS,'path'); pa.setAttribute('d',`M${hub.x},${hub.y} Q${mx},${my} ${p.x},${p.y}`); pa.setAttribute('class','arc'); ga.appendChild(pa);});
+PTS.forEach(p=>{const gg=document.createElementNS(NS,'g'); gg.setAttribute('class','pt'+(p.cd?' cd':''));
+  const r=p.cd?14:10;
+  gg.innerHTML=`<circle class="halo" cx="${p.x}" cy="${p.y}" r="${r}"/><circle class="c" cx="${p.x}" cy="${p.y}" r="${r}"${p.ring?' style="fill:#074c6b;stroke:#7dc6e6;stroke-width:6"':''}/><text x="${p.x+p.dx}" y="${p.y+p.dy}">${p.n}</text>`;
+  gp.appendChild(gg);});
+['SC','MT','GO','SP','RS','PI'].forEach(s=>{const e=$(`#ufs [data-uf="${s}"]`); if(e) e.classList.add('hi');});
+
+/* vídeo sob demanda (só carrega o YouTube no clique) */
+const VID='hbsxoN8usjA';
+function poster(){const v=$('#vid');v.innerHTML=`<img src="https://i.ytimg.com/vi/${VID}/maxresdefault.jpg" alt="Capa do vídeo Somos a Rech 2025" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${VID}/hqdefault.jpg'"><button type="button" class="playb" aria-label="Reproduzir o vídeo Somos a Rech 2025"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><span class="cap">Vídeo oficial publicado pela Rech no YouTube · carrega só ao clicar</span>`;
+  $('.playb',v).addEventListener('click',()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0" title="Somos a Rech 2025" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;});}
+poster();
+
+/* navegação */
+const dots=$('#dots'); slides.forEach((s,i)=>{const d=document.createElement('i');d.title=s.dataset.title;d.onclick=()=>go(i);dots.appendChild(d);});
+let cur=-1, busy=false, loops=[];
+function enter(s){
+  loops.forEach(l=>l.kill()); loops=[];
+  const els=$$('[data-a]',s);
+  if(!G){els.forEach(e=>e.style.opacity=1);return;}
+  gsap.fromTo(els,{opacity:0,y:40},{opacity:1,y:0,duration:.9,ease:'expo.out',stagger:.07,delay:.2,overwrite:true});
+  $$('[data-kb]',s).forEach(img=>loops.push(gsap.fromTo(img,{scale:1.14},{scale:1,duration:8,ease:'sine.out'})));
+  $$('.cap img',s).forEach((img,i)=>loops.push(gsap.fromTo(img,{yPercent:-5},{yPercent:5,duration:8+i*1.5,ease:'sine.inOut',yoyo:true,repeat:-1})));
+  $$('[data-n]',s).forEach(el=>{const t=+el.dataset.n,o={v:0};gsap.to(o,{v:t,duration:1.6,ease:'power2.out',delay:.35,onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString('pt-BR')});});
+  if(s.querySelector('#axis')){gsap.fromTo('#axis',{scaleX:0},{scaleX:1,duration:2.2,ease:'power2.inOut',delay:.2});gsap.fromTo($$('.ev',s),{opacity:0,y:24},{opacity:1,y:0,stagger:.2,duration:.7,delay:.4,ease:'expo.out'});}
+  if(s.querySelector('#pts')){
+    gsap.fromTo('#ufs path',{opacity:0},{opacity:1,duration:.6,stagger:.012,delay:.2});
+    $$('#arcs path').forEach((p,i)=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:`${L} ${L}`,strokeDashoffset:L});
+      gsap.to(p,{strokeDashoffset:0,duration:1.3,delay:.9+i*.15,ease:'power2.inOut',onComplete:()=>{p.style.strokeDasharray='8 12';loops.push(gsap.fromTo(p,{strokeDashoffset:0},{strokeDashoffset:-200,duration:5,ease:'none',repeat:-1}));}});});
+    gsap.fromTo('#pts .pt',{opacity:0},{opacity:1,stagger:.08,delay:.6,duration:.5});
+    loops.push(gsap.fromTo('#pts .halo',{attr:{r:12},opacity:.7},{attr:{r:36},opacity:0,duration:2.2,repeat:-1,ease:'power1.out',stagger:.25}));}
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i)); if(i===cur||busy) return;
+  const prev=slides[cur], next=slides[i], dir=i>cur?1:-1;
+  if(prev && prev.querySelector('#vid iframe')) poster();
+  cur=i; next.classList.add('on');
+  $('#cnt').textContent=`${i+1} / ${N}`; $$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+  try{history.replaceState(null,'',location.pathname+location.search+'#'+(i+1));}catch(e){}
+  if(prev && G){
+    busy=true;
+    gsap.set(next,{zIndex:2}); gsap.set(prev,{zIndex:1});
+    const at=dir>0?'92% 50%':'8% 50%';
+    gsap.fromTo(next,{clipPath:`circle(0% at ${at})`},{clipPath:`circle(150% at ${at})`,duration:1,ease:'power3.inOut',onComplete:()=>{prev.classList.remove('on');gsap.set([prev,next],{clearProps:'clipPath,zIndex'});busy=false;}});
+  } else if(prev) prev.classList.remove('on');
+  enter(next);
+}
+$('#next').onclick=()=>go(cur+1); $('#prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home') go(0); else if(e.key==='End') go(N-1);
+  else if(e.key==='f'||e.key==='F') toggleFs();
+});
+function toggleFs(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+$('#fs').onclick=toggleFs;
+let sx=null; addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null;});
+let idle; const ui=$('#ui'); const wake=()=>{ui.style.opacity=1;clearTimeout(idle);idle=setTimeout(()=>ui.style.opacity=.3,2800);}; addEventListener('pointermove',wake); wake();
+
+if(G) $$('.slide [data-a]').forEach(e=>e.style.opacity=0);
+const fromHash=()=>Math.min(N,Math.max(1,parseInt(location.hash.slice(1))||1))-1;
+addEventListener('hashchange',()=>go(fromHash()));
+go(fromHash());
+})();
+</script>
+</body>
+</html>
