@@ -7,7 +7,7 @@
 <title>Lucas L. Diogo · Coordenação de Transporte · RTT Parts</title>
 <meta name="description" content="Currículo e portfólio de Lucas Lima Diogo para a vaga de Coordenador de Transporte da RTT Parts: auditoria de frete, BID, malha multi-CD, viabilidade de rotas e IA aplicada ao transporte.">
 <meta property="og:title" content="Lucas L. Diogo · Coordenação de Transporte · RTT Parts">
-<meta property="og:description" content="Transporte com custo auditado, malha desenhada e decisão por dado. Seis anos de operação, três e meio deles no grupo que hoje é a RTT Parts.">
+<meta property="og:description" content="Transporte com custo auditado, malha desenhada e decisão por dado. Oito anos no transporte, três e meio deles no grupo que hoje é a RTT Parts, e carteira de mais de R$ 10 mi em fretes.">
 <meta property="og:image" content="https://rtt.lldworks.com.br/assets/og-rtt.jpg">
 <meta property="og:type" content="profile">
 <meta name="theme-color" content="#07090f">
@@ -25,7 +25,7 @@
   /* tipografia */
   --f-display:"Inter Tight",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
   --t-xs:.75rem; --t-sm:.875rem; --t-md:1rem; --t-lg:1.125rem; --t-xl:clamp(1.25rem,1.1rem + .6vw,1.5rem);
-  --t-h3:clamp(1.35rem,1.1rem + 1vw,1.85rem); --t-h2:clamp(2rem,1.4rem + 2.6vw,3.6rem); --t-h1:clamp(2.5rem,1.2rem + 3.4vw,4.75rem);
+  --t-h3:clamp(1.35rem,1.1rem + 1vw,1.85rem); --t-h2:clamp(2rem,1.4rem + 2.6vw,3.6rem); --t-h1:clamp(2.2rem,.9rem + 4.4vw,4.6rem);
   /* espaço (base 4) */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:140px;
   /* forma */
@@ -36,7 +36,7 @@
   --max:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--ink);color:var(--text);font:400 var(--t-md)/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:inherit}
@@ -49,6 +49,8 @@ a{color:inherit}
 h1,h2,h3,h4{font-family:var(--f-display);margin:0;letter-spacing:-.02em;line-height:1.04}
 h2{font-size:var(--t-h2);font-weight:700}
 h3{font-size:var(--t-h3);font-weight:650;line-height:1.15}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
 p{margin:0}
 .lead{font-size:var(--t-xl);color:var(--muted);line-height:1.5;max-width:62ch}
 .grad{color:var(--sky)}
@@ -90,8 +92,8 @@ section{position:relative;padding:var(--s-10) 0}
 #net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 78% 30%,rgba(23,57,166,.42),transparent 70%),radial-gradient(40% 40% at 10% 80%,rgba(10,85,118,.35),transparent 70%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.3fr .85fr;gap:var(--s-8);align-items:center}
-.hero h1{font-size:var(--t-h1);font-weight:800;letter-spacing:-.035em;margin:var(--s-5) 0 var(--s-5)}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1{font-size:var(--t-h1);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:var(--s-5) 0 var(--s-6)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em;white-space:nowrap}
 .hero .lead{margin-bottom:var(--s-6)}
 .cta{display:flex;flex-wrap:wrap;gap:var(--s-3)}
 .rtt-badge{margin-top:var(--s-6);display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:var(--r-pill);background:linear-gradient(90deg,rgba(10,85,118,.55),rgba(10,85,118,.15));border:1px solid rgba(124,200,234,.28);font-size:var(--t-sm)}
@@ -114,10 +116,11 @@ section{position:relative;padding:var(--s-10) 0}
 /* KPI + marquee */
 .kpis{padding:var(--s-7) 0 var(--s-6);border-block:1px solid var(--line);background:linear-gradient(180deg,var(--ink-2),var(--ink))}
 .kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s-5)}
-.kpi b{display:block;font:800 clamp(1.8rem,1.2rem + 1.6vw,2.6rem)/1 var(--f-display);letter-spacing:-.03em}
-.kpi b em{font-style:normal;color:var(--sky)}
-.kpi span{display:block;margin-top:8px;color:var(--muted);font-size:var(--t-sm);line-height:1.35}
-@media (max-width:1000px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+.kpi{padding-top:var(--s-4);border-top:1px solid var(--line-2);min-width:0}
+.kpi b{display:flex;align-items:baseline;gap:.14em;white-space:nowrap;font:800 clamp(2rem,1.1rem + 1.5vw,2.9rem)/1 var(--f-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:.46em;font-weight:700;letter-spacing:0;color:var(--sky)}
+.kpi .lbl{display:block;margin-top:10px;color:var(--muted);font-size:var(--t-sm);line-height:1.35}
+@media (max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,1fr);row-gap:var(--s-6)}}
 @media (max-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 .marquee{margin-top:var(--s-7);overflow:hidden;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .marquee .track{display:flex;gap:var(--s-3);width:max-content}
@@ -292,7 +295,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
 
 /* reveal inicial (JS remove) */
 .js [data-r]{opacity:0;transform:translateY(28px)}
-@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
 @media print{.nav,.progress,#net,dialog,.scroll-hint{display:none!important}}
 </style>
 </head>
@@ -322,8 +325,8 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow" data-h>Candidatura · Coordenador de Transporte · RTT Parts · Itajaí (SC)</span>
-      <h1 id="h1"><span class="line">Transporte com custo</span><span class="line">auditado, malha desenhada</span><span class="line"><span class="grad">e decisão por dado.</span></span></h1>
-      <p class="lead" data-h>Sou Lucas Lima Diogo. São seis anos dentro da operação de transporte, três e meio deles no grupo que hoje é a RTT Parts. Uno essa vivência a dados, automação e IA para baixar o custo do frete, proteger o nível de serviço e liderar o time de transportes.</p>
+      <h1 id="h1"><span class="line">Frete auditado.</span><span class="line">Malha desenhada.</span><span class="line grad">Decisão por dado.</span></h1>
+      <p class="lead" data-h>Sou Lucas Lima Diogo. São oito anos no transporte, três e meio deles no grupo que hoje é a RTT Parts, com uma carteira de mais de R$ 10 mi em fretes. Uno essa vivência a dados, automação e IA para baixar o custo do frete, proteger o nível de serviço e liderar o time de transportes.</p>
       <div class="cta" data-h>
         <button class="btn rtt" type="button" data-open-deck data-mag><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Ver apresentação da RTT Parts</button>
         <a class="btn ghost" href="/curriculo-lucas-diogo-rtt.pdf" download data-mag><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Currículo em PDF</a>
@@ -342,7 +345,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
         <figcaption><strong>Lucas Lima Diogo</strong><span>Logística · Transporte · Dados · IA</span></figcaption>
       </figure>
       <div class="float f1"><b>300 mil+</b><small>CT-e analisados</small></div>
-      <div class="float f2"><b>R$ 1 mi+/mês</b><small>em fretes negociados</small></div>
+      <div class="float f2"><b>R$ 10 mi+</b><small>carteira de fretes</small></div>
       <div class="float f3"><span class="chip"><i class="dot"></i><b>Key User SAP</b> · transporte</span></div>
     </div>
   </div>
@@ -353,17 +356,17 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
 <div class="kpis" aria-label="Números de carreira">
   <div class="wrap">
     <div class="kpi-grid">
-      <div class="kpi" data-r><b><span data-count="6">6</span><em>+</em></b><span>anos na operação de transporte</span></div>
-      <div class="kpi" data-r><b><span data-count="300">300</span><em> mil+</em></b><span>CT-e analisados</span></div>
-      <div class="kpi" data-r><b><em>R$ </em><span data-count="500">500</span><em> mi+</em></b><span>em frete mapeado em busca de economia</span></div>
-      <div class="kpi" data-r><b><span data-count="200">200</span><em>+</em></b><span>transportadoras gerenciadas</span></div>
-      <div class="kpi" data-r><b><em>R$ </em><span data-count="1">1</span><em> mi+</em></b><span>por mês em contratos de frete negociados</span></div>
-      <div class="kpi" data-r><b><span data-count="200">200</span><em> mil+</em></b><span>entregas por mês em operação B2C</span></div>
+      <div class="kpi" data-r><b><span data-count="8">8</span><i>+</i></b><span class="lbl">anos no transporte</span></div>
+      <div class="kpi" data-r><b><span data-count="300">300</span><i>mil+</i></b><span class="lbl">CT-e analisados</span></div>
+      <div class="kpi" data-r><b><i>R$</i><span data-count="500">500</span><i>mi+</i></b><span class="lbl">em frete mapeado em busca de economia</span></div>
+      <div class="kpi" data-r><b><span data-count="200">200</span><i>+</i></b><span class="lbl">transportadoras gerenciadas</span></div>
+      <div class="kpi" data-r><b><i>R$</i><span data-count="10">10</span><i>mi+</i></b><span class="lbl">em carteira de fretes</span></div>
+      <div class="kpi" data-r><b><span data-count="200">200</span><i>mil+</i></b><span class="lbl">entregas por mês em operação B2C</span></div>
     </div>
     <div class="marquee" aria-hidden="true"><div class="track" id="mq">
       <span class="chip">Auditoria de CT-e</span><span class="chip">BID de frete</span><span class="chip">TDE · TDA · GRIS · ad valorem</span><span class="chip">Pedágio</span><span class="chip">Malha multi-CD</span><span class="chip">Consolidação de cargas</span><span class="chip">Cabotagem</span><span class="chip">Torre de controle</span><span class="chip">Pátio e docas</span><span class="chip">SLA e OTD</span><span class="chip">Power BI · DAX</span><span class="chip">SAP</span><span class="chip">Python</span><span class="chip">IA aplicada</span><span class="chip">Gestão de equipe</span>
     </div></div>
-    <p class="src">Números públicos no meu LinkedIn e em lucasldiogo.lldworks.com.br.</p>
+    <p class="src">Números da minha trajetória em transporte.</p>
   </div>
 </div>
 
@@ -393,7 +396,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
         <h3>Agro Competence<small>Especialista em frete</small></h3>
         <ul class="list">
           <li>Transporte multicanal: B2C, B2B, inbound e intercompany</li>
-          <li>Contratos de frete acima de R$ 1 milhão por mês e mais de 200 transportadoras parceiras</li>
+          <li>Carteira de fretes acima de R$ 10 mi e mais de 200 transportadoras parceiras</li>
           <li>Estudos de malha para novos negócios e otimização de rotas</li>
           <li>Suporte logístico à rede de franquias e logística reversa</li>
           <li>Liderança de equipe e de projetos da área de transporte</li>
@@ -433,7 +436,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
     <div class="req" id="req">
       <div class="row head"><span>#</span><span>O que a vaga pede</span><span>Onde eu já fiz</span><span>Como entrego na RTT</span></div>
       <div class="row" data-t="custo"><span class="n">01</span><p class="q">Homologar, avaliar e desenvolver transportadoras e parceiros<br><small>inclui Portolog em Navegantes</small></p><p class="done">Mais de 200 transportadoras geridas na Agro Competence; avaliação de performance e KPIs desde a Rech.</p><p class="ai">Scorecard automático por transportadora: prazo, avaria, ocorrência e R$/kg, lidos do CT-e e das ocorrências.</p></div>
-      <div class="row" data-t="custo"><span class="n">02</span><p class="q">Cotações, BIDs, tabelas, reajustes e generalidades<br><small>TDE · TDA · pedágio · GRIS · ad valorem</small></p><p class="done">Contratos acima de R$ 1 mi/mês; frete spot e de tabela desde 2020; negociação na CantuStore, no Zaffari e na Be8.</p><p class="ai">BID com histórico de CT-e por rota, comparação de propostas, checagem do piso ANTT e reajuste discutido com custo real.</p></div>
+      <div class="row" data-t="custo"><span class="n">02</span><p class="q">Cotações, BIDs, tabelas, reajustes e generalidades<br><small>TDE · TDA · pedágio · GRIS · ad valorem</small></p><p class="done">Carteira de fretes acima de R$ 10 mi; frete spot e de tabela desde 2020; negociação na CantuStore, no Zaffari e na Be8.</p><p class="ai">BID com histórico de CT-e por rota, comparação de propostas, checagem do piso ANTT e reajuste discutido com custo real.</p></div>
       <div class="row" data-t="custo"><span class="n">03</span><p class="q">Contratos, acordos de nível de serviço (SLA) e cláusulas de responsabilidade</p><p class="done">Estruturação de processos, indicadores e governança de transporte na Be8 e no Zaffari.</p><p class="ai">Contrato com SLA mensurável e ligado ao painel: o que não é medido não entra na cláusula.</p></div>
       <div class="row" data-t="custo"><span class="n">04</span><p class="q">Orçamento anual de fretes por empresa, CD e modal</p><p class="done">Business cases e estudos de viabilidade para aprovação na diretoria da Be8.</p><p class="ai">Orçamento base zero a partir do histórico de CT-e com sazonalidade, e orçado × realizado todo mês.</p></div>
       <div class="row" data-t="controle"><span class="n">05</span><p class="q">Validar fretes de transferência, redespacho, emergenciais e dedicados</p><p class="done">Auditoria de custo de frete desde a Rech; transporte intercompany na Agro Competence.</p><p class="ai">Regra de aprovação por tipo de frete, com alçada e justificativa registrada para cada emergencial.</p></div>
@@ -473,7 +476,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
         <div class="ph"><img src="/assets/auditoria-planilha-sm.webp" alt="Notebook com planilha de auditoria de frete" loading="lazy"><span class="num">01</span></div>
         <div class="tx">
           <span class="eyebrow">Auditoria de frete</span>
-          <h3>Nenhum CT-e pago sem conferência.</h3>
+          <h3>Nenhum CT‑e pago sem conferência.</h3>
           <dl>
             <div><dt>Como a IA atua</dt><dd>Um leitor de XML recalcula cada CT-e pela tabela vigente (frete peso, cubagem, ad valorem, GRIS, pedágio, TDE e TDA). A IA classifica a divergência e redige a contestação com a evidência anexada.</dd></div>
             <div><dt>O que já existe</dt><dd>FreteLens, painel em HTML que lê XML de CT-e, e a experiência de mais de 300 mil CT-e analisados.</dd></div>
@@ -577,7 +580,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
       <div class="media" data-r><img src="/assets/torre-controle.webp" alt="Painel com mapa de fluxos do Brasil" loading="lazy" data-par><div class="tag"><span class="chip">Foto ilustrativa</span></div></div>
       <div>
         <span class="eyebrow" data-r>Inteligência de frete · indústria multiplanta</span>
-        <h3 data-r>Do XML do CT-e ao mapa de custo por rota.</h3>
+        <h3 data-r>Do XML do CT‑e ao mapa de custo por rota.</h3>
         <p data-r>Criei o mecanismo que lê os XML dos CT-e em massa, normaliza origem, destino e transportadora e transforma a base fiscal em indicador de frete.</p>
         <ul class="list" data-r>
           <li>Mais de 300 mil CT-e e cerca de R$ 500 mi em frete analisados</li>
@@ -687,8 +690,8 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow" data-r>Trajetória</span>
-      <h2 data-r>Seis anos no transporte, cinco segmentos.</h2>
-      <p data-r>Do mais recente para o início, com as datas do meu LinkedIn.</p>
+      <h2 data-r>Oito anos no transporte, cinco segmentos.</h2>
+      <p data-r>Do mais recente para o início. Abaixo, as experiências registradas no meu LinkedIn, a partir de 2020.</p>
     </div>
     <div class="tl" id="tl">
       <div class="rail" aria-hidden="true"><i id="rail"></i></div>
@@ -696,7 +699,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
       <div class="step" data-r><p class="per"><b>LLD · Inteligência & Automação</b>jun/2026 – hoje · remoto</p><div><h4>Fundador</h4><p>Marca própria de soluções em logística e tecnologia: inteligência e auditoria de frete, BID, torre de rastreabilidade, pátio e docas, painéis públicos de mercado e business case entregue a cliente.</p></div></div>
       <div class="step" data-r><p class="per"><b>Comercial Zaffari · Stok Center</b>set/2024 – abr/2026 · Passo Fundo (RS)</p><div><h4>Coordenador de transporte <span style="color:var(--muted);font-weight:500">(jan–abr/2026)</span> · Analista de transporte</h4><p>Coordenação da operação de transporte de um dos maiores CDs do varejo gaúcho, com foco em OTD e nível de serviço; liderança da equipe; Key User do projeto de sorter; app de gestão de docas; auditoria de fretes e implantação de processos no CD novo.</p></div></div>
       <div class="step" data-r><p class="per"><b>CantuStore</b>jun/2023 – set/2024 · Santa Catarina</p><div><h4>Analista de transporte sênior</h4><p>Distribuição de grande volume: gestão e análise de custos de transporte, auditoria de fretes, performance de transportadoras, SAP ERP, negociação de fretes e otimização de rotas e malha.</p></div></div>
-      <div class="step rtt" data-r><p class="per"><b>Agro Competence · grupo RTT</b>jan/2022 – jun/2023 · Itajaí (SC)</p><div><h4>Especialista em frete</h4><p>Transporte multicanal (B2C, B2B, inbound e intercompany), contratos de R$ 1 mi+/mês, mais de 200 transportadoras, estudos de malha, suporte à rede de franquias, logística reversa e liderança de equipe.</p></div></div>
+      <div class="step rtt" data-r><p class="per"><b>Agro Competence · grupo RTT</b>jan/2022 – jun/2023 · Itajaí (SC)</p><div><h4>Especialista em frete</h4><p>Transporte multicanal (B2C, B2B, inbound e intercompany), carteira de fretes acima de R$ 10 mi, mais de 200 transportadoras, estudos de malha, suporte à rede de franquias, logística reversa e liderança de equipe.</p></div></div>
       <div class="step rtt" data-r><p class="per"><b>Rech · grupo RTT</b>jan/2020 – jan/2022 · Itajaí (SC)</p><div><h4>Analista de transporte</h4><p>Inbound e outbound, frete spot e tabelas, cadastros, auditoria de custos, avaliação de transportadoras, criação dos KPIs da área e desenvolvimento da equipe.</p></div></div>
     </div>
 
@@ -754,6 +757,7 @@ dialog iframe{width:100%;height:calc(100% - 52px);border:0;display:block;backgro
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
 <script>
 (()=>{
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -816,13 +820,15 @@ $$('.filters button').forEach(b=>b.addEventListener('click',()=>{
   $$('.filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   const f=b.dataset.f, st=(window.Flip&&!reduce)?Flip.getState(rows):null;
   rows.forEach(r=>r.classList.toggle('hide',f!=='all'&&r.dataset.t!==f));
-  if(st) Flip.from(st,{duration:.55,ease:'power3.out',onEnter:els=>gsap.fromTo(els,{opacity:0,y:16},{opacity:1,y:0,duration:.45,stagger:.035})});
-  if(window.ScrollTrigger) ScrollTrigger.refresh();
+  if(st) Flip.from(st,{duration:.55,ease:'power3.out',onEnter:els=>gsap.fromTo(els,{opacity:0,y:16},{opacity:1,y:0,duration:.45,stagger:.035}),onComplete:()=>window.ScrollTrigger&&ScrollTrigger.refresh()});
+  else if(window.ScrollTrigger) ScrollTrigger.refresh();
 }));
 
 /* ---------- GSAP ---------- */
 if(!window.gsap){ document.documentElement.classList.remove('js'); return; }
-gsap.registerPlugin(ScrollTrigger,SplitText,Flip);
+gsap.registerPlugin(ScrollTrigger,SplitText,Flip,ScrollToPlugin);
+/* rolagem suave por JS (CSS smooth atrapalha a medição do ScrollTrigger) */
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&$(id);if(!t)return;e.preventDefault();gsap.to(window,{scrollTo:{y:t,offsetY:id==='#topo'?0:70,autoKill:true},duration:reduce?0:1.1,ease:'power3.inOut'});history.replaceState(null,'',id);}));
 const mm=gsap.matchMedia();
 
 gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
@@ -880,6 +886,10 @@ mm.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)',()=>{
 });
 mm.add('(prefers-reduced-motion: reduce)',()=>{ gsap.set('[data-r]',{opacity:1,y:0}); });
 
+/* recalcula as posições sempre que a altura da página mudar (fontes, imagens, filtros) */
+let lastH=0, rt; ScrollTrigger.addEventListener('refresh',()=>{lastH=document.body.scrollHeight;});
+new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(document.body.scrollHeight-lastH)>2) ScrollTrigger.refresh();},180);}).observe($('main'));
+document.fonts.ready.then(()=>ScrollTrigger.refresh());
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
