@@ -1,0 +1,11 @@
+# Aplicações de logística e transporte
+
+Código que abre direto no navegador, sem instalação e com dados fictícios ou públicos.
+
+| Aplicação | Abrir | Documentação |
+|---|---|---|
+| Gestão de Docas | `gestao-docas/index.html` | [Leia](../projetos/gestao-docas/README.md) |
+| FreteLens | `fretelens/index.html` | [Leia](../projetos/fretelens/README.md) |
+| Piso Mínimo ANTT | `piso-minimo-antt/index.html` | [Leia](../projetos/piso-minimo-antt/README.md) |
+
+Testes: `node --test` na raiz do repositório (Node 22 ou mais novo).

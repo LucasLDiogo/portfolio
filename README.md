@@ -10,6 +10,21 @@
 
 ---
 
+## Logística e transporte
+
+Sistemas para dores do dia a dia da operação. O [código](apps/README.md) dos três primeiros está aqui e abre direto no navegador.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="projetos/gestao-docas/README.md"><img src="assets/gestao-docas/desktop.webp" alt="Gestão de Docas"/></a><br/><b><a href="projetos/gestao-docas/README.md">Gestão de Docas</a></b><br/><sub>Docas ao vivo, etapas e tempo limite</sub></td>
+<td width="50%" valign="top"><a href="projetos/fretelens/README.md"><img src="assets/fretelens/desktop.webp" alt="FreteLens"/></a><br/><b><a href="projetos/fretelens/README.md">FreteLens</a></b><br/><sub>Indicadores de frete a partir do XML do CT-e</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="projetos/piso-minimo-antt/README.md"><img src="assets/piso-antt/desktop.webp" alt="Piso Mínimo de Frete ANTT"/></a><br/><b><a href="projetos/piso-minimo-antt/README.md">Piso Mínimo de Frete ANTT</a></b><br/><sub>Cotação com rota, pedágio e retorno vazio</sub></td>
+<td width="50%" valign="top"><a href="projetos/wms-3d/README.md"><img src="assets/wms-3d/desktop.webp" alt="WMS 3D"/></a><br/><b><a href="projetos/wms-3d/README.md">WMS 3D</a></b><br/><sub>Gêmeo digital do armazém e slotting</sub></td>
+</tr>
+</table>
+
 ## Destaques
 
 <table>
@@ -54,6 +69,10 @@ Todos compartilham o mesmo núcleo de contas, cobrança e e-mail. [Ver a arquite
 
 | Projeto | Tipo | Link |
 |---|---|---|
+| [Gestão de Docas](projetos/gestao-docas/README.md) | Centro de distribuição · Operação ao vivo | [código](apps/gestao-docas/) |
+| [FreteLens](projetos/fretelens/README.md) | Transporte · Business Intelligence | [código](apps/fretelens/) |
+| [Piso Mínimo de Frete ANTT](projetos/piso-minimo-antt/README.md) | Transporte · Cotação de frete | [código](apps/piso-minimo-antt/) |
+| [WMS 3D](projetos/wms-3d/README.md) | Armazenagem · Inventário · 3D | repositório privado |
 | [LLD Works](projetos/lld-works-plataforma/README.md) | SaaS · Plataforma | [produtos.lldworks.com.br](https://produtos.lldworks.com.br/) |
 | [AgentWorks](projetos/agentworks/README.md) | SaaS · IA · WhatsApp | [agentworks.lldworks.com.br](https://agentworks.lldworks.com.br/) |
 | [ServiceWorks](projetos/serviceworks/README.md) | SaaS · Gestão | [serviceworks.lldworks.com.br](https://serviceworks.lldworks.com.br/) |
@@ -97,4 +116,4 @@ Projetos feitos com dados internos de empresas. Aparecem aqui só como descriç�
 
 ---
 
-<sub>Prints e vídeos capturados dos sites publicados em novembro de 2026. Demonstrações usam dados fictícios; painéis usam fontes públicas. Veja [PRIVACIDADE.md](PRIVACIDADE.md).</sub>
+<sub>Prints e vídeos capturados em novembro e dezembro de 2026. Quando o painel foi feito para uma empresa, a marca dela foi retirada das imagens. Demonstrações usam dados fictícios; painéis usam fontes públicas. Veja [PRIVACIDADE.md](PRIVACIDADE.md).</sub>

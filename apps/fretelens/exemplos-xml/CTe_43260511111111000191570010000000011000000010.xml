@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cteProc xmlns="http://www.portalfiscal.inf.br/cte" versao="4.00"><CTe xmlns="http://www.portalfiscal.inf.br/cte"><infCte Id="CTe43260511111111000191570010000000011000000010" versao="4.00">
+<ide><cUF>43</cUF><cCT>1</cCT><CFOP>6353</CFOP><natOp>PRESTACAO</natOp><mod>57</mod><serie>1</serie><nCT>1</nCT><dhEmi>2026-02-11T10:00:00-03:00</dhEmi><tpImp>1</tpImp><tpEmis>1</tpEmis><cDV>0</cDV><tpAmb>1</tpAmb><tpCTe>0</tpCTe><procEmi>0</procEmi><verProc>1</verProc>
+<cMunEnv>4314100</cMunEnv><xMunEnv>Passo Fundo</xMunEnv><UFEnv>RS</UFEnv><modal>01</modal><tpServ>0</tpServ>
+<cMunIni>4305108</cMunIni><xMunIni>Caxias do Sul</xMunIni><UFIni>RS</UFIni><cMunFim>3550308</cMunFim><xMunFim>São Paulo</xMunFim><UFFim>SP</UFFim><retira>1</retira>
+<toma3><toma>0</toma></toma3></ide>
+<emit><CNPJ>11111111000191</CNPJ><IE>1</IE><xNome>TRANSPORTADORA UM LTDA</xNome><enderEmit><xLgr>RUA A</xLgr><nro>1</nro><xBairro>CENTRO</xBairro><cMun>4106902</cMun><xMun>Curitiba</xMun><CEP>80010000</CEP><UF>PR</UF></enderEmit><CRT>3</CRT></emit>
+<rem><CNPJ>99988877000108</CNPJ><IE>1</IE><xNome>EMPRESA TESTE MATRIZ</xNome><enderReme><xLgr>RUA A</xLgr><nro>1</nro><xBairro>CENTRO</xBairro><cMun>4314100</cMun><xMun>Passo Fundo</xMun><CEP>99010000</CEP><UF>RS</UF></enderReme></rem>
+<dest><CNPJ>12345678000195</CNPJ><IE>1</IE><xNome>CLIENTE XPTO LTDA</xNome><enderDest><xLgr>RUA A</xLgr><nro>1</nro><xBairro>CENTRO</xBairro><cMun>3550308</cMun><xMun>São Paulo</xMun><CEP>01001000</CEP><UF>SP</UF></enderDest></dest>
+<vPrest><vTPrest>4500.00</vTPrest><vRec>4500.00</vRec><Comp><xNome>FRETE PESO</xNome><vComp>4500.00</vComp></Comp></vPrest>
+<imp><ICMS><ICMS00><CST>00</CST><vBC>4500.00</vBC><pICMS>12.00</pICMS><vICMS>540.00</vICMS></ICMS00></ICMS></imp>
+<infCTeNorm><infCarga><vCarga>69000.00</vCarga><proPred>MATERIA-PRIMA A GRANEL</proPred>
+<infQ><cUnid>01</cUnid><tpMed>PESO BASE CALCULO</tpMed><qCarga>33000.0000</qCarga></infQ>
+<infQ><cUnid>01</cUnid><tpMed>PESO BRUTO</tpMed><qCarga>30000.0000</qCarga></infQ>
+<infQ><cUnid>03</cUnid><tpMed>UNIDADES</tpMed><qCarga>10.0000</qCarga></infQ></infCarga>
+<infDoc><infNFe><chave>44444444444444444444444444444444444444444444</chave></infNFe></infDoc><infModal versaoModal="4.00"><rodo><RNTRC>12345678</RNTRC></rodo></infModal></infCTeNorm>
+</infCte></CTe><protCTe versao="4.00"><infProt><tpAmb>1</tpAmb><verAplic>1</verAplic><chCTe>43260511111111000191570010000000011000000010</chCTe><dhRecbto>2026-01-01T10:00:00-03:00</dhRecbto><nProt>1</nProt><digVal>x</digVal><cStat>100</cStat><xMotivo>Autorizado o uso do CT-e</xMotivo></infProt></protCTe></cteProc>

@@ -23,12 +23,6 @@ Prestação de contas de viagem em papel e e-mail: nota perdida, aprovação len
   <img src="../../assets/despesas/mobile.webp" width="22%" alt="Celular"/>
 </p>
 
-## Vídeo — como funciona
-
-![Navegação animada](../../assets/despesas/preview.webp)
-
-🎬 [Baixar o vídeo completo (MP4)](../../assets/despesas/tour.mp4)
-
 ## Arquitetura
 ```mermaid
 flowchart LR

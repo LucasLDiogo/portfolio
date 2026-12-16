@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão de Docas · Lucas L. Diogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0C10;
+  --s1:#12151B;
+  --s2:#1A1E27;
+  --s3:#232833;
+  --bd:#2A303C;
+  --t1:#E8EAED;
+  --t2:#9AA3B2;
+  --t3:#5B6472;
+  --brand:#3D6BFF;
+  --brand-dark:#2A4FD0;
+  --free:#2DD4A7;
+  --amber:#F5A623;
+  --blue:#4A90E2;
+  --red:#EF4444;
+  --fs:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fm:'JetBrains Mono','IBM Plex Mono',ui-monospace,'SF Mono',Consolas,monospace;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--t1);font-family:var(--fs);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.hidden{display:none !important}
+a{color:inherit}
+
+/* focus visibility — brand red ring */
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:0}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:6px}
+
+/* ============ SCREENS (login / no-role / loading) ============ */
+#loadingScreen{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--bg);gap:14px;z-index:500;
+}
+.spinner{
+  width:34px;height:34px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--brand);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-label{font-family:var(--fm);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--t2)}
+
+.screen-center{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 20%, #14181f 0%, var(--bg) 65%);
+  padding:20px;z-index:400;
+}
+.auth-card{
+  width:100%;max-width:380px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;
+  padding:36px 32px;box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.auth-logo{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px}
+.auth-logo img{height:52px;width:auto}
+.auth-title{font-size:15px;font-weight:700;text-align:center;color:var(--t1);line-height:1.4}
+.auth-sub{font-size:12.5px;color:var(--t2);text-align:center;margin-top:4px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--t2);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--s2);border:1px solid var(--bd);color:var(--t1);
+  font-size:14px;padding:11px 12px;border-radius:8px;outline:none;transition:border-color .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
+.field-err{color:var(--red);font-size:12px;margin-top:6px;min-height:1px}
+.btn{
+  font-weight:600;font-size:13.5px;letter-spacing:.2px;padding:11px 18px;border-radius:8px;border:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:filter .15s,transform .08s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);color:#fff;width:100%}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--t2);border:1px solid var(--bd)}
+.btn-ghost:hover{background:var(--s2);color:var(--t1)}
+.btn-secondary{background:var(--s3);color:var(--t1);border:1px solid var(--bd)}
+.btn-secondary:hover{background:var(--bd)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{filter:brightness(1.1)}
+.btn-block-action{background:transparent;border:1px solid var(--red);color:var(--red)}
+.btn-block-action:hover{background:rgba(239,68,68,.1)}
+.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:6px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.no-role-icon{font-size:40px;text-align:center;margin-bottom:10px}
+
+/* ============ APP SHELL ============ */
+#app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  background:var(--s1);border-bottom:1px solid var(--bd);padding:0 22px;
+  display:flex;align-items:center;gap:22px;min-height:72px;position:sticky;top:0;z-index:60;
+}
+.brand-block{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.brand-block img{height:30px;width:auto}
+.brand-title{font-size:14px;font-weight:700;color:var(--t1);line-height:1.25}
+.brand-title small{display:block;font-size:10.5px;font-weight:600;color:var(--t3);letter-spacing:.5px;text-transform:uppercase}
+.topbar-tabs{display:flex;gap:2px;margin-left:8px}
+.tab-btn{
+  background:none;border:none;color:var(--t2);font-weight:600;font-size:13px;letter-spacing:.2px;
+  padding:10px 14px;border-radius:8px 8px 0 0;border-bottom:2px solid transparent;transition:all .15s;
+}
+.tab-btn:hover{color:var(--t1);background:var(--s2)}
+.tab-btn.active{color:var(--t1);border-bottom-color:var(--brand)}
+.topbar-spacer{flex:1}
+.sync-badge{
+  font-family:var(--fm);font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--bd);background:var(--s2);
+}
+.sync-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.sync-dot.on{background:var(--free);box-shadow:0 0 6px var(--free)}
+.sync-dot.off{background:var(--red);box-shadow:0 0 6px var(--red)}
+.user-block{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:1px solid var(--bd);white-space:nowrap}
+.user-name{font-size:12.5px;font-weight:600;color:var(--t1);line-height:1.3}
+.user-role{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px}
+
+main{flex:1;padding:22px;max-width:1500px;width:100%;margin:0 auto}
+.tabpanel{display:none}
+.tabpanel.active{display:block}
+
+.live-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:14px;flex-wrap:wrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--t2)}
+.legend-dot{width:9px;height:9px;border-radius:3px;flex:none}
+
+.pav-group{margin-bottom:30px}
+.pav-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pav-name{font-family:var(--fm);font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.pav-count{font-size:11.5px;color:var(--t3)}
+.pav-rule{flex:1;height:1px;background:var(--bd)}
+.dock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+
+.dock-card{
+  background:var(--s1);border:1px solid var(--bd);border-radius:var(--radius);padding:14px;
+  cursor:pointer;position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column;
+  transition:border-color .15s,transform .1s;
+}
+.dock-card:hover{border-color:var(--t3);transform:translateY(-1px)}
+.dock-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--card-accent,var(--t3));
+}
+.dock-card.sla-late{box-shadow:0 0 0 1px var(--red),0 0 16px rgba(239,68,68,.35)}
+.dock-num{font-family:var(--fm);font-size:26px;font-weight:700;line-height:1;color:var(--t1)}
+.dock-label-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.dock-status-chip{
+  font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 7px;border-radius:4px;
+}
+.dock-body{flex:1;display:flex;flex-direction:column;gap:3px}
+.dock-carrier{font-size:12.5px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-plate{font-family:var(--fm);font-size:11px;color:var(--t2);letter-spacing:.5px}
+.dock-stores{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-free-label{font-size:12px;color:var(--t3);margin-top:auto}
+.dock-blocked-reason{font-size:11px;color:var(--red);margin-top:auto;line-height:1.35}
+.dock-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+.dock-elapsed{font-family:var(--fm);font-size:12px;font-weight:600;color:var(--t2)}
+.sla-badge{font-family:var(--fm);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.3px}
+.sla-ok{background:rgba(45,212,167,.14);color:var(--free)}
+.sla-warn{background:rgba(245,166,35,.16);color:var(--amber)}
+.sla-late{background:rgba(239,68,68,.18);color:var(--red)}
+
+.empty-note{color:var(--t3);font-size:13px;padding:30px;text-align:center;border:1px dashed var(--bd);border-radius:var(--radius)}
+
+/* ============ DRAWER ============ */
+#drawer{position:fixed;inset:0;z-index:200;display:flex;justify-content:flex-end}
+#drawer[hidden]{display:none}
+.drawer-backdrop{position:absolute;inset:0;background:rgba(4,5,8,.6)}
+.drawer-panel{
+  position:relative;width:min(440px,100%);height:100%;background:var(--s1);border-left:1px solid var(--bd);
+  display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.45);
+}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 20px 14px;border-bottom:1px solid var(--bd)}
+.drawer-title{font-family:var(--fm);font-size:20px;font-weight:700;color:var(--t1);line-height:1.15}
+.drawer-subtitle{font-size:12px;color:var(--t3);margin-top:4px}
+.drawer-close{background:var(--s2);border:1px solid var(--bd);color:var(--t2);width:32px;height:32px;border-radius:8px;font-size:16px;line-height:1;flex:none}
+.drawer-close:hover{color:var(--t1);background:var(--s3)}
+.drawer-panel{overflow-y:auto}
+.dock-footer{flex-wrap:wrap;gap:4px 8px}
+.sla-badge,.dock-elapsed{white-space:nowrap}
+.drawer-head{position:sticky;top:0;background:var(--s1);z-index:1}
+.drawer-body{flex:none;padding:20px}
+#openWalkInBtn{width:auto;white-space:nowrap}
+.tab-btn{white-space:nowrap}
+.drawer-actions{padding:16px 20px 22px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:10px}
+
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 11px;border-radius:20px;margin-bottom:16px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.detail-grid.full{grid-template-columns:1fr}
+.detail-item label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--t3);margin-bottom:4px}
+.detail-item span,.detail-item div.val{font-size:14px;color:var(--t1)}
+.detail-item .val.mono{font-size:14px}
+.divider{height:1px;background:var(--bd);margin:16px 0}
+.inline-form{background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-top:6px}
+.inline-form-title{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:10px}
+.inline-form .field{margin-bottom:10px}
+.inline-form-actions{display:flex;gap:8px;margin-top:4px}
+.err-banner{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#ffb4b0;font-size:12.5px;padding:10px 12px;border-radius:8px;margin-bottom:14px;line-height:1.4}
+.ok-banner{background:rgba(45,212,167,.1);border:1px solid rgba(45,212,167,.35);color:var(--free);font-size:12.5px;padding:10px 12px;border-radius:8px;margin-bottom:14px}
+
+.pv-group-select{margin-bottom:12px}
+.pv-group-select-title{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px}
+.dock-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.dock-pick{
+  background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:8px 4px;text-align:center;
+  font-family:var(--fm);font-size:13px;font-weight:700;color:var(--t2);
+}
+.dock-pick.selected{border-color:var(--free);color:var(--free);background:rgba(45,212,167,.1)}
+.dock-pick-locked{
+  font-family:var(--fm);font-size:22px;font-weight:700;color:var(--free);background:rgba(45,212,167,.08);
+  border:1px solid rgba(45,212,167,.35);border-radius:8px;padding:12px;text-align:center;margin-bottom:4px;
+}
+
+/* ============ HISTÓRICO ============ */
+.filters-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--radius);padding:16px}
+.filters-row .field{margin-bottom:0;min-width:150px}
+.filters-note{font-size:11.5px;color:var(--t3);margin:10px 0 16px}
+.table-wrap{background:var(--s1);border:1px solid var(--bd);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  background:var(--s2);font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--t2);padding:10px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap;
+}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--bd);color:var(--t1);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--s2)}
+.status-tag{font-family:var(--fm);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.3px}
+.table-footer{display:flex;justify-content:center;padding:16px}
+.table-empty{padding:40px;text-align:center;color:var(--t3)}
+
+/* ============ CONFIG ============ */
+.cfg-section{background:var(--s1);border:1px solid var(--bd);border-radius:var(--radius);padding:20px;margin-bottom:20px;max-width:640px}
+.cfg-section h2{font-size:14px;font-weight:700;margin:0 0 4px}
+.cfg-section .cfg-desc{font-size:12px;color:var(--t3);margin-bottom:16px}
+.cfg-dock-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);gap:10px}
+.cfg-dock-row:last-child{border-bottom:none}
+.cfg-dock-id{font-family:var(--fm);font-weight:700;font-size:13px}
+.cfg-dock-status{font-size:11px;color:var(--t3)}
+
+/* ============ TOASTS ============ */
+#toastHost{position:fixed;bottom:20px;right:20px;z-index:800;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.toast{
+  background:var(--s2);border:1px solid var(--bd);font-size:13px;font-weight:600;padding:12px 16px;border-radius:8px;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;max-width:340px;
+}
+.toast.err{border-color:rgba(239,68,68,.5);color:#ffb4b0}
+.toast.ok{border-color:rgba(45,212,167,.4);color:var(--free)}
+
+@media (max-width:720px){
+  .topbar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:10px}
+  .topbar-tabs{order:3;width:100%}
+  .user-block{border-left:none;padding-left:0}
+  main{padding:14px}
+  .drawer-panel{width:100%}
+}
+.dock-footer{flex-wrap:wrap;gap:4px 8px}
+</style>
+</head>
+<body>
+
+<div id="loadingScreen">
+  <div class="spinner" role="status" aria-label="Carregando"></div>
+  <div class="loading-label">Conectando…</div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="brand-block">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#3D6BFF"/><path d="M7 23V11h16v12M11 23v-7h8v7M11 19.500h8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div class="brand-title">Gestão de Docas<small>Demonstração · dados fictícios</small></div>
+    </div>
+    <nav class="topbar-tabs" role="tablist" aria-label="Seções">
+      <button class="tab-btn active" id="tabBtnLive" role="tab" aria-selected="true" aria-controls="tabLive">Operação ao Vivo</button>
+      <button class="tab-btn" id="tabBtnHistorico" role="tab" aria-selected="false" aria-controls="tabHistorico">Histórico</button>
+      <button class="tab-btn hidden" id="tabBtnConfig" role="tab" aria-selected="false" aria-controls="tabConfig">Configurações</button>
+    </nav>
+    <div class="topbar-spacer"></div>
+    <button class="btn btn-primary btn-sm hidden" id="openWalkInBtn">+ Registrar Chegada</button>
+    <div class="sync-badge" id="syncBadge"><span class="sync-dot on" id="syncDot"></span><span id="syncLabel">Salvo neste navegador</span></div>
+    <div class="user-block">
+      <div class="field" style="margin:0">
+        <label for="operatorNameInput" style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px">Seu nome (fica no histórico)</label>
+        <input type="text" id="operatorNameInput" placeholder="opcional" autocomplete="off" style="width:160px;padding:6px 10px">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="tabLive" class="tabpanel active">
+      <div class="live-toolbar">
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--free)"></span>Livre</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Ocupada / carregando</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Carregada</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>Bloqueada / SLA estourado</span>
+        </div>
+      </div>
+      <div id="pavilionGroups"></div>
+    </section>
+
+    <section id="tabHistorico" class="tabpanel">
+      <div class="filters-row">
+        <div class="field">
+          <label for="histFrom">De</label>
+          <input type="date" id="histFrom">
+        </div>
+        <div class="field">
+          <label for="histTo">Até</label>
+          <input type="date" id="histTo">
+        </div>
+        <div class="field">
+          <label for="histPavilion">Pavilhão</label>
+          <select id="histPavilion"><option value="">Todos</option></select>
+        </div>
+        <button class="btn btn-secondary" id="histFilterBtn">Filtrar</button>
+        <button class="btn btn-ghost" id="histExportBtn">Exportar CSV</button>
+      </div>
+      <p class="filters-note">A exportação em CSV inclui apenas as linhas já carregadas na tela (use "Carregar mais" antes de exportar, se precisar de mais registros).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Data</th><th>Pavilhão</th><th>Doca</th><th>Status</th>
+              <th>Transportadora</th><th>Placa</th><th>Veículo</th><th>Lojas</th><th>Chegada</th><th>Liberado</th>
+            </tr>
+          </thead>
+          <tbody id="histTbody"></tbody>
+        </table>
+        <div class="table-empty hidden" id="histEmpty">Nenhum atendimento encontrado para o período selecionado.</div>
+      </div>
+      <div class="table-footer">
+        <button class="btn btn-secondary hidden" id="histLoadMoreBtn">Carregar mais</button>
+      </div>
+    </section>
+
+    <section id="tabConfig" class="tabpanel">
+      <div class="cfg-section">
+        <h2>Limites de SLA</h2>
+        <p class="cfg-desc">Tempo máximo esperado em cada etapa, em minutos. Acima de 75% do limite o badge fica âmbar; ao atingir o limite, fica vermelho.</p>
+        <div class="field">
+          <label for="slaAtDock">Minutos em "Na Doca" (aguardando início do carregamento)</label>
+          <input type="number" id="slaAtDock" min="1" step="1">
+        </div>
+        <div class="field">
+          <label for="slaLoading">Minutos em "Carregando"</label>
+          <input type="number" id="slaLoading" min="1" step="1">
+        </div>
+        <div class="field-err" id="slaError" role="alert"></div>
+        <button class="btn btn-primary" id="slaSaveBtn" style="width:auto">Salvar limites</button>
+      </div>
+
+      <div class="cfg-section">
+        <h2>Dados da demonstração</h2>
+        <p class="cfg-desc">Volta ao cenário inicial e apaga as alterações feitas neste navegador.</p>
+        <button class="btn btn-secondary" id="demoResetBtn" style="width:auto">Restaurar cenário inicial</button>
+      </div>
+
+      <div class="cfg-section" style="max-width:760px">
+        <h2>Docas — bloqueio</h2>
+        <p class="cfg-desc">Somente docas livres podem ser bloqueadas ou colocadas em manutenção.</p>
+        <div id="cfgDockList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title" id="drawerTitle">—</div>
+        <div class="drawer-subtitle" id="drawerSubtitle"></div>
+      </div>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Fechar painel">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-actions" id="drawerActions"></div>
+  </div>
+</aside>
+
+<div id="toastHost" aria-live="polite" aria-atomic="true"></div>
+
+<!-- GSAP core + Flip -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Flip.min.js"></script>
+<!-- Camada de dados da demonstração (localStorage) -->
+<script src="dados-demo.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     HELPERS DE SEGURANÇA
+  ============================================================ */
+  function esc(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function escJs(s) { return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+  function escAttrJs(s) { return esc(escJs(s)); }
+
+  /* ============================================================
+     ESTADO GLOBAL DA UI
+  ============================================================ */
+  var STATE = {
+    user: null,
+    docks: {},
+    appts: {},
+    prevDockStatus: {},
+    pavilions: ['PV1', 'PV2', 'PV3'],
+    pavColors: { PV1:'#3b82f6', PV2:'#10b981', PV3:'#f59e0b' },
+    slaConfig: { AT_DOCK: 60, LOADING: 90 },
+    activeTab: 'live',
+    unsubDocks: null,
+    unsubAppts: null,
+    drawer: { open: false, mode: null, payload: null, lastFocusEl: null },
+    historico: { rows: [], lastDoc: null, hasMore: false, loading: false, from: '', to: '', pavilion: '' },
+    tickTimer: null
+  };
+
+  var VTYPES = ['Carreta', 'Truck', 'Bitruck'];
+
+  var STATUS_LABEL = {
+    SCHEDULED: 'Agendado', CHECKED_IN: 'Check-in', AT_DOCK: 'Na Doca', LOADING: 'Carregando',
+    LOADED: 'Carregado', RELEASED: 'Liberado', CANCELED: 'Cancelado', NO_SHOW: 'Não Compareceu'
+  };
+  var DOCK_STATUS_LABEL = { FREE: 'Livre', OCCUPIED: 'Ocupada', BLOCKED: 'Bloqueada', MAINTENANCE: 'Manutenção' };
+
+  var TRANSITION_BTN_LABEL = {
+    CHECKED_IN: 'Confirmar Check-in',
+    AT_DOCK: 'Enviar para Doca',
+    LOADING: 'Iniciar Carregamento',
+    LOADED: 'Marcar Carregado',
+    RELEASED: 'Liberar Doca',
+    CANCELED: 'Cancelar Atendimento',
+    NO_SHOW: 'Marcar Não Compareceu'
+  };
+
+  /* ============================================================
+     GSAP — todo uso é condicional; sem GSAP, tudo ainda funciona.
+  ============================================================ */
+  var mm = null;
+  var reduceMotion = false;
+  if (window.gsap && window.gsap.matchMedia) {
+    mm = window.gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: reduce)', function () { reduceMotion = true; return function () { reduceMotion = false; }; });
+  }
+
+  function flipAnimateCard(el) {
+    if (!window.gsap || reduceMotion) return;
+    window.gsap.fromTo(el,
+      { scaleY: 0.55, transformOrigin: '50% 50%', boxShadow: '0 0 0 2px rgba(227,30,36,.55)' },
+      { scaleY: 1, boxShadow: '0 0 0 0 rgba(227,30,36,0)', duration: 0.42, ease: 'power3.out' });
+  }
+
+  var drawerTl = null;
+  function buildDrawerTimeline() {
+    if (!window.gsap) return null;
+    var panel = document.querySelector('.drawer-panel');
+    var backdrop = document.getElementById('drawerBackdrop');
+    var tl = window.gsap.timeline({ paused: true });
+    if (reduceMotion) {
+      tl.set(backdrop, { autoAlpha: 0 }).set(panel, { xPercent: 0 }).to(backdrop, { autoAlpha: 1, duration: 0.01 });
+      return tl;
+    }
+    tl.set(panel, { xPercent: 100 })
+      .set(backdrop, { autoAlpha: 0 })
+      .to(backdrop, { autoAlpha: 1, duration: 0.18 }, 0)
+      .to(panel, { xPercent: 0, duration: 0.32, ease: 'power3.out' }, 0);
+    return tl;
+  }
+
+  /* ============================================================
+     TOASTS
+  ============================================================ */
+  function toast(msg, kind) {
+    var host = document.getElementById('toastHost');
+    var el = document.createElement('div');
+    el.className = 'toast' + (kind === 'err' ? ' err' : kind === 'ok' ? ' ok' : '');
+    el.textContent = msg;
+    host.appendChild(el);
+    if (window.gsap && !reduceMotion) {
+      window.gsap.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 });
+    }
+    setTimeout(function () {
+      if (window.gsap && !reduceMotion) {
+        window.gsap.to(el, { opacity: 0, y: 8, duration: 0.25, onComplete: function () { el.remove(); } });
+      } else {
+        el.remove();
+      }
+    }, 4200);
+  }
+
+  /* ============================================================
+     FORMATAÇÃO
+  ============================================================ */
+  function tsToMs(ts) {
+    if (!ts) return null;
+    if (typeof ts.toMillis === 'function') return ts.toMillis();
+    var d = new Date(ts); return isNaN(d.getTime()) ? null : d.getTime();
+  }
+  function fmtElapsed(ms) {
+    if (ms === null || ms === undefined) return '—';
+    var totalMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+    var h = Math.floor(totalMin / 60), m = totalMin % 60;
+    return h > 0 ? (h + 'h ' + String(m).padStart(2, '0') + 'm') : (m + 'm');
+  }
+  function fmtDateTime(ts) {
+    var ms = tsToMs(ts);
+    if (ms === null) return '—';
+    var d = new Date(ms);
+    return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+  function fmtDateOnly(ymd) {
+    if (!ymd) return '—';
+    var parts = ymd.split('-');
+    return parts.length === 3 ? (parts[2] + '/' + parts[1] + '/' + parts[0]) : ymd;
+  }
+
+  /* ============================================================
+     ACESSO — a demonstração abre direto, sem login
+  ============================================================ */
+  function showScreen(id) {
+    ['loadingScreen', 'app'].forEach(function (sid) {
+      document.getElementById(sid).classList.toggle('hidden', sid !== id);
+    });
+  }
+
+  function wireAuthForms() {
+    var input = document.getElementById('operatorNameInput');
+    var saved = '';
+    try { saved = localStorage.getItem('doca_operator_name') || ''; } catch (e) {}
+    if (saved) { input.value = saved; DocaData.setDisplayName(saved); }
+    input.addEventListener('change', function () {
+      var v = input.value.trim();
+      DocaData.setDisplayName(v);
+      try { localStorage.setItem('doca_operator_name', v); } catch (e) {}
+    });
+  }
+
+  function onAuthChanged(user) {
+    STATE.user = user;
+    if (!user) {
+      teardownListeners();
+      showScreen('loadingScreen');
+      return;
+    }
+    applyPermissionsToUI();
+    showScreen('app');
+    setupListenersOnce();
+  }
+
+  function applyPermissionsToUI() {
+    // DocaData.can() sempre retorna true agora (sem papéis) — mantido só
+    // pra não precisar mudar todos os pontos da UI que já chamam can('...').
+    var canLiveOps = DocaData.can('live_ops');
+    var canManageSla = DocaData.can('manage_sla');
+    document.getElementById('openWalkInBtn').classList.toggle('hidden', !canLiveOps || STATE.activeTab !== 'live');
+    document.getElementById('tabBtnConfig').classList.toggle('hidden', !canManageSla);
+    if (STATE.activeTab === 'config' && !canManageSla) switchTab('live');
+  }
+
+  /* ============================================================
+     LISTENERS (docks / appointments) — iniciados uma única vez
+  ============================================================ */
+  var listenersStarted = false;
+  function setupListenersOnce() {
+    if (listenersStarted) return;
+    listenersStarted = true;
+    STATE.unsubDocks = DocaData.listenDocks(function (docks) {
+      STATE.docks = docks;
+      renderDocks();
+      renderConfigDockList();
+      refreshDrawerIfShowingDock();
+    });
+    STATE.unsubAppts = DocaData.listenActiveAppointments(function (appts) {
+      STATE.appts = appts;
+      renderDocks();
+      refreshDrawerIfShowingDock();
+    });
+    DocaData.getSlaConfig().then(function (cfg) {
+      STATE.slaConfig = cfg;
+      document.getElementById('slaAtDock').value = cfg.AT_DOCK || 60;
+      document.getElementById('slaLoading').value = cfg.LOADING || 90;
+      renderDocks();
+    });
+    loadPavilionsConfig();
+    if (!STATE.tickTimer) {
+      STATE.tickTimer = setInterval(function () { renderDocks(); }, 30000);
+    }
+  }
+  function teardownListeners() {
+    if (STATE.unsubDocks) { STATE.unsubDocks(); STATE.unsubDocks = null; }
+    if (STATE.unsubAppts) { STATE.unsubAppts(); STATE.unsubAppts = null; }
+    if (STATE.tickTimer) { clearInterval(STATE.tickTimer); STATE.tickTimer = null; }
+    listenersStarted = false;
+    STATE.docks = {}; STATE.appts = {}; STATE.prevDockStatus = {};
+  }
+
+  function loadPavilionsConfig() {
+    STATE.pavilions = DocaData.pavilions.slice();
+    renderDocks();
+    populateHistPavilionSelect();
+  }
+
+  /* ============================================================
+     TABS
+  ============================================================ */
+  function switchTab(tab) {
+    STATE.activeTab = tab;
+    ['live', 'historico', 'config'].forEach(function (t) {
+      document.getElementById('tab' + capitalize(t)).classList.toggle('active', t === tab);
+      var btn = document.getElementById('tabBtn' + capitalize(t));
+      btn.classList.toggle('active', t === tab);
+      btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+    });
+    document.getElementById('openWalkInBtn').classList.toggle('hidden', tab !== 'live' || !DocaData.can('live_ops'));
+    if (tab === 'historico' && STATE.historico.rows.length === 0) runHistoricoQuery(true);
+  }
+  function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function wireTabs() {
+    document.getElementById('tabBtnLive').addEventListener('click', function () { switchTab('live'); });
+    document.getElementById('tabBtnHistorico').addEventListener('click', function () { switchTab('historico'); });
+    document.getElementById('tabBtnConfig').addEventListener('click', function () { switchTab('config'); });
+  }
+
+  /* ============================================================
+     RENDER — GRADE DE DOCAS (OPERAÇÃO AO VIVO)
+  ============================================================ */
+  function dockAccentColor(dock, appt) {
+    if (dock.status === 'BLOCKED' || dock.status === 'MAINTENANCE') return 'var(--red)';
+    if (dock.status === 'FREE') return 'var(--free)';
+    if (dock.status === 'OCCUPIED') {
+      if (appt && appt.status === 'LOADED') return 'var(--blue)';
+      return 'var(--amber)';
+    }
+    return 'var(--t3)';
+  }
+
+  function renderDocks() {
+    var container = document.getElementById('pavilionGroups');
+    if (!container) return;
+
+    var changed = [];
+    Object.keys(STATE.docks).forEach(function (id) {
+      var cur = STATE.docks[id].status;
+      var prev = STATE.prevDockStatus[id];
+      if (prev !== undefined && prev !== cur) changed.push(id);
+    });
+
+    var byPav = {};
+    Object.keys(STATE.docks).forEach(function (id) {
+      var d = STATE.docks[id];
+      var pv = d.pavilion || 'SEM_PAVILHAO';
+      if (!byPav[pv]) byPav[pv] = [];
+      byPav[pv].push(Object.assign({ _id: id }, d));
+    });
+
+    var pavOrder = STATE.pavilions.slice();
+    Object.keys(byPav).forEach(function (pv) { if (pavOrder.indexOf(pv) === -1) pavOrder.push(pv); });
+
+    if (Object.keys(STATE.docks).length === 0) {
+      container.innerHTML = '<div class="empty-note">Nenhuma doca cadastrada ainda.</div>';
+    } else {
+      container.innerHTML = pavOrder.filter(function (pv) { return byPav[pv] && byPav[pv].length; }).map(function (pv) {
+        var docks = byPav[pv].sort(function (a, b) { return String(a.number).localeCompare(String(b.number), undefined, { numeric: true }); });
+        var color = STATE.pavColors[pv] || 'var(--t2)';
+        var cardsHtml = docks.map(renderDockCard).join('');
+        return (
+          '<div class="pav-group">' +
+            '<div class="pav-head">' +
+              '<span class="pav-name" style="color:' + esc(color) + '">' + esc(pv) + '</span>' +
+              '<span class="pav-count">' + docks.length + ' doca' + (docks.length === 1 ? '' : 's') + '</span>' +
+              '<span class="pav-rule"></span>' +
+            '</div>' +
+            '<div class="dock-grid">' + cardsHtml + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    changed.forEach(function (id) {
+      var el = container.querySelector('[data-dock-id="' + cssEsc(id) + '"]');
+      if (el) flipAnimateCard(el);
+    });
+
+    Object.keys(STATE.docks).forEach(function (id) { STATE.prevDockStatus[id] = STATE.docks[id].status; });
+
+    attachDockCardHandlers();
+  }
+
+  function cssEsc(s) {
+    return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+  }
+
+  function renderDockCard(dock) {
+    var appt = dock.activeAppointmentId ? STATE.appts[dock.activeAppointmentId] : null;
+    var accent = dockAccentColor(dock, appt);
+    var chipBg, chipColor, chipLabel;
+
+    if (dock.status === 'FREE') { chipBg = 'rgba(45,212,167,.14)'; chipColor = 'var(--free)'; chipLabel = 'LIVRE'; }
+    else if (dock.status === 'BLOCKED') { chipBg = 'rgba(239,68,68,.16)'; chipColor = 'var(--red)'; chipLabel = 'BLOQUEADA'; }
+    else if (dock.status === 'MAINTENANCE') { chipBg = 'rgba(239,68,68,.16)'; chipColor = 'var(--red)'; chipLabel = 'MANUTENÇÃO'; }
+    else if (appt && appt.status === 'LOADED') { chipBg = 'rgba(74,144,226,.16)'; chipColor = 'var(--blue)'; chipLabel = 'CARREGADO'; }
+    else { chipBg = 'rgba(245,166,35,.16)'; chipColor = 'var(--amber)'; chipLabel = appt ? esc(STATUS_LABEL[appt.status] || appt.status).toUpperCase() : 'OCUPADA'; }
+
+    var slaHtml = '';
+    var isLate = false;
+    if (appt && (appt.status === 'AT_DOCK' || appt.status === 'LOADING')) {
+      var sla = DocaData.computeSlaState(appt, STATE.slaConfig, Date.now());
+      if (sla.level !== 'na') {
+        isLate = sla.level === 'late';
+        var slaCls = sla.level === 'late' ? 'sla-late' : (sla.level === 'warn' ? 'sla-warn' : 'sla-ok');
+        var slaTxt = sla.level === 'late' ? 'ATRASADO' : (sla.level === 'warn' ? 'ATENÇÃO' : 'SLA OK');
+        slaHtml = '<span class="sla-badge ' + slaCls + '">' + slaTxt + ' · ' + sla.minutes + 'm</span>';
+      }
+    }
+
+    var bodyHtml;
+    if (dock.status === 'FREE') {
+      bodyHtml = '<div class="dock-free-label">Disponível para alocação</div>';
+    } else if (dock.status === 'BLOCKED' || dock.status === 'MAINTENANCE') {
+      bodyHtml = '<div class="dock-blocked-reason">' + esc(dock.blockedReason || 'Sem motivo informado.') + '</div>';
+    } else if (appt) {
+      bodyHtml =
+        '<div class="dock-carrier">' + esc(appt.carrier || '—') + '</div>' +
+        '<div class="dock-plate mono">' + esc(appt.plate || '—') + '</div>' +
+        (appt.stores ? '<div class="dock-stores">' + esc(appt.stores) + '</div>' : '');
+    } else {
+      bodyHtml = '<div class="dock-free-label">Ocupada — carregando dados…</div>';
+    }
+
+    var footerHtml = '';
+    if (appt) {
+      footerHtml =
+        '<div class="dock-footer">' +
+          '<span class="dock-elapsed" title="Tempo desde a alocação">' + fmtElapsed(tsToMs(appt.atDockAt)) + '</span>' +
+          slaHtml +
+        '</div>';
+    }
+
+    var label = 'Doca ' + esc(dock.number || dock._id) + ', pavilhão ' + esc(dock.pavilion || '') + ', status ' + esc(DOCK_STATUS_LABEL[dock.status] || dock.status);
+    if (appt) label += ', transportadora ' + esc(appt.carrier || '');
+
+    return (
+      '<div class="dock-card' + (isLate ? ' sla-late' : '') + '" style="--card-accent:' + accent + '" ' +
+        'data-dock-id="' + esc(dock._id) + '" tabindex="0" role="button" aria-label="' + label + '">' +
+        '<div class="dock-label-row">' +
+          '<span class="dock-num">' + esc(dock.number || dock._id) + '</span>' +
+          '<span class="dock-status-chip" style="background:' + chipBg + ';color:' + chipColor + '">' + chipLabel + '</span>' +
+        '</div>' +
+        '<div class="dock-body">' + bodyHtml + '</div>' +
+        footerHtml +
+      '</div>'
+    );
+  }
+
+  function attachDockCardHandlers() {
+    var cards = document.querySelectorAll('.dock-card');
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () { openDockDrawer(card.getAttribute('data-dock-id')); });
+      card.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+          ev.preventDefault();
+          openDockDrawer(card.getAttribute('data-dock-id'));
+        }
+      });
+    });
+  }
+
+  /* ============================================================
+     DRAWER — abrir/fechar + focus trap
+  ============================================================ */
+  function openDrawer(mode, payload, triggerEl) {
+    var alreadyOpen = STATE.drawer.open;
+    STATE.drawer.open = true;
+    STATE.drawer.mode = mode;
+    STATE.drawer.payload = payload;
+    if (!alreadyOpen) STATE.drawer.lastFocusEl = triggerEl || document.activeElement;
+
+    renderDrawerContent();
+    var bodyEl = document.getElementById('drawerBody');
+    if (bodyEl) bodyEl.scrollTop = 0;
+
+    var drawerEl = document.getElementById('drawer');
+    var firstField = drawerEl.querySelector('.drawer-body input, .drawer-body select, .drawer-body button, .drawer-body textarea, .drawer-actions button');
+
+    if (alreadyOpen) {
+      // Gaveta já está aberta (ex.: "Registrar chegada nesta doca" a partir do
+      // detalhe da doca) — só troca o conteúdo, sem reanimar o slide-in nem
+      // duplicar o listener de teclado.
+      if (firstField) firstField.focus();
+      return;
+    }
+
+    drawerEl.hidden = false;
+    drawerTl = buildDrawerTimeline();
+    if (drawerTl) { drawerTl.play(); }
+
+    setTimeout(function () { (firstField || document.getElementById('drawerCloseBtn')).focus(); }, drawerTl ? 120 : 0);
+
+    document.addEventListener('keydown', onDrawerKeydown, true);
+  }
+
+  function closeDrawer() {
+    if (!STATE.drawer.open) return;
+    document.removeEventListener('keydown', onDrawerKeydown, true);
+    var drawerEl = document.getElementById('drawer');
+    var finish = function () {
+      drawerEl.hidden = true;
+      STATE.drawer.open = false;
+      STATE.drawer.mode = null;
+      STATE.drawer.payload = null;
+      if (STATE.drawer.lastFocusEl && document.body.contains(STATE.drawer.lastFocusEl)) {
+        STATE.drawer.lastFocusEl.focus();
+      }
+    };
+    if (drawerTl && window.gsap && !reduceMotion) {
+      drawerTl.eventCallback('onReverseComplete', finish);
+      drawerTl.reverse();
+    } else {
+      finish();
+    }
+  }
+
+  function onDrawerKeydown(ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); closeDrawer(); return; }
+    if (ev.key === 'Tab') {
+      var drawerEl = document.getElementById('drawer');
+      var focusable = drawerEl.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]');
+      if (!focusable.length) return;
+      var list = Array.prototype.slice.call(focusable);
+      var first = list[0], last = list[list.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  }
+
+  function wireDrawerChrome() {
+    document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+  }
+
+  function refreshDrawerIfShowingDock() {
+    if (!STATE.drawer.open) return;
+    if (STATE.drawer.mode === 'dock-detail') renderDrawerContent();
+  }
+
+  function openDockDrawer(dockId) {
+    openDrawer('dock-detail', { dockId: dockId }, document.querySelector('[data-dock-id="' + cssEsc(dockId) + '"]'));
+  }
+
+  /* ============================================================
+     DRAWER — conteúdo: detalhe da doca
+  ============================================================ */
+  function renderDrawerContent() {
+    var mode = STATE.drawer.mode;
+    if (mode === 'dock-detail') renderDockDetailDrawer();
+    else if (mode === 'walkin-form') renderWalkInFormDrawer();
+  }
+
+  function renderDockDetailDrawer() {
+    var dockId = STATE.drawer.payload.dockId;
+    var dock = STATE.docks[dockId];
+    var titleEl = document.getElementById('drawerTitle');
+    var subEl = document.getElementById('drawerSubtitle');
+    var bodyEl = document.getElementById('drawerBody');
+    var actionsEl = document.getElementById('drawerActions');
+
+    if (!dock) {
+      titleEl.textContent = dockId;
+      subEl.textContent = '';
+      bodyEl.innerHTML = '<div class="err-banner">Esta doca não foi encontrada (pode ter sido removida).</div>';
+      actionsEl.innerHTML = '';
+      return;
+    }
+
+    titleEl.textContent = 'Doca ' + (dock.number || dockId);
+    subEl.textContent = (dock.pavilion || '') + ' · ' + dockId;
+
+    var appt = dock.activeAppointmentId ? STATE.appts[dock.activeAppointmentId] : null;
+    var html = '';
+    var pillBg, pillColor, pillLabel;
+    if (dock.status === 'FREE') { pillBg = 'rgba(45,212,167,.14)'; pillColor = 'var(--free)'; pillLabel = 'LIVRE'; }
+    else if (dock.status === 'BLOCKED') { pillBg = 'rgba(239,68,68,.16)'; pillColor = 'var(--red)'; pillLabel = 'BLOQUEADA'; }
+    else if (dock.status === 'MAINTENANCE') { pillBg = 'rgba(239,68,68,.16)'; pillColor = 'var(--red)'; pillLabel = 'MANUTENÇÃO'; }
+    else { pillBg = 'rgba(245,166,35,.16)'; pillColor = 'var(--amber)'; pillLabel = appt ? (STATUS_LABEL[appt.status] || appt.status).toUpperCase() : 'OCUPADA'; }
+    html += '<span class="status-pill" style="background:' + pillBg + ';color:' + pillColor + '">' + esc(pillLabel) + '</span>';
+
+    var actionsHtml = '';
+
+    if (dock.status === 'FREE') {
+      html += '<div class="detail-grid full"><div class="detail-item"><label>Situação</label><div class="val">Doca livre, pronta para receber um caminhão.</div></div></div>';
+      if (DocaData.can('live_ops')) {
+        actionsHtml += '<button class="btn btn-primary" id="drawerBtnWalkIn">Registrar chegada nesta doca</button>';
+      }
+      if (DocaData.can('block_dock')) {
+        actionsHtml += renderBlockForm(dockId);
+      }
+    } else if (dock.status === 'BLOCKED' || dock.status === 'MAINTENANCE') {
+      html +=
+        '<div class="detail-grid full">' +
+          '<div class="detail-item"><label>Motivo</label><div class="val">' + esc(dock.blockedReason || '—') + '</div></div>' +
+          '<div class="detail-item"><label>Bloqueado em</label><div class="val mono">' + fmtDateTime(dock.blockedAt) + '</div></div>' +
+        '</div>';
+      if (DocaData.can('block_dock')) {
+        actionsHtml += '<button class="btn btn-secondary" id="drawerBtnUnblock">Desbloquear</button>';
+      }
+    } else if (appt) {
+      html +=
+        '<div class="detail-grid">' +
+          '<div class="detail-item"><label>ID do Atendimento</label><div class="val mono">' + esc(appt.id) + '</div></div>' +
+          '<div class="detail-item"><label>Transportadora</label><div class="val">' + esc(appt.carrier || '—') + '</div></div>' +
+          '<div class="detail-item"><label>Placa</label><div class="val mono">' + esc(appt.plate || '—') + '</div></div>' +
+          '<div class="detail-item"><label>Veículo</label><div class="val">' + esc(appt.vtype || '—') + '</div></div>' +
+          '<div class="detail-item"><label>Lojas</label><div class="val">' + esc(appt.stores || '—') + '</div></div>' +
+          '<div class="detail-item"><label>Na doca desde</label><div class="val mono">' + fmtDateTime(appt.atDockAt) + '</div></div>' +
+        '</div>' +
+        (appt.notes ? '<div class="detail-item" style="margin-top:10px"><label>Observações</label><div class="val">' + esc(appt.notes) + '</div></div>' : '');
+
+      if (appt.status === 'AT_DOCK' || appt.status === 'LOADING') {
+        var sla = DocaData.computeSlaState(appt, STATE.slaConfig, Date.now());
+        if (sla.level !== 'na') {
+          var slaCls = sla.level === 'late' ? 'sla-late' : (sla.level === 'warn' ? 'sla-warn' : 'sla-ok');
+          var slaTxt = sla.level === 'late' ? 'SLA ATRASADO' : (sla.level === 'warn' ? 'SLA EM ATENÇÃO' : 'SLA OK');
+          html += '<div class="divider"></div><span class="sla-badge ' + slaCls + '">' + slaTxt + ' · ' + sla.minutes + ' de ' + sla.limit + ' min</span>';
+        }
+      }
+
+      var allowed = (DocaData.TRANSITIONS[appt.status] || []).slice();
+      if (DocaData.can('live_ops')) {
+        allowed.filter(function (s) { return s !== 'CANCELED' && s !== 'NO_SHOW'; }).forEach(function (toStatus) {
+          actionsHtml += '<button class="btn btn-primary" data-transition="' + esc(toStatus) + '" data-appt-id="' + escAttrJs(appt.id) + '">' +
+            esc(TRANSITION_BTN_LABEL[toStatus] || ('Avançar para ' + toStatus)) + '</button>';
+        });
+      }
+      if (DocaData.can('cancel_appt') && allowed.indexOf('CANCELED') !== -1) {
+        actionsHtml += renderCancelForm(appt.id);
+      }
+      if (DocaData.can('edit_appt')) {
+        actionsHtml += renderEditForm(appt);
+      }
+    } else {
+      html += '<div class="detail-grid full"><div class="detail-item"><label>Situação</label><div class="val">Doca marcada como ocupada, mas o atendimento vinculado não foi encontrado (pode estar sincronizando).</div></div></div>';
+    }
+
+    bodyEl.innerHTML = html;
+    actionsEl.innerHTML = actionsHtml;
+    wireDockDetailActions(dockId, appt);
+  }
+
+  function renderBlockForm(dockId) {
+    return (
+      '<div class="inline-form" id="blockForm">' +
+        '<div class="inline-form-title">Bloquear doca</div>' +
+        '<div class="field">' +
+          '<label for="blockReason">Motivo</label>' +
+          '<input type="text" id="blockReason" placeholder="Ex.: piso danificado, doca interditada…">' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="blockType">Tipo</label>' +
+          '<select id="blockType"><option value="BLOCKED">Bloqueio</option><option value="MAINTENANCE">Manutenção</option></select>' +
+        '</div>' +
+        '<button class="btn btn-block-action" id="blockConfirmBtn" data-dock-id="' + escAttrJs(dockId) + '">Confirmar bloqueio</button>' +
+      '</div>'
+    );
+  }
+
+  function renderCancelForm(apptId) {
+    return (
+      '<div class="inline-form" id="cancelForm">' +
+        '<div class="inline-form-title">Cancelar atendimento</div>' +
+        '<div class="field">' +
+          '<label for="cancelReason">Motivo do cancelamento</label>' +
+          '<textarea id="cancelReason" rows="2" placeholder="Explique o motivo…"></textarea>' +
+        '</div>' +
+        '<div class="inline-form-actions">' +
+          '<button class="btn btn-danger btn-sm" id="cancelConfirmBtn" data-appt-id="' + escAttrJs(apptId) + '">Confirmar cancelamento</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderEditForm(appt) {
+    return (
+      '<div class="inline-form" id="editForm">' +
+        '<div class="inline-form-title">Editar dados do atendimento</div>' +
+        '<div class="field"><label for="editCarrier">Transportadora</label><input type="text" id="editCarrier" value="' + esc(appt.carrier || '') + '"></div>' +
+        '<div class="field"><label for="editPlate">Placa</label><input type="text" id="editPlate" value="' + esc(appt.plate || '') + '" class="mono" style="text-transform:uppercase"></div>' +
+        '<div class="field"><label for="editStores">Lojas</label><input type="text" id="editStores" value="' + esc(appt.stores || '') + '"></div>' +
+        '<div class="field"><label for="editNotes">Observações</label><textarea id="editNotes" rows="2">' + esc(appt.notes || '') + '</textarea></div>' +
+        '<div class="inline-form-actions">' +
+          '<button class="btn btn-secondary btn-sm" id="editSaveBtn" data-appt-id="' + escAttrJs(appt.id) + '">Salvar alterações</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function wireDockDetailActions(dockId, appt) {
+    var walkInBtn = document.getElementById('drawerBtnWalkIn');
+    if (walkInBtn) walkInBtn.addEventListener('click', function () { openWalkInDrawer(dockId); });
+
+    var unblockBtn = document.getElementById('drawerBtnUnblock');
+    if (unblockBtn) unblockBtn.addEventListener('click', function () { doUnblock(dockId); });
+
+    var blockBtn = document.getElementById('blockConfirmBtn');
+    if (blockBtn) blockBtn.addEventListener('click', function () {
+      var reason = document.getElementById('blockReason').value.trim();
+      var type = document.getElementById('blockType').value;
+      doBlock(dockId, type, reason);
+    });
+
+    document.querySelectorAll('[data-transition]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var toStatus = btn.getAttribute('data-transition');
+        var apptId = btn.getAttribute('data-appt-id');
+        doTransition(apptId, toStatus, null);
+      });
+    });
+
+    var cancelBtn = document.getElementById('cancelConfirmBtn');
+    if (cancelBtn) cancelBtn.addEventListener('click', function () {
+      var reason = document.getElementById('cancelReason').value.trim();
+      doTransition(cancelBtn.getAttribute('data-appt-id'), 'CANCELED', reason);
+    });
+
+    var editBtn = document.getElementById('editSaveBtn');
+    if (editBtn) editBtn.addEventListener('click', function () {
+      var fields = {
+        carrier: document.getElementById('editCarrier').value.trim(),
+        plate: document.getElementById('editPlate').value.trim().toUpperCase(),
+        stores: document.getElementById('editStores').value.trim(),
+        notes: document.getElementById('editNotes').value.trim()
+      };
+      doEdit(editBtn.getAttribute('data-appt-id'), fields);
+    });
+  }
+
+  /* ============================================================
+     DRAWER — conteúdo: formulário de walk-in
+  ============================================================ */
+  function openWalkInDrawer(preselectedDockId) {
+    var trigger = document.getElementById('openWalkInBtn');
+    openDrawer('walkin-form', { dockId: preselectedDockId || null }, trigger);
+  }
+
+  function freeDocksByPavilion() {
+    var byPav = {};
+    Object.keys(STATE.docks).forEach(function (id) {
+      var d = STATE.docks[id];
+      if (d.status !== 'FREE') return;
+      var pv = d.pavilion || 'SEM_PAVILHAO';
+      if (!byPav[pv]) byPav[pv] = [];
+      byPav[pv].push(Object.assign({ _id: id }, d));
+    });
+    Object.keys(byPav).forEach(function (pv) {
+      byPav[pv].sort(function (a, b) { return String(a.number).localeCompare(String(b.number), undefined, { numeric: true }); });
+    });
+    return byPav;
+  }
+
+  function renderWalkInFormDrawer() {
+    var preselected = STATE.drawer.payload.dockId;
+    document.getElementById('drawerTitle').textContent = 'Registrar Chegada';
+    document.getElementById('drawerSubtitle').textContent = 'Caminhão que já chegou e vai direto para a doca';
+
+    var bodyEl = document.getElementById('drawerBody');
+    var actionsEl = document.getElementById('drawerActions');
+
+    var dockPickerHtml;
+    if (preselected) {
+      var d = STATE.docks[preselected];
+      dockPickerHtml =
+        '<div class="field"><label>Doca selecionada</label>' +
+        '<div class="dock-pick-locked">' + esc((d && d.number) || preselected) + '</div></div>' +
+        '<input type="hidden" id="wiDockId" value="' + escAttrJs(preselected) + '">';
+    } else {
+      var byPav = freeDocksByPavilion();
+      var pavKeys = STATE.pavilions.filter(function (pv) { return byPav[pv] && byPav[pv].length; });
+      Object.keys(byPav).forEach(function (pv) { if (pavKeys.indexOf(pv) === -1) pavKeys.push(pv); });
+
+      if (!pavKeys.length) {
+        dockPickerHtml = '<div class="err-banner">Não há docas livres no momento.</div><input type="hidden" id="wiDockId" value="">';
+      } else {
+        dockPickerHtml = '<div class="field"><label>Doca</label></div>' + pavKeys.map(function (pv) {
+          return (
+            '<div class="pv-group-select-title" style="color:' + esc(STATE.pavColors[pv] || '#9AA3B2') + '">' + esc(pv) + '</div>' +
+            '<div class="dock-pick-grid">' +
+              byPav[pv].map(function (d) {
+                return '<button type="button" class="dock-pick" data-pick-dock="' + escAttrJs(d._id) + '">' + esc(d.number) + '</button>';
+              }).join('') +
+            '</div>'
+          );
+        }).join('') + '<input type="hidden" id="wiDockId" value="">';
+      }
+    }
+
+    bodyEl.innerHTML =
+      '<div class="err-banner hidden" id="wiError"></div>' +
+      dockPickerHtml +
+      '<div class="divider"></div>' +
+      '<div class="field"><label for="wiCarrier">Transportadora</label><input type="text" id="wiCarrier" autocomplete="off"></div>' +
+      '<div class="field"><label for="wiVtype">Tipo de veículo</label>' +
+        '<select id="wiVtype"><option value="">Selecione…</option>' + VTYPES.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('') + '</select>' +
+      '</div>' +
+      '<div class="field"><label for="wiPlate">Placa</label><input type="text" id="wiPlate" class="mono" style="text-transform:uppercase" maxlength="9"></div>' +
+      '<div class="field"><label for="wiStores">Lojas</label><input type="text" id="wiStores" placeholder="Ex.: 014, 022, 105" autocomplete="off"></div>' +
+      '<div class="field"><label for="wiNotes">Observações (opcional)</label><textarea id="wiNotes" rows="2"></textarea></div>';
+
+    actionsEl.innerHTML =
+      '<button class="btn btn-primary" id="wiSubmitBtn">Registrar chegada</button>' +
+      '<button class="btn btn-ghost" id="wiCancelBtn">Cancelar</button>';
+
+    bodyEl.querySelectorAll('[data-pick-dock]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        bodyEl.querySelectorAll('[data-pick-dock]').forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        document.getElementById('wiDockId').value = btn.getAttribute('data-pick-dock');
+      });
+    });
+    document.getElementById('wiCancelBtn').addEventListener('click', closeDrawer);
+    document.getElementById('wiSubmitBtn').addEventListener('click', submitWalkIn);
+  }
+
+  function submitWalkIn() {
+    var errEl = document.getElementById('wiError');
+    errEl.classList.add('hidden'); errEl.textContent = '';
+
+    var dockId = document.getElementById('wiDockId').value;
+    var carrier = document.getElementById('wiCarrier').value.trim();
+    var vtype = document.getElementById('wiVtype').value;
+    var plate = document.getElementById('wiPlate').value.trim().toUpperCase();
+    var stores = document.getElementById('wiStores').value.trim();
+    var notes = document.getElementById('wiNotes').value.trim();
+
+    if (!dockId) { showWiError('Selecione uma doca livre.'); return; }
+    if (!carrier) { showWiError('Informe a transportadora.'); return; }
+    if (!vtype) { showWiError('Selecione o tipo de veículo.'); return; }
+    if (!plate) { showWiError('Informe a placa.'); return; }
+
+    var btn = document.getElementById('wiSubmitBtn');
+    btn.disabled = true; btn.textContent = 'Registrando…';
+
+    var user = STATE.user;
+    DocaData.createWalkInAppointment(dockId, { carrier: carrier, vtype: vtype, plate: plate, stores: stores, notes: notes }, user.uid, user.name)
+      .then(function (friendlyId) {
+        toast('Chegada registrada: ' + friendlyId, 'ok');
+        closeDrawer();
+      })
+      .catch(function (err) {
+        if (err && err.code === 'DOCK_NOT_FREE') {
+          showWiError('Essa doca acabou de ser ocupada por outra pessoa. Escolha outra doca livre.');
+        } else {
+          showWiError('Não foi possível registrar a chegada. ' + (err && err.message ? err.message : ''));
+        }
+      })
+      .then(function () {
+        btn.disabled = false; btn.textContent = 'Registrar chegada';
+      });
+
+    function showWiError(msg) {
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+      btn.disabled = false; btn.textContent = 'Registrar chegada';
+    }
+  }
+
+  /* ============================================================
+     AÇÕES — sempre via DocaData, nunca escrita direta no banco
+  ============================================================ */
+  function currentUidName() {
+    var u = STATE.user || {};
+    return { uid: u.uid, name: u.name || u.email };
+  }
+
+  function doTransition(apptId, toStatus, reasonOrNote) {
+    var un = currentUidName();
+    var p;
+    if (toStatus === 'RELEASED') {
+      p = DocaData.releaseDock(apptId, un.uid, un.name);
+    } else if (toStatus === 'CANCELED') {
+      p = DocaData.cancelAppointment(apptId, un.uid, un.name, reasonOrNote || '');
+    } else {
+      p = DocaData.advance(apptId, toStatus, un.uid, un.name, reasonOrNote || '');
+    }
+    p.then(function () {
+      toast('Atendimento atualizado.', 'ok');
+      if (toStatus === 'RELEASED' || toStatus === 'CANCELED') closeDrawer();
+    }).catch(function (err) {
+      toast('Não foi possível atualizar: ' + (err && err.message ? err.message : 'erro desconhecido'), 'err');
+    });
+  }
+
+  function doEdit(apptId, fields) {
+    var un = currentUidName();
+    DocaData.editAppointment(apptId, fields, un.uid, un.name).then(function () {
+      toast('Dados atualizados.', 'ok');
+    }).catch(function (err) {
+      toast('Não foi possível salvar: ' + (err && err.message ? err.message : 'erro desconhecido'), 'err');
+    });
+  }
+
+  function doBlock(dockId, type, reason) {
+    var un = currentUidName();
+    DocaData.blockDock(dockId, type, reason, un.uid).then(function () {
+      toast('Doca bloqueada.', 'ok');
+      closeDrawer();
+    }).catch(function (err) {
+      if (err && err.code === 'DOCK_NOT_FREE') {
+        toast('Essa doca não está mais livre — não é possível bloquear agora.', 'err');
+      } else {
+        toast('Não foi possível bloquear: ' + (err && err.message ? err.message : 'erro desconhecido'), 'err');
+      }
+    });
+  }
+
+  function doUnblock(dockId) {
+    var un = currentUidName();
+    DocaData.unblockDock(dockId, un.uid).then(function () {
+      toast('Doca desbloqueada.', 'ok');
+      closeDrawer();
+    }).catch(function (err) {
+      toast('Não foi possível desbloquear: ' + (err && err.message ? err.message : 'erro desconhecido'), 'err');
+    });
+  }
+
+  /* ============================================================
+     HISTÓRICO
+  ============================================================ */
+  function populateHistPavilionSelect() {
+    var sel = document.getElementById('histPavilion');
+    var current = sel.value;
+    sel.innerHTML = '<option value="">Todos</option>' + STATE.pavilions.map(function (pv) {
+      return '<option value="' + esc(pv) + '">' + esc(pv) + '</option>';
+    }).join('');
+    sel.value = current;
+  }
+
+  function runHistoricoQuery(reset) {
+    var h = STATE.historico;
+    if (h.loading) return;
+    if (reset) { h.rows = []; h.lastDoc = null; h.hasMore = false; }
+    h.from = document.getElementById('histFrom').value || '';
+    h.to = document.getElementById('histTo').value || '';
+    h.pavilion = document.getElementById('histPavilion').value || '';
+    h.loading = true;
+
+    var btn = document.getElementById('histLoadMoreBtn');
+    btn.disabled = true;
+
+    DocaData.queryHistorico({
+      fromDate: h.from || null,
+      toDate: h.to || null,
+      pavilion: h.pavilion || null,
+      pageSize: 50,
+      cursor: reset ? null : h.lastDoc
+    }).then(function (result) {
+      h.rows = h.rows.concat(result.rows);
+      h.lastDoc = result.lastDoc;
+      h.hasMore = result.hasMore;
+      renderHistorico();
+    }).catch(function (err) {
+      toast('Erro ao carregar histórico: ' + (err && err.message ? err.message : ''), 'err');
+    }).then(function () {
+      h.loading = false;
+      btn.disabled = false;
+    });
+  }
+
+  function renderHistorico() {
+    var h = STATE.historico;
+    var tbody = document.getElementById('histTbody');
+    var emptyEl = document.getElementById('histEmpty');
+    tbody.innerHTML = h.rows.map(function (r) {
+      return (
+        '<tr>' +
+          '<td class="mono">' + esc(r.id || r._id) + '</td>' +
+          '<td>' + esc(fmtDateOnly(r.operationalDate)) + '</td>' +
+          '<td>' + esc(r.pavilion || '—') + '</td>' +
+          '<td class="mono">' + esc(r.dockId || '—') + '</td>' +
+          '<td><span class="status-tag" style="background:var(--s3);color:var(--t2)">' + esc(STATUS_LABEL[r.status] || r.status) + '</span></td>' +
+          '<td>' + esc(r.carrier || '—') + '</td>' +
+          '<td class="mono">' + esc(r.plate || '—') + '</td>' +
+          '<td>' + esc(r.vtype || '—') + '</td>' +
+          '<td>' + esc(r.stores || '—') + '</td>' +
+          '<td class="mono">' + fmtDateTime(r.atDockAt) + '</td>' +
+          '<td class="mono">' + fmtDateTime(r.releasedAt) + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+    emptyEl.classList.toggle('hidden', h.rows.length !== 0);
+    document.getElementById('histLoadMoreBtn').classList.toggle('hidden', !h.hasMore);
+  }
+
+  function exportHistoricoCsv() {
+    var h = STATE.historico;
+    if (!h.rows.length) { toast('Não há linhas carregadas para exportar.', 'err'); return; }
+    var cols = ['id', 'operationalDate', 'pavilion', 'dockId', 'status', 'carrier', 'plate', 'vtype', 'stores'];
+    var header = cols.join(';');
+    var lines = h.rows.map(function (r) {
+      return cols.map(function (c) {
+        var v = r[c] === null || r[c] === undefined ? '' : String(r[c]);
+        // Neutraliza injeção de fórmula: campos livres (transportadora, lojas
+        // etc.) foram digitados por operadores e podem começar com =/+/-/@,
+        // que Excel/Sheets interpretam como fórmula ao abrir o CSV. Prefixo
+        // com apóstrofo força leitura como texto puro.
+        if (/^[=+\-@]/.test(v)) v = "'" + v;
+        v = v.replace(/"/g, '""');
+        return /[;"\n]/.test(v) ? ('"' + v + '"') : v;
+      }).join(';');
+    });
+    var csv = '﻿' + header + '\n' + lines.join('\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'historico-docas.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function wireHistorico() {
+    document.getElementById('histFilterBtn').addEventListener('click', function () { runHistoricoQuery(true); });
+    document.getElementById('histLoadMoreBtn').addEventListener('click', function () { runHistoricoQuery(false); });
+    document.getElementById('histExportBtn').addEventListener('click', exportHistoricoCsv);
+  }
+
+  /* ============================================================
+     CONFIGURAÇÕES
+  ============================================================ */
+  function wireConfigForms() {
+    document.getElementById('demoResetBtn').addEventListener('click', function () { DocaData.reset(); toast('Cenário inicial restaurado.', 'ok'); });
+    document.getElementById('slaSaveBtn').addEventListener('click', function () {
+      var errEl = document.getElementById('slaError');
+      errEl.textContent = '';
+      var atDock = parseInt(document.getElementById('slaAtDock').value, 10);
+      var loading = parseInt(document.getElementById('slaLoading').value, 10);
+      if (!atDock || atDock <= 0 || !loading || loading <= 0) {
+        errEl.textContent = 'Informe valores em minutos maiores que zero para os dois campos.';
+        return;
+      }
+      var un = currentUidName();
+      DocaData.setSlaConfig({ AT_DOCK: atDock, LOADING: loading }, un.uid).then(function () {
+        STATE.slaConfig = { AT_DOCK: atDock, LOADING: loading };
+        toast('Limites de SLA salvos.', 'ok');
+        renderDocks();
+      }).catch(function (err) {
+        errEl.textContent = 'Não foi possível salvar: ' + (err && err.message ? err.message : '');
+      });
+    });
+  }
+
+  function renderConfigDockList() {
+    var host = document.getElementById('cfgDockList');
+    if (!host) return;
+    var ids = Object.keys(STATE.docks).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+    if (!ids.length) { host.innerHTML = '<div class="cfg-dock-status">Nenhuma doca cadastrada.</div>'; return; }
+    host.innerHTML = ids.map(function (id) {
+      var d = STATE.docks[id];
+      var canBlock = DocaData.can('block_dock');
+      var actionHtml = '';
+      if (d.status === 'FREE' && canBlock) {
+        actionHtml = '<button class="btn btn-secondary btn-sm" data-cfg-block="' + escAttrJs(id) + '">Bloquear</button>';
+      } else if ((d.status === 'BLOCKED' || d.status === 'MAINTENANCE') && canBlock) {
+        actionHtml = '<button class="btn btn-secondary btn-sm" data-cfg-unblock="' + escAttrJs(id) + '">Desbloquear</button>';
+      }
+      return (
+        '<div class="cfg-dock-row">' +
+          '<div><span class="cfg-dock-id">' + esc(id) + '</span><div class="cfg-dock-status">' + esc(DOCK_STATUS_LABEL[d.status] || d.status) + '</div></div>' +
+          actionHtml +
+        '</div>'
+      );
+    }).join('');
+
+    host.querySelectorAll('[data-cfg-block]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openDockDrawer(btn.getAttribute('data-cfg-block')); switchTab('live'); });
+    });
+    host.querySelectorAll('[data-cfg-unblock]').forEach(function (btn) {
+      btn.addEventListener('click', function () { doUnblock(btn.getAttribute('data-cfg-unblock')); });
+    });
+  }
+
+  /* ============================================================
+     INDICADOR DE SINCRONIZAÇÃO
+  ============================================================ */
+  function updateSyncBadge() {
+    var dot = document.getElementById('syncDot');
+    var lbl = document.getElementById('syncLabel');
+    var badge = document.getElementById('syncBadge');
+    if (navigator.onLine) {
+      dot.className = 'sync-dot on';
+      lbl.textContent = 'Salvo neste navegador';
+      badge.title = 'Demonstração: as alterações ficam só neste navegador.';
+    } else {
+      dot.className = 'sync-dot off';
+      lbl.textContent = 'Offline — a demonstração continua funcionando';
+      badge.title = 'Sem conexão: os dados continuam neste navegador.';
+    }
+  }
+
+  /* ============================================================
+     BOOT
+  ============================================================ */
+  function boot() {
+    wireAuthForms();
+    wireTabs();
+    wireDrawerChrome();
+    wireHistorico();
+    wireConfigForms();
+    document.getElementById('openWalkInBtn').addEventListener('click', function () { openWalkInDrawer(null); });
+
+    window.addEventListener('online', updateSyncBadge);
+    window.addEventListener('offline', updateSyncBadge);
+    updateSyncBadge();
+
+    try {
+      DocaData.init();
+    } catch (e) {
+      console.error('[App] Falha ao inicializar DocaData', e);
+      var loadingLabel = document.querySelector('.loading-label');
+      if (loadingLabel) loadingLabel.textContent = 'Falha ao inicializar. Recarregue a página.';
+      return;
+    }
+
+    DocaData.onAuth(onAuthChanged);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
