@@ -12,7 +12,7 @@
 
 ## Logística e transporte
 
-Sistemas para dores do dia a dia da operação. O [código](apps/README.md) dos três primeiros está aqui e abre direto no navegador.
+Sistemas para dores do dia a dia da operação. O [código](apps/README.md) de todos, menos o WMS 3D, está aqui e abre direto no navegador.
 
 <table>
 <tr>
@@ -22,6 +22,9 @@ Sistemas para dores do dia a dia da operação. O [código](apps/README.md) dos 
 <tr>
 <td width="50%" valign="top"><a href="projetos/piso-minimo-antt/README.md"><img src="assets/piso-antt/desktop.webp" alt="Piso Mínimo de Frete ANTT"/></a><br/><b><a href="projetos/piso-minimo-antt/README.md">Piso Mínimo de Frete ANTT</a></b><br/><sub>Cotação com rota, pedágio e retorno vazio</sub></td>
 <td width="50%" valign="top"><a href="projetos/wms-3d/README.md"><img src="assets/wms-3d/desktop.webp" alt="WMS 3D"/></a><br/><b><a href="projetos/wms-3d/README.md">WMS 3D</a></b><br/><sub>Gêmeo digital do armazém e slotting</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="projetos/otif-entregas/README.md"><img src="assets/otif-entregas/desktop.webp" alt="OTIF de Entregas"/></a><br/><b><a href="projetos/otif-entregas/README.md">OTIF de Entregas</a></b><br/><sub>No prazo e completo, com a causa de cada falha</sub></td>
 </tr>
 </table>
 
@@ -72,6 +75,7 @@ Todos compartilham o mesmo núcleo de contas, cobrança e e-mail. [Ver a arquite
 | [Gestão de Docas](projetos/gestao-docas/README.md) | Centro de distribuição · Operação ao vivo | [código](apps/gestao-docas/) |
 | [FreteLens](projetos/fretelens/README.md) | Transporte · Business Intelligence | [código](apps/fretelens/) |
 | [Piso Mínimo de Frete ANTT](projetos/piso-minimo-antt/README.md) | Transporte · Cotação de frete | [código](apps/piso-minimo-antt/) |
+| [OTIF de Entregas](projetos/otif-entregas/README.md) | Transporte · Nível de serviço | [código](apps/otif-entregas/) |
 | [WMS 3D](projetos/wms-3d/README.md) | Armazenagem · Inventário · 3D | repositório privado |
 | [LLD Works](projetos/lld-works-plataforma/README.md) | SaaS · Plataforma | [produtos.lldworks.com.br](https://produtos.lldworks.com.br/) |
 | [AgentWorks](projetos/agentworks/README.md) | SaaS · IA · WhatsApp | [agentworks.lldworks.com.br](https://agentworks.lldworks.com.br/) |

@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTIF de Entregas · Lucas L. Diogo</title>
+<meta name="description" content="OTIF de entregas por transportadora, região e causa da falha. Dados fictícios de demonstração.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8FC; --paper:#FFFFFF; --ink:#0E1B3D; --ink2:#3C4A6B; --mute:#5A6785; --line:#D6DFEC; --line2:#E7EDF5;
+  --cobalt:#1739A6; --cobalt-d:#102C85; --cobalt-50:#EAF0FB; --sky:#29B6F6;
+  --ok:#1B7F4B; --ok-bg:#E6F3EC; --warn:#9A5B00; --warn-bg:#FBF1E0; --crit:#B3261E; --crit-bg:#FBEAE8;
+  --s-perf:#2A4FC4; --s-late:#E8833A; --s-short:#29B6F6; --s-both:#A3342A;
+  --radius:6px;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Fira Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- cabeçalho e abas ---------- */
+.top{background:var(--cobalt);color:#fff}
+.top .wrap{display:flex;align-items:stretch;justify-content:space-between;gap:24px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0}
+.brand svg{flex:none}
+.brand h1{font-size:20px;font-weight:700;letter-spacing:.1px}
+.brand p{font-size:13px;color:#D5DEF7}
+.tabs{display:flex;gap:4px;align-items:stretch}
+.tab{appearance:none;border:0;background:none;color:#DCE4F8;padding:0 16px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tab svg{opacity:.85}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--sky);font-weight:600}
+.top :focus-visible{outline-color:#fff}
+
+.banner{background:var(--warn-bg);border-bottom:1px solid #E9D3AE;color:#6B3F00;font-size:14px}
+.banner .wrap{padding-block:8px}
+
+main.wrap{padding-top:20px;padding-bottom:40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.panel-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;padding:16px 20px 0}
+.panel-h h2{font-size:17px}
+.panel-h .sub{font-size:13.5px;color:var(--mute);margin-top:2px;max-width:70ch}
+.panel-b{padding:14px 20px 18px}
+
+/* ---------- filtros ---------- */
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;padding:12px 16px;margin-bottom:16px;border-left:4px solid var(--cobalt)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label,.flabel{font-size:12.5px;color:var(--ink2);font-weight:500}
+.field .hint{font-size:12px;color:var(--mute)}
+input[type=text],input[type=date],input[type=search],input[type=number],select,textarea{height:38px;border:1px solid #B9C6DA;border-radius:4px;background:#fff;padding:0 10px;color:var(--ink)}
+textarea{height:auto;padding:8px 10px;resize:vertical;font-size:13.5px;line-height:1.45}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cobalt);outline-offset:0;border-color:var(--cobalt)}
+.filters .f-date{width:150px}
+.filters .f-sel{width:200px}
+.filters .f-uf{width:90px}
+.filters .count{margin-left:auto;font-size:13.5px;color:var(--ink2);align-self:center}
+.filters .count b{color:var(--ink)}
+
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:4px;border:1px solid var(--cobalt);background:#fff;color:var(--cobalt);font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--cobalt-50)}
+.btn.primary{background:var(--cobalt);color:#fff}
+.btn.primary:hover{background:var(--cobalt-d)}
+.btn.ghost{border-color:transparent}
+.btn.danger{border-color:var(--crit);color:var(--crit)}
+.btn.danger:hover{background:var(--crit-bg)}
+.btn.danger.solid{background:var(--crit);color:#fff}
+.btn.small{height:32px;padding:0 10px;font-size:13.5px}
+.linkbtn{appearance:none;border:0;background:none;padding:0;color:var(--cobalt);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit;text-align:left}
+
+/* ---------- painel: OTIF ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-bottom:16px}
+.otif{padding:20px 22px;border-left:6px solid var(--mute);display:flex;flex-direction:column;gap:12px}
+.otif.ok{border-left-color:var(--ok)} .otif.atencao{border-left-color:var(--warn)} .otif.critico{border-left-color:var(--crit)}
+.otif-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.otif-top h2{font-size:15px;color:var(--ink2);font-weight:500}
+.otif-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.otif-val{font-size:72px;line-height:1;font-weight:700;letter-spacing:-1.5px}
+.otif-val small{font-size:36px;font-weight:600;letter-spacing:0;margin-left:2px}
+.otif-meta{font-size:15px;color:var(--ink2)}
+.otif-meta b{color:var(--ink)}
+.otif-alert{font-size:14.5px;line-height:1.5;padding:10px 12px;border-radius:4px;background:#F1F4F9}
+.otif.ok .otif-alert{background:var(--ok-bg)} .otif.atencao .otif-alert{background:var(--warn-bg)} .otif.critico .otif-alert{background:var(--crit-bg)}
+.otif-alert b{font-weight:600}
+.otif-formula{font-size:12.5px;color:var(--mute)}
+
+.lv{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:13px;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.lv svg{flex:none}
+.lv-ok{color:var(--ok);background:var(--ok-bg)} .lv-atencao{color:var(--warn);background:var(--warn-bg)} .lv-critico{color:var(--crit);background:var(--crit-bg)} .lv-sem-dados{color:var(--mute);background:#F1F4F9}
+.lvt{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.lvt-ok{color:var(--ok)} .lvt-atencao{color:var(--warn)} .lvt-critico{color:var(--crit)} .lvt-sem-dados{color:var(--mute);font-weight:400}
+
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi{padding:16px 18px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border-top:0;border-left:0;font:inherit;color:inherit}
+.kpi:nth-child(3n){border-right:0}
+.kpi:nth-child(n+4){border-bottom:0}
+.kpi .k{font-size:13px;color:var(--ink2);font-weight:500}
+.kpi .v{font-size:30px;font-weight:600;line-height:1.15}
+.kpi .v small{font-size:16px;font-weight:500;color:var(--ink2);margin-left:3px}
+.kpi .h{font-size:12.5px;color:var(--mute)}
+button.kpi{cursor:pointer}
+button.kpi:hover{background:#F7F9FD}
+.kpi.alert .v{color:var(--crit)}
+.kpi.alert .h{color:var(--crit)}
+
+/* ---------- elemento central: decomposição ---------- */
+.decomp .panel-b{padding-top:8px}
+.dbar-wrap{position:relative;padding-top:30px}
+.dbar{display:flex;gap:2px;height:52px}
+.dseg{appearance:none;border:0;padding:0;cursor:pointer;height:100%;min-width:4px;transition:filter .15s}
+.dseg:first-child{border-radius:4px 0 0 4px} .dseg:last-child{border-radius:0 4px 4px 0} .dseg:only-child{border-radius:4px}
+.dseg:hover{filter:brightness(1.08) saturate(1.05)}
+.dseg:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.s-perfeito{background:var(--s-perf)} .s-atrasado{background:var(--s-late)} .s-incompleto{background:var(--s-short)} .s-atrasado_incompleto{background:var(--s-both)}
+.dmeta{position:absolute;top:0;bottom:-6px;width:0;border-left:2px dashed var(--ink);pointer-events:none}
+.dmeta span{position:absolute;top:0;left:6px;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.dmeta.flip span{left:auto;right:6px}
+.dscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.dlegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--line2)}
+.dleg{appearance:none;background:none;border:0;border-right:1px solid var(--line2);padding:12px 14px 4px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:2px}
+.dleg:last-child{border-right:0}
+.dleg:first-child{padding-left:0}
+.dleg:hover .dl-name{text-decoration:underline}
+.dl-name{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.sw{width:12px;height:12px;border-radius:2px;flex:none}
+.dl-val{font-size:26px;font-weight:600;line-height:1.2}
+.dl-val small{font-size:15px;color:var(--ink2);font-weight:500;margin-left:6px}
+.dl-note{font-size:12.5px;color:var(--mute)}
+.decomp-empty{padding:18px 0;color:var(--ink2)}
+
+/* ---------- grade de análises ---------- */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.stack{margin-top:16px}
+.seg{display:inline-flex;border:1px solid var(--cobalt);border-radius:4px;overflow:hidden}
+.seg button{appearance:none;border:0;background:#fff;color:var(--cobalt);padding:0 12px;height:32px;font-size:13.5px;font-weight:500;cursor:pointer}
+.seg button+button{border-left:1px solid var(--cobalt)}
+.seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-line{width:18px;height:0;border-top:2px solid var(--ink);position:relative}
+.lg-line::after{content:"";position:absolute;left:5px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.lg-dash{width:18px;height:0;border-top:2px dashed var(--ink2)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:inherit;fill:var(--ink2);font-size:12px}
+.chart .t-ink{fill:var(--ink)}
+.chart .t-strong{fill:var(--ink);font-weight:600}
+.chart .t-warn{fill:var(--warn);font-weight:500}
+.chart .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lg-line.cob{border-top-color:var(--cobalt)}
+.lg-line.cob::after{background:var(--cobalt)}
+.empty-chart{padding:28px 0;color:var(--ink2);font-size:14px}
+
+/* tabelas */
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:12.5px;font-weight:600;color:var(--ink2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FAFBFD}
+td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+th.r,td.r{text-align:right}
+tr:last-child td{border-bottom:0}
+.rank td:first-child{font-weight:500}
+.rank .cname{font-weight:600;color:var(--cobalt)}
+.rank .worst{background:#FFF8F7}
+.rank .zero{color:var(--mute)}
+.rank .flag{color:var(--crit);font-weight:600}
+.rank-note{font-size:12.5px;color:var(--mute);padding:10px 20px 14px;border-top:1px solid var(--line2)}
+
+/* ---------- pedidos ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;padding:14px 16px;border-bottom:1px solid var(--line)}
+.toolbar .f-sit{width:220px}
+.toolbar .f-q{width:300px}
+.toolbar .actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.orders td{font-size:13.5px}
+@media (min-width:761px){.orders td{white-space:nowrap}.orders td.c-cli,.orders td.c-tr,.orders td.c-causa{white-space:normal;min-width:110px}.orders td,.orders th{padding-inline:8px}}
+.orders .c-ped{font-weight:600;white-space:nowrap}
+.orders .c-act{white-space:nowrap;text-align:right}
+.orders .c-act .btn{height:30px;padding:0 9px;font-size:13px}
+.st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.st .sw{width:10px;height:10px}
+.st-aberto .sw{background:#fff;border:2px solid #8C98B3;border-radius:50%}
+.st-aberto_vencido{color:var(--crit)}
+.st-aberto_vencido .sw{background:var(--crit);border-radius:50%}
+.nocause{color:var(--warn);font-weight:500}
+.owner{display:block;font-size:12px;color:var(--mute)}
+.late{color:var(--crit);font-weight:600}
+.muted{color:var(--mute)}
+.list-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line2);font-size:13.5px;color:var(--ink2);flex-wrap:wrap}
+.empty{padding:36px 24px;text-align:left;max-width:640px}
+.empty h3{font-size:18px;margin-bottom:6px}
+.empty p{color:var(--ink2);margin-bottom:14px}
+.empty .row{display:flex;flex-wrap:wrap;gap:8px}
+
+.notice{margin:14px 16px 0;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:4px;padding:12px 14px;background:#fff;font-size:14px}
+.notice.bad{border-left-color:var(--crit)}
+.notice.mixed{border-left-color:var(--warn)}
+.notice-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.notice ul{margin:8px 0 0;padding-left:18px;max-height:180px;overflow:auto}
+.notice li{margin:2px 0}
+
+/* ---------- parâmetros ---------- */
+.params{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.pform input{width:100%}
+.err{color:var(--crit);font-size:12.5px;font-weight:500}
+.msg{font-size:14px;margin-top:12px}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--crit)}
+.ranges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formulas dt{font-weight:600;margin-top:12px}
+.formulas dt:first-child{margin-top:0}
+.formulas dd{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.formulas code{font-family:inherit;background:var(--cobalt-50);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.danger-zone{display:flex;flex-direction:column;gap:12px}
+.danger-zone .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line2)}
+.danger-zone .row:first-child{border-top:0;padding-top:0}
+.danger-zone p{font-size:14px;color:var(--ink2);max-width:52ch}
+
+/* ---------- diálogos ---------- */
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(14,27,61,.45)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.dlg-h h2{font-size:18px}
+.dlg-b{padding:16px 20px}
+.dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:#FAFBFD;position:sticky;bottom:0;flex-wrap:wrap}
+.oform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.oform .full{grid-column:1/-1}
+.oform input,.oform select{width:100%}
+.oform .field[data-invalid] input,.oform .field[data-invalid] select{border-color:var(--crit)}
+.errsum{background:var(--crit-bg);color:var(--crit);border-radius:4px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.x{appearance:none;border:0;background:none;width:36px;height:36px;border-radius:4px;cursor:pointer;color:var(--ink2);display:grid;place-items:center}
+.x:hover{background:#F1F4F9}
+.drop{border:1px dashed #9EAECB;border-radius:6px;padding:14px;margin-bottom:12px;background:#FAFBFD;font-size:14px;color:var(--ink2)}
+.drop input{margin-top:8px;max-width:100%}
+
+/* tooltip e toast */
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:4px;max-width:260px;box-shadow:0 4px 14px rgba(14,27,61,.25)}
+.tip b{font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;font-size:14px;z-index:60;max-width:calc(100vw - 32px)}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .params{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  body{padding-bottom:72px}
+  .top .wrap{min-height:56px}
+  .brand h1{font-size:18px}
+  .brand p{display:none}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  .tab{flex:1;flex-direction:column;justify-content:center;gap:2px;height:64px;color:var(--ink2);font-size:12.5px;border:0;border-top:3px solid transparent;padding:0}
+  .tab svg{opacity:1}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--cobalt);border-top-color:var(--cobalt);border-bottom:0;background:var(--cobalt-50)}
+  .top .tabs :focus-visible{outline-color:var(--cobalt);outline-offset:-3px}
+  main.wrap{padding-top:14px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;padding:12px}
+  .filters .f-date,.filters .f-sel,.filters .f-uf{width:100%}
+  .filters .field:first-child{grid-column:1/-1}
+  .filters .count{grid-column:1/-1;margin-left:0}
+  .filters .btn{width:100%}
+  #dash{display:flex;flex-direction:column}
+  .hero{display:contents}
+  #otifBox{order:1;margin-bottom:16px}
+  .decomp{order:2}
+  #kpis{order:3;margin-top:16px}
+  .stack{order:4}
+  .grid2{order:5}
+  .otif{padding:16px}
+  .otif-val{font-size:56px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:12px 14px}
+  .kpi:nth-child(3n){border-right:1px solid var(--line2)}
+  .kpi:nth-child(2n){border-right:0}
+  .kpi:nth-child(n+4){border-bottom:1px solid var(--line2)}
+  .kpi:nth-child(n+5){border-bottom:0}
+  .kpi .v{font-size:24px}
+  .panel-h{padding:14px 14px 0}
+  .panel-b{padding:12px 14px 14px}
+  .dlegend{grid-template-columns:1fr 1fr}
+  .dleg{padding:10px 10px 8px;border-bottom:1px solid var(--line2)}
+  .dleg:nth-child(2n){border-right:0}
+  .dleg:nth-child(odd){padding-left:0}
+  .dleg:nth-child(n+3){border-bottom:0}
+  .dl-val{font-size:22px}
+  .rank-note{padding:10px 14px 12px}
+  /* tabelas viram cartões */
+  .cards thead{display:none}
+  .cards,.cards tbody,.cards tr,.cards td{display:block;width:100%}
+  .cards tr{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:10px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;background:#fff}
+  .cards td{border:0;padding:0;font-size:13.5px}
+  .cards td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--mute);font-weight:500}
+  .cards td.r{text-align:left}
+  .cards td.wide{grid-column:1/-1}
+  .cards td.half{grid-column:span 2}
+  .cards .worst{background:#FFF8F7}
+  .rank.cards tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .orders.cards tr{grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:8px 10px}
+  .orders .c-ped{grid-column:span 2;order:0;font-size:15px}
+  .orders .c-sit{order:1;text-align:right;align-self:center}
+  .orders .c-cli{order:2} .orders .c-tr{order:3} .orders .c-uf{order:4} .orders .c-prom{order:5} .orders .c-ent{order:6}
+  .orders .c-atr{order:7} .orders .c-qtd{order:8} .orders .c-causa{order:9} .orders .c-act{order:10}
+  .orders .c-ped::before,.orders .c-sit::before{display:none!important}
+  .tbl-wrap.cardwrap{padding:12px;overflow:visible}
+  .orders .c-act{text-align:left;display:flex;gap:8px}
+  .orders .c-act .btn{flex:1;height:36px}
+  .toolbar{display:grid;grid-template-columns:1fr 1fr;padding:12px}
+  .toolbar .f-sit,.toolbar .f-q{width:100%}
+  .toolbar .f-q{grid-column:1/-1}
+  .toolbar .actions{grid-column:1/-1;margin-left:0;display:grid;grid-template-columns:1fr 1fr}
+  .toolbar .actions .btn{width:100%}
+  .pform{grid-template-columns:1fr}
+  .oform{grid-template-columns:1fr}
+  .toast{bottom:84px}
+  .notice{margin:12px 12px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" fill="#fff"/><path d="M7 21.5h14.5V11H7z" fill="none" stroke="#1739A6" stroke-width="2.2" stroke-linejoin="round"/><path d="M21.5 14.5h3.6l2.9 3.6v3.4h-6.5" fill="none" stroke="#1739A6" stroke-width="2.2" stroke-linejoin="round"/><circle cx="11.5" cy="23.5" r="2.4" fill="#29B6F6" stroke="#1739A6" stroke-width="1.6"/><circle cx="24" cy="23.5" r="2.4" fill="#29B6F6" stroke="#1739A6" stroke-width="1.6"/><path d="m10.6 15.9 2.2 2.2 4.3-4.4" fill="none" stroke="#1739A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h1>OTIF de Entregas</h1><p>No prazo e completo: por transportadora, região e causa</p></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab" role="tab" id="t-painel" aria-controls="tab-painel" aria-selected="true" data-tab="painel"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Painel</button>
+      <button class="tab" role="tab" id="t-pedidos" aria-controls="tab-pedidos" aria-selected="false" tabindex="-1" data-tab="pedidos"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Pedidos</button>
+      <button class="tab" role="tab" id="t-parametros" aria-controls="tab-parametros" aria-selected="false" tabindex="-1" data-tab="parametros"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Parâmetros</button>
+    </nav>
+  </div>
+</header>
+<div class="banner" id="storageWarn" role="status" hidden><div class="wrap">O navegador não permitiu salvar dados. Tudo funciona, mas as alterações ficam só nesta aba e somem ao fechar.</div></div>
+
+<main class="wrap">
+  <!-- Filtros comuns ao painel e à lista -->
+  <section class="panel filters" id="filters" aria-label="Filtros">
+    <div class="field"><label for="fPer">Período (data prometida)</label><select id="fPer" class="f-sel"><option value="">Todo o período</option><option value="7">Últimos 7 dias</option><option value="14">Últimas 2 semanas</option><option value="28">Últimas 4 semanas</option><option value="custom">Personalizado</option></select></div>
+    <div class="field" id="fDeBox" hidden><label for="fDe">Prometida de</label><input type="date" id="fDe" class="f-date"></div>
+    <div class="field" id="fAteBox" hidden><label for="fAte">Prometida até</label><input type="date" id="fAte" class="f-date"></div>
+    <div class="field"><label for="fCar">Transportadora</label><select id="fCar" class="f-sel"></select></div>
+    <div class="field"><label for="fUf">UF</label><select id="fUf" class="f-uf"></select></div>
+    <button type="button" class="btn ghost" id="fClear">Limpar filtros</button>
+    <p class="count" id="fCount" aria-live="polite"></p>
+  </section>
+
+  <!-- ================= PAINEL ================= -->
+  <section id="tab-painel" role="tabpanel" aria-labelledby="t-painel">
+    <div class="panel empty" id="emptyAll" hidden>
+      <h3>Nenhum pedido cadastrado</h3>
+      <p>Cadastre pedidos um a um, importe uma planilha em CSV ou volte ao cenário de demonstração para ver o painel funcionando.</p>
+      <div class="row">
+        <button type="button" class="btn primary" data-act="new">Novo pedido</button>
+        <button type="button" class="btn" data-act="import">Importar CSV</button>
+        <button type="button" class="btn ghost" data-act="reset">Restaurar cenário inicial</button>
+      </div>
+    </div>
+
+    <div id="dash">
+      <div class="hero">
+        <section class="panel otif" id="otifBox" aria-labelledby="otifTitle">
+          <div class="otif-top"><h2 id="otifTitle">OTIF no filtro atual</h2><span id="otifLevel"></span></div>
+          <div class="otif-big"><div class="otif-val num" id="otifVal">—</div><div class="otif-meta" id="otifMeta"></div></div>
+          <p class="otif-alert" id="otifAlert" role="status" aria-live="polite"></p>
+          <p class="otif-formula">OTIF = pedidos entregues no prazo e completos ÷ pedidos entregues × 100</p>
+        </section>
+        <section class="panel kpis" id="kpis" aria-label="Indicadores de apoio"></section>
+      </div>
+
+      <section class="panel decomp" aria-labelledby="decTitle">
+        <div class="panel-h"><div><h2 id="decTitle">Onde os pedidos saem do OTIF</h2><p class="sub" id="decSub"></p></div></div>
+        <div class="panel-b" id="decomp"></div>
+      </section>
+
+      <section class="panel stack" aria-labelledby="rkTitle">
+        <div class="panel-h"><div><h2 id="rkTitle">Ranking por transportadora</h2><p class="sub">Pior OTIF primeiro. Clique no nome para filtrar o painel.</p></div></div>
+        <div class="panel-b" style="padding-inline:0;padding-bottom:0"><div class="tbl-wrap cardwrap" id="rank"></div></div>
+        <p class="rank-note"><b>Cobrar</b>: falhas com causa da própria transportadora (coleta ou trânsito). <b>Internas e outras</b>: CD, estoque, faturamento, comercial, cliente ou clima. <b>Vencidos</b>: em aberto depois da data prometida.</p>
+      </section>
+
+      <div class="grid2">
+        <section class="panel" aria-labelledby="ptTitle">
+          <div class="panel-h">
+            <div><h2 id="ptTitle">Pareto das falhas</h2><p class="sub" id="ptSub"></p></div>
+            <div class="seg" role="group" aria-label="Agrupar falhas"><button type="button" data-by="causa" aria-pressed="true">Por causa</button><button type="button" data-by="responsavel" aria-pressed="false">Por responsável</button></div>
+          </div>
+          <div class="panel-b">
+            <div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--cobalt)"></i>Até 80% das falhas</span><span><i class="sw" style="background:#A9BADB"></i>Demais</span><span><i class="lg-line"></i>% acumulado</span><span><i class="lg-dash"></i>Linha de 80%</span></div>
+            <div class="chart" id="pareto"></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="wkTitle">
+          <div class="panel-h"><div><h2 id="wkTitle">Tendência semanal do OTIF</h2><p class="sub">Semana da data prometida, de segunda a domingo. Só pedidos entregues.</p></div></div>
+          <div class="panel-b">
+            <div class="legend" aria-hidden="true"><span><i class="lg-line cob"></i>OTIF da semana</span><span><i class="lg-dash"></i>Meta</span><span><i class="sw" style="background:var(--warn-bg);border:1px solid #E6C58F"></i>Faixa de atenção</span></div>
+            <div class="chart" id="weekly"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PEDIDOS ================= -->
+  <section id="tab-pedidos" role="tabpanel" aria-labelledby="t-pedidos" hidden>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="field"><label for="fSit">Situação</label><select id="fSit" class="f-sit"></select></div>
+        <div class="field f-q"><label for="fQ">Buscar</label><input type="search" id="fQ" placeholder="Pedido, cliente, transportadora, causa" autocomplete="off"></div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-act="new">Novo pedido</button>
+          <button type="button" class="btn" data-act="import">Importar CSV</button>
+          <button type="button" class="btn" data-act="template">Baixar modelo</button>
+          <button type="button" class="btn" data-act="export">Exportar CSV</button>
+        </div>
+      </div>
+      <div id="importResult" aria-live="polite"></div>
+      <div class="tbl-wrap cardwrap" id="orders"></div>
+      <div class="list-foot" id="listFoot"></div>
+    </div>
+  </section>
+
+  <!-- ================= PARÂMETROS ================= -->
+  <section id="tab-parametros" role="tabpanel" aria-labelledby="t-parametros" hidden>
+    <div class="params">
+      <section class="panel" aria-labelledby="pmTitle">
+        <div class="panel-h"><div><h2 id="pmTitle">Meta e tolerâncias</h2><p class="sub">Valem para o painel, a lista e a exportação.</p></div></div>
+        <form class="panel-b" id="paramForm" novalidate>
+          <div class="pform">
+            <div class="field"><label for="pMeta">Meta de OTIF (%)</label><input type="text" inputmode="decimal" id="pMeta" name="meta"><span class="hint">De 1 a 100. Padrão 95.</span><span class="err" id="e-meta"></span></div>
+            <div class="field"><label for="pFaixa">Faixa de atenção (p.p.)</label><input type="text" inputmode="decimal" id="pFaixa" name="faixa"><span class="hint">De 0 a 50. Abaixo da meta, até esse tanto, é atenção.</span><span class="err" id="e-faixa"></span></div>
+            <div class="field"><label for="pTolPrazo">Tolerância de prazo (dias)</label><input type="text" inputmode="numeric" id="pTolPrazo" name="tolPrazo"><span class="hint">Inteiro de 0 a 10. Dias de atraso ainda aceitos como no prazo.</span><span class="err" id="e-tolPrazo"></span></div>
+            <div class="field"><label for="pTolQtd">Tolerância de quantidade (%)</label><input type="text" inputmode="decimal" id="pTolQtd" name="tolQtd"><span class="hint">De 0 a 20. Falta aceita como completa.</span><span class="err" id="e-tolQtd"></span></div>
+          </div>
+          <div class="ranges" id="ranges" aria-live="polite"></div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn primary">Salvar parâmetros</button><button type="button" class="btn ghost" id="pDefault">Voltar ao padrão</button></div>
+          <p class="msg" id="paramMsg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="fxTitle">
+        <div class="panel-h"><div><h2 id="fxTitle">Como cada número é calculado</h2></div></div>
+        <div class="panel-b">
+          <dl class="formulas">
+            <dt>No prazo</dt><dd><code>data de entrega − data prometida ≤ tolerância de prazo</code>. Entregar antes conta como no prazo.</dd>
+            <dt>Completo</dt><dd><code>qtd entregue ≥ qtd pedida × (1 − tolerância %)</code></dd>
+            <dt>OTIF %</dt><dd><code>entregues no prazo e completos ÷ entregues × 100</code>. OT % e IF % usam só uma das condições.</dd>
+            <dt>Em aberto</dt><dd>Sem data de entrega: fica fora do OTIF. Vira <b>vencido</b> quando hoje passa da data prometida + tolerância.</dd>
+            <dt>Pedidos que faltaram</dt><dd><code>arredondar para cima(entregues × meta ÷ 100 − perfeitos)</code></dd>
+          </dl>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="dzTitle" style="grid-column:1/-1">
+        <div class="panel-h"><div><h2 id="dzTitle">Dados</h2><p class="sub">Tudo fica salvo só neste navegador.</p></div></div>
+        <div class="panel-b danger-zone">
+          <div class="row"><p>Refazer os pedidos fictícios de demonstração (cerca de 160 pedidos nas últimas 8 semanas) e voltar aos parâmetros padrão.</p><button type="button" class="btn" data-act="reset">Restaurar cenário inicial</button></div>
+          <div class="row"><p>Apagar todos os pedidos para começar do zero com os seus dados.</p><button type="button" class="btn danger" data-act="clear">Apagar todos os pedidos</button></div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Desenvolvido por Lucas L. Diogo — 2026</span><span>Dados fictícios de demonstração</span></div></footer>
+
+<!-- Cadastro / edição -->
+<dialog id="dlgOrder" aria-labelledby="dlgOrderTitle">
+  <form id="orderForm" method="dialog" novalidate>
+    <div class="dlg-h"><h2 id="dlgOrderTitle">Novo pedido</h2><button type="button" class="x" data-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="dlg-b">
+      <div class="errsum" id="orderErr" role="alert" hidden></div>
+      <div class="oform">
+        <div class="field"><label for="oPedido">Número do pedido</label><input type="text" id="oPedido" name="pedido" maxlength="30" autocomplete="off"><span class="err" id="oe-pedido"></span></div>
+        <div class="field"><label for="oCliente">Cliente</label><input type="text" id="oCliente" name="cliente" maxlength="80" autocomplete="off"><span class="err" id="oe-cliente"></span></div>
+        <div class="field"><label for="oTransp">Transportadora</label><input type="text" id="oTransp" name="transportadora" list="carrierList" maxlength="60" autocomplete="off"><datalist id="carrierList"></datalist><span class="err" id="oe-transportadora"></span></div>
+        <div class="field"><label for="oUf">UF de destino</label><select id="oUf" name="uf"></select><span class="err" id="oe-uf"></span></div>
+        <div class="field"><label for="oProm">Data prometida</label><input type="date" id="oProm" name="prometida"><span class="err" id="oe-prometida"></span></div>
+        <div class="field"><label for="oEnt">Data de entrega</label><input type="date" id="oEnt" name="entrega"><span class="hint">Deixe vazio se ainda não foi entregue.</span><span class="err" id="oe-entrega"></span></div>
+        <div class="field"><label for="oQp">Quantidade pedida</label><input type="text" inputmode="decimal" id="oQp" name="qtdPedida" autocomplete="off"><span class="err" id="oe-qtdPedida"></span></div>
+        <div class="field"><label for="oQe">Quantidade entregue</label><input type="text" inputmode="decimal" id="oQe" name="qtdEntregue" autocomplete="off"><span class="hint">Vazio com data de entrega = entregue completo.</span><span class="err" id="oe-qtdEntregue"></span></div>
+        <div class="field full"><label for="oCausa">Causa da falha</label><select id="oCausa" name="causa"></select><span class="hint">Só conta se o pedido atrasou ou foi incompleto. Falha sem causa aparece como pendência de qualidade do dado.</span><span class="err" id="oe-causa"></span></div>
+      </div>
+    </div>
+    <div class="dlg-f"><button type="button" class="btn ghost" data-close>Cancelar</button><button type="submit" class="btn primary" id="orderSave">Salvar pedido</button></div>
+  </form>
+</dialog>
+
+<!-- Importação -->
+<dialog id="dlgImport" aria-labelledby="dlgImportTitle">
+  <form id="importForm" method="dialog" novalidate>
+    <div class="dlg-h"><h2 id="dlgImportTitle">Importar pedidos de CSV</h2><button type="button" class="x" data-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="dlg-b">
+      <div class="drop"><label for="iFile"><b>Escolha um arquivo .csv</b> separado por ponto e vírgula ou vírgula. Datas em DD/MM/AAAA ou AAAA-MM-DD.</label><br><input type="file" id="iFile" accept=".csv,.txt,text/csv"></div>
+      <div class="field"><label for="iText">Ou cole o conteúdo aqui</label><textarea id="iText" rows="8" spellcheck="false" placeholder="pedido;cliente;transportadora;uf;data_prometida;data_entrega;qtd_pedida;qtd_entregue;causa"></textarea><span class="hint">Colunas obrigatórias: pedido, cliente, transportadora, uf, data_prometida, qtd_pedida. A causa aceita o código (ex.: transito) ou o texto da lista. <button type="button" class="linkbtn" data-act="template">Baixar modelo de CSV</button></span></div>
+      <p class="err" id="importErr" role="alert"></p>
+    </div>
+    <div class="dlg-f"><button type="button" class="btn ghost" data-close>Cancelar</button><button type="submit" class="btn primary">Importar CSV</button></div>
+  </form>
+</dialog>
+
+<!-- Confirmação -->
+<dialog id="dlgConfirm" aria-labelledby="cTitle" style="width:min(460px,calc(100vw - 24px))">
+  <form method="dialog">
+    <div class="dlg-h"><h2 id="cTitle">Confirmar</h2></div>
+    <div class="dlg-b"><p id="cText"></p></div>
+    <div class="dlg-f"><button value="cancel" class="btn ghost">Cancelar</button><button value="ok" class="btn danger solid" id="cOk">Confirmar</button></div>
+  </form>
+</dialog>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="otif.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.OtifCore, esc = C.escapeHtml;
+  var storage = null;
+  try { storage = window.localStorage; } catch (e) { storage = null; }
+  var store = C.createStore(storage, Date.now).init();
+
+  var SEG = [
+    { key: 'perfeito', label: 'Perfeitos', field: 'perfeitos', color: 'var(--s-perf)' },
+    { key: 'atrasado', label: 'Só atraso', field: 'soAtraso', color: 'var(--s-late)' },
+    { key: 'incompleto', label: 'Só incompleto', field: 'soIncompleto', color: 'var(--s-short)' },
+    { key: 'atrasado_incompleto', label: 'Atrasado e incompleto', field: 'atrasadoIncompleto', color: 'var(--s-both)' }
+  ];
+  var SIT_OPTIONS = [['', 'Todas'], ['falhas', 'Todas as falhas'], ['sem-causa', 'Falhas sem causa'], ['perfeito', 'Perfeito'], ['atrasado', 'Só atraso'],
+    ['incompleto', 'Só incompleto'], ['atrasado_incompleto', 'Atrasado e incompleto'], ['aberto', 'Em aberto'], ['aberto_vencido', 'Em aberto, vencido']];
+  var LEVEL_TXT = { ok: 'Na meta', atencao: 'Atenção', critico: 'Crítico', 'sem-dados': 'Sem dados' };
+  var PAGE = 40;
+
+  var ui = { per: '', tab: 'painel', f: { de: '', ate: '', transportadora: '', uf: '' }, situacao: '', q: '', by: 'causa', limit: PAGE, editing: null, importResult: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+  function pct(v) { return v == null ? '—' : nf1.format(v) + '%'; }
+  function n0(v) { return v == null ? '—' : nf0.format(v); }
+  function plural(n, s, p) { return n0(n) + ' ' + (n === 1 ? s : p); }
+  function br(iso) { return C.formatDateBR(iso); }
+  function short(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
+
+  function icon(level, size) {
+    size = size || 14;
+    var p = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      atencao: '<path d="M12 4 2.8 20h18.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+      critico: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+      'sem-dados': '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' }[level];
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  }
+  function chip(level) { return '<span class="lv lv-' + level + '">' + icon(level) + LEVEL_TXT[level] + '</span>'; }
+  function lvText(level, value) { return '<span class="lvt lvt-' + level + '">' + (level === 'sem-dados' ? '' : icon(level, 13)) + pct(value) + '<span class="sr"> (' + LEVEL_TXT[level] + ')</span></span>'; }
+
+  /* -------------------------------------------------- dados derivados */
+  function ctx() {
+    var orders = store.orders(), params = store.params(), today = store.today();
+    var base = C.filterOrders(orders, ui.f, params, today);
+    return { orders: orders, params: params, today: today, base: base, s: C.summarize(base, params, today) };
+  }
+
+  /* -------------------------------------------------- filtros */
+  function fillSelect(sel, options, value) {
+    sel.innerHTML = options.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+    sel.value = value;
+    if (sel.value !== value) sel.value = '';
+  }
+  function renderFilters(c) {
+    var carriers = uniq(c.orders.map(function (o) { return o.transportadora; }));
+    if (ui.f.transportadora && carriers.indexOf(ui.f.transportadora) === -1) carriers.push(ui.f.transportadora);
+    fillSelect($('fCar'), [['', 'Todas']].concat(carriers.map(function (x) { return [x, x]; })), ui.f.transportadora);
+    var ufs = uniq(c.orders.map(function (o) { return o.uf; }));
+    if (ui.f.uf && ufs.indexOf(ui.f.uf) === -1) ufs.push(ui.f.uf);
+    fillSelect($('fUf'), [['', 'Todas']].concat(ufs.map(function (x) { return [x, x]; })), ui.f.uf);
+    $('fDe').value = ui.f.de; $('fAte').value = ui.f.ate; $('fPer').value = ui.per;
+    $('fDeBox').hidden = $('fAteBox').hidden = ui.per !== 'custom';
+    var active = ui.f.de || ui.f.ate || ui.f.transportadora || ui.f.uf;
+    $('fClear').hidden = !active;
+    if (ui.per && ui.per !== 'custom' && !ui.f.de) ui.per = '';
+    $('fCount').innerHTML = '<b>' + plural(c.base.length, 'pedido', 'pedidos') + '</b>' + (active ? ' no filtro, de ' + n0(c.orders.length) : '') + ' · ' + plural(c.s.entregues, 'entregue', 'entregues');
+    $('carrierList').innerHTML = carriers.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('');
+  }
+  function uniq(list) { return list.filter(function (x, i) { return x && list.indexOf(x) === i; }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }); }
+
+  /* -------------------------------------------------- painel */
+  function renderPainel(c) {
+    var empty = c.orders.length === 0;
+    $('emptyAll').hidden = !empty; $('dash').hidden = empty;
+    if (empty) return;
+    var s = c.s, p = c.params;
+    var box = $('otifBox');
+    box.className = 'panel otif ' + s.level;
+    $('otifLevel').innerHTML = chip(s.level);
+    $('otifVal').innerHTML = s.otif == null ? '—' : nf1.format(s.otif) + '<small>%</small>';
+    $('otifMeta').innerHTML = 'Meta <b>' + n0(p.meta) + '%</b><br>' + (s.gap == null ? 'sem entregas no filtro' : (s.gap >= 0 ? '+' : '−') + nf1.format(Math.abs(s.gap)) + ' p.p. da meta');
+    $('otifAlert').innerHTML = alertText(c);
+
+    var k = [
+      { k: 'OT · no prazo', v: pct(s.ot), h: plural(s.noPrazo, 'entregue no prazo', 'entregues no prazo') },
+      { k: 'IF · completos', v: pct(s.if), h: plural(s.completos, 'entregue completo', 'entregues completos') },
+      { k: 'Pedidos entregues', v: n0(s.entregues), h: 'de ' + plural(s.total, 'pedido', 'pedidos') + ' · ' + n0(s.abertos) + ' em aberto' },
+      { k: 'Em aberto vencidos', v: n0(s.vencidos), h: s.vencidos ? 'passaram da data prometida' : 'nenhum atrasado sem entrega', alert: s.vencidos > 0, go: 'aberto_vencido' },
+      { k: 'Atraso médio dos atrasados', v: s.atrasoMedio == null ? '—' : nf1.format(s.atrasoMedio) + '<small>dias</small>', h: plural(s.atrasados, 'pedido atrasado', 'pedidos atrasados') },
+      { k: 'Falhas sem causa', v: n0(s.falhasSemCausa), h: s.falhasSemCausa ? 'meta 0 · informe a causa' : 'meta 0 · ok', alert: s.falhasSemCausa > 0, go: 'sem-causa' }
+    ];
+    $('kpis').innerHTML = k.map(function (x) {
+      var inner = '<span class="k">' + x.k + '</span><span class="v num">' + x.v + '</span><span class="h">' + x.h + '</span>';
+      return x.go ? '<button type="button" class="kpi' + (x.alert ? ' alert' : '') + '" data-go="' + x.go + '" aria-label="' + esc(x.k + ': ' + x.v.replace(/<[^>]+>/g, ' ') + '. Ver pedidos') + '">' + inner + '</button>'
+        : '<div class="kpi">' + inner + '</div>';
+    }).join('');
+
+    renderDecomp(c);
+    renderRank(c);
+    renderCharts();
+  }
+
+  function alertText(c) {
+    var s = c.s, p = c.params;
+    if (s.level === 'sem-dados') return '<b>Sem dados.</b> Nenhum pedido entregue no filtro atual. O OTIF aparece quando houver entregas' + (s.abertos ? ' (há ' + plural(s.abertos, 'pedido', 'pedidos') + ' em aberto).' : '.');
+    var rank = C.byCarrier(c.base, p, c.today).filter(function (r) { return r.otif != null; });
+    var par = C.pareto(c.base, p, c.today, 'causa').rows.filter(function (r) { return !r.semCausa; });
+    var focus = '';
+    if (rank.length > 1 && rank[0].level !== 'ok') focus += ' Comece por <b>' + esc(rank[0].transportadora) + '</b> (OTIF ' + pct(rank[0].otif) + ')';
+    if (par.length) focus += (focus ? ' e pela causa ' : ' Comece pela causa ') + '<b>' + esc(par[0].label) + '</b> (' + plural(par[0].count, 'falha', 'falhas') + ').';
+    else if (focus) focus += '.';
+    if (s.level === 'ok') return '<b>Meta atingida.</b> OTIF ' + pct(s.otif) + (s.gap > 0.05 ? ', ' + nf1.format(s.gap) + ' p.p. acima' : ', exatamente na meta') + ' de ' + n0(p.meta) + '%.' + (s.falhas ? ' Ainda há ' + plural(s.falhas, 'falha', 'falhas') + ' para entender.' : '');
+    return '<b>' + (s.level === 'critico' ? 'Crítico' : 'Atenção') + ':</b> ' + nf1.format(-s.gap) + ' p.p. abaixo da meta de ' + n0(p.meta) + '%. Faltaram <b>' + plural(s.faltam, 'pedido perfeito', 'pedidos perfeitos') + '</b> entre os ' + n0(s.entregues) + ' entregues.' + focus;
+  }
+
+  function renderDecomp(c) {
+    var s = c.s, el = $('decomp'), meta = c.params.meta;
+    $('decSub').textContent = s.entregues ? 'Os ' + n0(s.entregues) + ' pedidos entregues no filtro, por situação. Cada parte fora de "Perfeitos" é o que tira pontos do OTIF. Clique para ver os pedidos.' : 'Os pedidos entregues no filtro, por situação.';
+    if (!s.entregues) { el.innerHTML = '<p class="decomp-empty">Nenhum pedido entregue no filtro atual. Ajuste o período ou a transportadora.</p>'; return; }
+    var segs = SEG.map(function (g) { return { g: g, n: s[g.field], p: s[g.field] / s.entregues * 100 }; });
+    var bar = segs.filter(function (x) { return x.n > 0; }).map(function (x) {
+      var tip = '<b>' + x.g.label + '</b><br>' + plural(x.n, 'pedido', 'pedidos') + ' · ' + pct(x.p) + ' dos entregues' + (x.g.key === 'perfeito' ? '<br>= OTIF' : '<br>−' + nf1.format(x.p) + ' p.p. no OTIF');
+      return '<button type="button" class="dseg s-' + x.g.key + '" style="flex:' + x.n + ' 1 0" data-go="' + x.g.key + '" data-tip="' + esc(tip) + '" aria-label="' + esc(x.g.label + ': ' + x.n + ' pedidos, ' + pct(x.p) + ' dos entregues. Ver pedidos') + '"></button>';
+    }).join('');
+    var flip = meta > 85;
+    var legend = segs.map(function (x) {
+      var note = x.g.key === 'perfeito' ? 'é o OTIF' : x.n ? 'tira ' + nf1.format(x.p) + ' p.p. do OTIF' : 'nenhum pedido';
+      return '<button type="button" class="dleg" data-go="' + x.g.key + '"><span class="dl-name"><i class="sw" style="background:' + x.g.color + '"></i>' + x.g.label + '</span>' +
+        '<span class="dl-val num">' + n0(x.n) + '<small>' + pct(x.p) + '</small></span><span class="dl-note">' + note + '</span></button>';
+    }).join('');
+    el.innerHTML = '<div class="dbar-wrap"><div class="dbar">' + bar + '</div>' +
+      '<div class="dmeta' + (flip ? ' flip' : '') + '" style="left:calc(' + meta + '% - 1px)"><span>Meta ' + n0(meta) + '%</span></div></div>' +
+      '<div class="dscale" aria-hidden="true"><span>0%</span><span>50%</span><span>100% dos entregues</span></div>' +
+      '<div class="dlegend">' + legend + '</div>';
+  }
+
+  function renderRank(c) {
+    var rows = C.byCarrier(c.base, c.params, c.today), el = $('rank');
+    if (!rows.length) { el.innerHTML = '<p class="empty-chart" style="padding:16px 20px">Nenhum pedido no filtro.</p>'; return; }
+    var worstName = rows[0].otif != null && rows[0].level !== 'ok' && rows.length > 1 ? rows[0].transportadora : null;
+    el.innerHTML = '<table class="rank cards"><thead><tr><th>Transportadora</th><th class="r">Entregues</th><th class="r">OT</th><th class="r">IF</th><th class="r">OTIF</th><th class="r">Cobrar</th><th class="r">Internas e outras</th><th class="r">Sem causa</th><th class="r">Vencidos</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var z = function (v, cls) { return '<span class="' + (v ? cls || '' : 'zero') + '">' + n0(v) + '</span>'; };
+        return '<tr' + (r.transportadora === worstName ? ' class="worst"' : '') + '>' +
+          '<td class="wide" data-label=""><button type="button" class="linkbtn cname" data-car="' + esc(r.transportadora) + '">' + esc(r.transportadora) + '</button></td>' +
+          '<td class="r num" data-label="Entregues">' + n0(r.entregues) + '</td>' +
+          '<td class="r num" data-label="OT">' + pct(r.ot) + '</td>' +
+          '<td class="r num" data-label="IF">' + pct(r.if) + '</td>' +
+          '<td class="r num" data-label="OTIF">' + lvText(r.level, r.otif) + '</td>' +
+          '<td class="r num" data-label="Cobrar">' + z(r.falhasTransportadora, 'flag') + '</td>' +
+          '<td class="r num" data-label="Internas">' + z(r.falhasOutras) + '</td>' +
+          '<td class="r num" data-label="Sem causa">' + z(r.falhasSemCausa, 'nocause') + '</td>' +
+          '<td class="r num" data-label="Vencidos">' + z(r.vencidos, 'flag') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  /* -------------------------------------------------- gráficos SVG */
+  function svgEl(w, h, body, label) { return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">' + body + '</svg>'; }
+  function barPath(x, y, w, h) { // ponta arredondada (4px) e base reta
+    if (w <= 0) return '';
+    var r = Math.min(4, w, h / 2);
+    return '<path d="M' + x + ',' + y + 'h' + (w - r) + 'a' + r + ',' + r + ' 0 0 1 ' + r + ',' + r + 'v' + (h - 2 * r) + 'a' + r + ',' + r + ' 0 0 1 -' + r + ',' + r + 'h-' + (w - r) + 'z"';
+  }
+
+  function renderCharts() {
+    if (ui.tab !== 'painel' || $('dash').hidden) return;
+    var c = ctx();
+    renderPareto(c); renderWeekly(c);
+  }
+
+  function renderPareto(c) {
+    var el = $('pareto'), W = Math.floor(el.clientWidth);
+    if (!W) return;
+    var data = C.pareto(c.base, c.params, c.today, ui.by);
+    $('ptSub').textContent = data.total ? plural(data.total, 'falha', 'falhas') + ' entre os entregues. Barra = % das falhas; linha = % acumulado.' : 'Falhas entre os pedidos entregues.';
+    if (!data.total) { el.innerHTML = '<p class="empty-chart">' + (c.s.entregues ? 'Nenhuma falha no filtro: todos os entregues foram perfeitos.' : 'Sem pedidos entregues no filtro.') + '</p>'; return; }
+    var narrow = W < 470, labelW = narrow ? 0 : Math.min(210, Math.round(W * 0.37));
+    var rowH = narrow ? 44 : 32, top = 24, colN = 54, colA = 46;
+    var x0 = narrow ? 0 : labelW + 10, x1 = W - colN - colA - 10, pw = x1 - x0;
+    var H = top + data.rows.length * rowH + 4;
+    var X = function (v) { return x0 + v / 100 * pw; };
+    var grid = '', bars = '', labels = '', hits = '', pts = [];
+    [0, 20, 40, 60, 80, 100].forEach(function (t) {
+      if (t !== 80) grid += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (top - 4) + '" y2="' + (H - 2) + '" stroke="#E7EDF5" stroke-width="1"/>';
+      if (t !== 80 && !(narrow && t !== 0 && t !== 40)) grid += '<text x="' + X(t) + '" y="12" text-anchor="' + (t === 0 ? 'start' : t === 100 ? 'end' : 'middle') + '">' + t + '%</text>';
+    });
+    grid += '<text x="' + (W - colA - 4) + '" y="12" text-anchor="end" class="t-strong">Falhas</text><text x="' + (W - 2) + '" y="12" text-anchor="end" class="t-strong">Acum.</text>';
+    var vital = true;
+    data.rows.forEach(function (r, i) {
+      var yRow = top + i * rowH, yc = narrow ? yRow + 30 : yRow + rowH / 2, bh = 12;
+      var cls = r.semCausa ? 't-warn halo' : 't-ink halo';
+      if (narrow) labels += '<text x="0" y="' + (yRow + 14) + '" class="' + cls + '">' + esc(r.label) + (ui.by === 'causa' && !r.semCausa ? '<tspan fill="#5A6785"> · ' + esc(r.owner) + '</tspan>' : '') + '</text>';
+      else labels += '<text x="' + labelW + '" y="' + (yc + 4) + '" text-anchor="end" class="' + cls + '">' + esc(r.label) + '</text>';
+      var d = barPath(x0, yc - bh / 2, X(r.pct) - x0, bh);
+      bars += r.semCausa ? d + ' fill="url(#hatch)"/>' : d + ' fill="' + (vital ? 'var(--cobalt)' : '#A9BADB') + '"/>';
+      labels += '<text x="' + (W - colA - 4) + '" y="' + (yc + 4) + '" text-anchor="end" class="t-strong">' + r.count + '</text>';
+      labels += '<text x="' + (W - 2) + '" y="' + (yc + 4) + '" text-anchor="end">' + Math.round(r.cumPct) + '%</text>';
+      pts.push([X(r.cumPct), yc]);
+      var tip = '<b>' + esc(r.label) + '</b>' + (ui.by === 'causa' ? '<br>Responsável: ' + esc(r.owner) : '') + '<br>' + plural(r.count, 'falha', 'falhas') + ' · ' + pct(r.pct) + ' do total<br>Acumulado: ' + pct(r.cumPct);
+      hits += '<rect x="0" y="' + yRow + '" width="' + W + '" height="' + rowH + '" fill="transparent" data-tip="' + esc(tip) + '"/>';
+      if (r.cumPct >= 80 - 1e-9) vital = false;
+    });
+    var ref = '<line x1="' + X(80) + '" x2="' + X(80) + '" y1="' + (top - 4) + '" y2="' + (H - 2) + '" stroke="#3C4A6B" stroke-width="1.5" stroke-dasharray="6 4"/><text x="' + X(80) + '" y="12" text-anchor="middle" class="t-strong">80%</text>';
+    var line = '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function (p) { line += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="var(--ink)" stroke="#fff" stroke-width="2"/>'; });
+    var defs = '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBF1E0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9A5B00" stroke-width="2.2"/></pattern></defs>';
+    el.innerHTML = svgEl(W, H, defs + grid + bars + ref + line + labels + hits, 'Pareto das falhas ' + (ui.by === 'causa' ? 'por causa' : 'por responsável') + ': ' + data.rows.map(function (r) { return r.label + ' ' + r.count; }).join(', '));
+  }
+
+  function renderWeekly(c) {
+    var el = $('weekly'), W = Math.floor(el.clientWidth);
+    if (!W) return;
+    var weeks = C.weekly(c.base, c.params, c.today), p = c.params;
+    var vals = weeks.filter(function (w) { return w.otif != null; }).map(function (w) { return w.otif; });
+    if (!vals.length) { el.innerHTML = '<p class="empty-chart">Sem pedidos entregues no filtro para montar a tendência.</p>'; return; }
+    var narrow = W < 600, H = narrow ? 220 : 260, pl = 40, pr = narrow ? 64 : 84, pt = 14, pb = 28;
+    var lo = Math.min(Math.min.apply(null, vals), p.meta - p.faixa) - 3;
+    var step = 100 - lo > 40 ? 20 : 100 - lo > 20 ? 10 : 5;
+    lo = Math.max(0, Math.floor(lo / step) * step);
+    var hi = 100, pw = W - pl - pr, ph = H - pt - pb, n = weeks.length, bw = pw / n;
+    var X = function (i) { return pl + bw * (i + 0.5); }, Y = function (v) { return pt + (hi - v) / (hi - lo) * ph; };
+    var b = '';
+    var bandTop = Y(Math.min(hi, p.meta)), bandBot = Y(Math.max(lo, p.meta - p.faixa));
+    if (p.faixa > 0) b += '<rect x="' + pl + '" y="' + bandTop + '" width="' + pw + '" height="' + Math.max(0, bandBot - bandTop) + '" fill="#FBF1E0"/>';
+    for (var t = lo; t <= hi + 1e-9; t += step) {
+      b += '<line x1="' + pl + '" x2="' + (pl + pw) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#E7EDF5"/>';
+      b += '<text x="' + (pl - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + t + '%</text>';
+    }
+    b += '<line x1="' + pl + '" x2="' + (pl + pw) + '" y1="' + Y(p.meta) + '" y2="' + Y(p.meta) + '" stroke="#3C4A6B" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    b += '<text x="' + (pl + pw + 8) + '" y="' + (Y(p.meta) + 4) + '" class="t-strong">Meta ' + n0(p.meta) + '%</text>';
+    var every = Math.ceil(n / Math.max(1, Math.floor(pw / 46)));
+    weeks.forEach(function (w, i) { if ((n - 1 - i) % every === 0) b += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + short(w.start) + '</text>'; });
+    var d = '', pen = false;
+    weeks.forEach(function (w, i) { if (w.otif == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(w.otif).toFixed(1); pen = true; });
+    b += '<path d="' + d + '" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    var last = -1;
+    weeks.forEach(function (w, i) {
+      if (w.otif != null) { b += '<circle cx="' + X(i) + '" cy="' + Y(w.otif) + '" r="4.5" fill="var(--cobalt)" stroke="#fff" stroke-width="2"/>'; last = i; }
+    });
+    if (last >= 0) {
+      var lw = weeks[last], prev = last > 0 ? weeks[last - 1].otif : null, below = prev != null && prev > lw.otif;
+      if (Y(lw.otif) - 14 < pt) below = true;
+      if (Y(lw.otif) + 20 > pt + ph) below = false;
+      b += '<text x="' + X(last) + '" y="' + (Y(lw.otif) + (below ? 20 : -11)) + '" text-anchor="middle" class="t-strong halo">' + pct(lw.otif) + '</text>';
+    }
+    weeks.forEach(function (w, i) {
+      var tip = '<b>Semana de ' + short(w.start) + ' a ' + short(w.end) + '</b><br>' + (w.otif == null ? 'Sem pedidos entregues' : 'OTIF ' + pct(w.otif) + ' · ' + LEVEL_TXT[w.level] + '<br>' + n0(w.perfeitos) + ' perfeitos de ' + plural(w.entregues, 'entregue', 'entregues'));
+      b += '<rect x="' + (pl + bw * i) + '" y="' + pt + '" width="' + bw + '" height="' + ph + '" fill="transparent" data-tip="' + esc(tip) + '"/>';
+    });
+    el.innerHTML = svgEl(W, H, b, 'OTIF por semana: ' + weeks.map(function (w) { return short(w.start) + ' ' + pct(w.otif); }).join(', '));
+  }
+
+  /* -------------------------------------------------- pedidos */
+  function renderPedidos(c) {
+    fillSelect($('fSit'), SIT_OPTIONS, ui.situacao);
+    if ($('fQ').value !== ui.q) $('fQ').value = ui.q;
+    var list = C.filterOrders(c.base, { situacao: ui.situacao, q: ui.q }, c.params, c.today).sort(function (a, b) {
+      return a.prometida < b.prometida ? 1 : a.prometida > b.prometida ? -1 : a.pedido.localeCompare(b.pedido, 'pt-BR');
+    });
+    renderImportResult();
+    var el = $('orders'), foot = $('listFoot');
+    if (!c.orders.length) {
+      el.innerHTML = '<div class="empty"><h3>Nenhum pedido cadastrado</h3><p>Comece cadastrando um pedido, importando uma planilha CSV ou restaurando o cenário de demonstração.</p><div class="row"><button type="button" class="btn primary" data-act="new">Novo pedido</button><button type="button" class="btn" data-act="import">Importar CSV</button><button type="button" class="btn ghost" data-act="reset">Restaurar cenário inicial</button></div></div>';
+      foot.hidden = true; return;
+    }
+    if (!list.length) {
+      el.innerHTML = '<div class="empty"><h3>Nenhum pedido encontrado</h3><p>Nenhum pedido combina com os filtros e a busca atuais.</p><div class="row"><button type="button" class="btn" data-act="clearAll">Limpar filtros e busca</button></div></div>';
+      foot.hidden = true; return;
+    }
+    var shown = list.slice(0, ui.limit);
+    el.innerHTML = '<table class="orders cards"><thead><tr><th>Pedido</th><th>Cliente</th><th>Transportadora</th><th>UF</th><th>Prometida</th><th>Entrega</th><th class="r">Qtd entregue / pedida</th><th>Situação</th><th class="r">Atraso</th><th>Causa</th><th class="r"><span class="sr">Ações</span></th></tr></thead><tbody>' +
+      shown.map(function (o) { return rowHtml(o, c); }).join('') + '</tbody></table>';
+    foot.hidden = false;
+    foot.innerHTML = '<span>Mostrando ' + n0(shown.length) + ' de ' + plural(list.length, 'pedido', 'pedidos') + '</span>' + (list.length > shown.length ? '<button type="button" class="btn small" data-act="more">Mostrar mais ' + Math.min(PAGE, list.length - shown.length) + '</button>' : '');
+  }
+
+  function rowHtml(o, c) {
+    var e = C.evaluate(o, c.params, c.today);
+    var sw = e.status in { perfeito: 1, atrasado: 1, incompleto: 1, atrasado_incompleto: 1 } ? '<i class="sw s-' + e.status + '"></i>' : '<i class="sw"></i>';
+    var causa = e.failure ? (e.cause.id ? esc(e.cause.label) + '<span class="owner">' + esc(e.cause.owner) + '</span>' : '<span class="nocause">Sem causa: informe</span>') : (e.delivered ? '<span class="muted">—</span>' : '<span class="muted">aguardando</span>');
+    var atraso = e.delayDays == null ? '<span class="muted">—</span>' : e.delayDays > 0 && (e.onTime === false || e.overdue) ? '<span class="late">' + e.delayDays + ' d</span>' : e.delayDays > 0 ? e.delayDays + ' d' : '<span class="muted">0</span>';
+    var qtd = (o.qtdEntregue == null ? '—' : n0(o.qtdEntregue)) + ' / ' + n0(o.qtdPedida);
+    return '<tr>' +
+      '<td class="c-ped" data-label="Pedido">' + esc(o.pedido) + '</td>' +
+      '<td class="half c-cli" data-label="Cliente">' + esc(o.cliente) + '</td>' +
+      '<td class="half c-tr" data-label="Transportadora">' + esc(o.transportadora) + '</td>' +
+      '<td class="c-uf" data-label="UF">' + esc(o.uf) + '</td>' +
+      '<td class="num c-prom" data-label="Prometida">' + br(o.prometida) + '</td>' +
+      '<td class="num c-ent" data-label="Entrega">' + (o.entrega ? br(o.entrega) : '<span class="muted">—</span>') + '</td>' +
+      '<td class="r num half c-qtd" data-label="Qtd entregue / pedida">' + qtd + '</td>' +
+      '<td class="half c-sit" data-label="Situação"><span class="st st-' + e.status + '">' + sw + C.STATUS[e.status] + '</span></td>' +
+      '<td class="r num c-atr" data-label="Atraso">' + atraso + '</td>' +
+      '<td class="half c-causa" data-label="Causa">' + causa + '</td>' +
+      '<td class="c-act wide"><button type="button" class="btn small" data-edit="' + esc(o.pedido) + '" aria-label="Editar pedido ' + esc(o.pedido) + '">Editar</button> <button type="button" class="btn small danger" data-del="' + esc(o.pedido) + '" aria-label="Excluir pedido ' + esc(o.pedido) + '">Excluir</button></td></tr>';
+  }
+
+  function renderImportResult() {
+    var r = ui.importResult, el = $('importResult');
+    if (!r) { el.innerHTML = ''; return; }
+    var cls = r.added.length && r.errors.length ? 'mixed' : r.added.length ? '' : 'bad';
+    var head = r.added.length ? plural(r.added.length, 'pedido importado', 'pedidos importados') : 'Nenhum pedido importado';
+    if (r.errors.length) head += '. ' + plural(r.errors.length, 'linha recusada', 'linhas recusadas') + ':';
+    else head += '.';
+    el.innerHTML = '<div class="notice ' + cls + '"><div class="notice-h"><b>' + head + '</b><button type="button" class="linkbtn" data-act="closeImport">Fechar aviso</button></div>' +
+      (r.errors.length ? '<ul>' + r.errors.map(function (e) { return '<li>Linha ' + e.line + (e.pedido ? ' (' + esc(e.pedido) + ')' : '') + ': ' + esc(e.motivo) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
+
+  /* -------------------------------------------------- parâmetros */
+  function renderParams(c, force) {
+    var p = c.params, form = $('paramForm');
+    if (force || !form.dataset.dirty) {
+      $('pMeta').value = n0(p.meta); $('pFaixa').value = n0(p.faixa); $('pTolPrazo').value = p.tolPrazo; $('pTolQtd').value = n0(p.tolQtd);
+      delete form.dataset.dirty;
+    }
+    renderRanges();
+  }
+  function readParamForm() { return { meta: $('pMeta').value, faixa: $('pFaixa').value, tolPrazo: $('pTolPrazo').value, tolQtd: $('pTolQtd').value }; }
+  function renderRanges() {
+    var v = C.validateParams(readParamForm());
+    ['meta', 'faixa', 'tolPrazo', 'tolQtd'].forEach(function (k) { $('e-' + k).textContent = ''; });
+    if (!v.ok) { $('ranges').innerHTML = ''; return; }
+    var m = v.params.meta, f = v.params.faixa;
+    $('ranges').innerHTML = chip('ok').replace('Na meta', 'OTIF ≥ ' + n0(m) + '%') + (f > 0 ? chip('atencao').replace('Atenção', 'Atenção: ' + n0(Math.max(0, m - f)) + '% a ' + n0(m) + '%') : '') + chip('critico').replace('Crítico', 'Crítico: abaixo de ' + n0(Math.max(0, m - f)) + '%');
+  }
+
+  /* -------------------------------------------------- render geral */
+  function render() {
+    var c = ctx();
+    $('storageWarn').hidden = store.persistent !== false;
+    $('filters').hidden = ui.tab === 'parametros';
+    renderFilters(c);
+    if (ui.tab === 'painel') renderPainel(c);
+    if (ui.tab === 'pedidos') renderPedidos(c);
+    if (ui.tab === 'parametros') renderParams(c);
+  }
+
+  function setTab(tab, focus) {
+    ui.tab = tab;
+    document.querySelectorAll('.tab').forEach(function (b) {
+      var on = b.dataset.tab === tab;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    ['painel', 'pedidos', 'parametros'].forEach(function (t) { $('tab-' + t).hidden = t !== tab; });
+    try { history.replaceState(null, '', '#' + tab); } catch (e) { /* file:// em alguns navegadores */ }
+    hideTip();
+    render();
+  }
+
+  /* -------------------------------------------------- ações */
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.h); toast.h = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+  function download(name, text) {
+    var blob = new Blob([text], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function confirmDlg(title, text, okLabel, cb) {
+    var d = $('dlgConfirm');
+    $('cTitle').textContent = title; $('cText').textContent = text; $('cOk').textContent = okLabel;
+    d.returnValue = '';
+    d.onclose = function () { if (d.returnValue === 'ok') cb(); };
+    d.showModal();
+  }
+
+  function goSituacao(sit) { ui.situacao = sit; ui.q = ''; ui.limit = PAGE; setTab('pedidos'); }
+
+  function openOrder(pedido) {
+    var o = pedido ? store.orders().find(function (x) { return x.pedido === pedido; }) : null;
+    ui.editing = o ? o.pedido : null;
+    $('dlgOrderTitle').textContent = o ? 'Editar pedido ' + o.pedido : 'Novo pedido';
+    var f = $('orderForm');
+    f.reset();
+    fillSelect($('oUf'), [['', 'Escolha']].concat(C.UFS.slice().sort().map(function (u) { return [u, u]; })), o ? o.uf : '');
+    var causeOpts = '<option value="">Sem causa (pedido perfeito ou causa a apurar)</option>' + C.OWNERS.map(function (ow) {
+      return '<optgroup label="' + esc(ow) + '">' + C.CAUSES.filter(function (x) { return x.owner === ow; }).map(function (x) { return '<option value="' + x.id + '">' + esc(x.label) + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+    $('oCausa').innerHTML = causeOpts;
+    if (o) {
+      $('oPedido').value = o.pedido; $('oCliente').value = o.cliente; $('oTransp').value = o.transportadora;
+      $('oProm').value = o.prometida; $('oEnt').value = o.entrega || ''; $('oQp').value = n0(o.qtdPedida);
+      $('oQe').value = o.qtdEntregue == null ? '' : n0(o.qtdEntregue); $('oCausa').value = o.causa || '';
+    } else { $('oProm').value = store.today(); }
+    $('oEnt').max = store.today();
+    showOrderErrors([]);
+    $('dlgOrder').showModal();
+    $('oPedido').focus();
+  }
+  function showOrderErrors(errors) {
+    document.querySelectorAll('#orderForm .field').forEach(function (f) { f.removeAttribute('data-invalid'); });
+    document.querySelectorAll('#orderForm [id^="oe-"]').forEach(function (s) { s.textContent = ''; });
+    var sum = $('orderErr');
+    if (!errors.length) { sum.hidden = true; return; }
+    errors.forEach(function (e) { var s = $('oe-' + e.field); if (s) { s.textContent = e.message; s.parentNode.setAttribute('data-invalid', ''); } });
+    sum.hidden = false;
+    sum.textContent = errors.length === 1 ? 'Corrija 1 campo para salvar.' : 'Corrija ' + errors.length + ' campos para salvar.';
+    var first = document.querySelector('#orderForm .field[data-invalid] input, #orderForm .field[data-invalid] select');
+    if (first) first.focus();
+  }
+
+  function readFile(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var txt = String(r.result || '');
+      if (txt.indexOf('\uFFFD') !== -1) { // provavelmente salvo pelo Excel em Windows-1252
+        var r2 = new FileReader(); r2.onload = function () { cb(String(r2.result || '')); }; r2.readAsText(file, 'windows-1252');
+      } else cb(txt);
+    };
+    r.onerror = function () { $('importErr').textContent = 'Não foi possível ler o arquivo.'; };
+    r.readAsText(file, 'utf-8');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-act],[data-go],[data-car],[data-edit],[data-del],[data-by],[data-close],.tab');
+    if (!t) return;
+    if (t.classList.contains('tab')) { setTab(t.dataset.tab); return; }
+    if (t.hasAttribute('data-close')) { t.closest('dialog').close(); return; }
+    if (t.dataset.go) { goSituacao(t.dataset.go); return; }
+    if (t.dataset.car) { ui.f.transportadora = t.dataset.car; render(); toast('Painel filtrado: ' + t.dataset.car); return; }
+    if (t.dataset.by) {
+      ui.by = t.dataset.by;
+      document.querySelectorAll('[data-by]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.by === ui.by); });
+      renderCharts(); return;
+    }
+    if (t.dataset.edit) { openOrder(t.dataset.edit); return; }
+    if (t.dataset.del) {
+      var id = t.dataset.del;
+      confirmDlg('Excluir pedido', 'Excluir o pedido ' + id + '? Essa ação não pode ser desfeita.', 'Excluir pedido', function () { store.remove(id); render(); toast('Pedido ' + id + ' excluído.'); });
+      return;
+    }
+    switch (t.dataset.act) {
+      case 'new': openOrder(null); break;
+      case 'import': $('importForm').reset(); $('importErr').textContent = ''; $('dlgImport').showModal(); break;
+      case 'template': download('modelo-otif-pedidos.csv', C.templateCSV(store.today())); toast('Modelo de CSV baixado.'); break;
+      case 'export': {
+        var c = ctx(), list = C.filterOrders(c.base, { situacao: ui.situacao, q: ui.q }, c.params, c.today);
+        if (!list.length) { toast('Nada para exportar com esses filtros.'); break; }
+        download('otif-pedidos-' + c.today + '.csv', C.exportOrders(list, c.params, c.today));
+        toast(plural(list.length, 'pedido exportado', 'pedidos exportados') + ' em CSV.'); break;
+      }
+      case 'more': ui.limit += PAGE; render(); break;
+      case 'closeImport': ui.importResult = null; render(); break;
+      case 'clearAll': ui.per = ''; ui.f = { de: '', ate: '', transportadora: '', uf: '' }; ui.situacao = ''; ui.q = ''; render(); break;
+      case 'reset':
+        confirmDlg('Restaurar cenário inicial', 'Os pedidos e parâmetros atuais serão trocados pelo cenário fictício de demonstração.', 'Restaurar cenário', function () {
+          store.reset(); ui.per = ''; ui.f = { de: '', ate: '', transportadora: '', uf: '' }; ui.situacao = ''; ui.q = ''; ui.importResult = null;
+          delete $('paramForm').dataset.dirty; render(); renderParams(ctx(), true); toast('Cenário inicial restaurado.');
+        }); break;
+      case 'clear':
+        confirmDlg('Apagar todos os pedidos', 'Todos os pedidos deste navegador serão apagados. Os parâmetros continuam.', 'Apagar pedidos', function () {
+          store.clear(); ui.importResult = null; render(); toast('Todos os pedidos foram apagados.');
+        }); break;
+    }
+  });
+
+  $('orderForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = { pedido: $('oPedido').value, cliente: $('oCliente').value, transportadora: $('oTransp').value, uf: $('oUf').value,
+      prometida: $('oProm').value, entrega: $('oEnt').value, qtdPedida: $('oQp').value, qtdEntregue: $('oQe').value, causa: $('oCausa').value };
+    if (!raw.prometida && $('oProm').validity.badInput) raw.prometida = 'inválida';
+    var r = ui.editing ? store.update(ui.editing, raw) : store.add(raw);
+    if (!r.ok) { showOrderErrors(r.errors); return; }
+    $('dlgOrder').close();
+    toast((ui.editing ? 'Pedido ' + r.order.pedido + ' atualizado.' : 'Pedido ' + r.order.pedido + ' salvo.') + ' Situação: ' + C.STATUS[C.evaluate(r.order, store.params(), store.today()).status].toLowerCase() + '.');
+    ui.editing = null;
+    render();
+  });
+
+  $('iFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (f) readFile(f, function (txt) { $('iText').value = txt; $('importErr').textContent = ''; });
+  });
+  $('importForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var txt = $('iText').value;
+    if (!txt.trim()) { $('importErr').textContent = 'Escolha um arquivo ou cole o conteúdo do CSV.'; return; }
+    ui.importResult = store.importCSV(txt);
+    $('dlgImport').close();
+    ui.situacao = ''; ui.q = ''; ui.limit = PAGE;
+    if (ui.tab !== 'pedidos') setTab('pedidos'); else render();
+    toast(plural(ui.importResult.added.length, 'pedido importado', 'pedidos importados') + (ui.importResult.errors.length ? ', ' + plural(ui.importResult.errors.length, 'linha recusada', 'linhas recusadas') : '') + '.');
+  });
+
+  ['fDe', 'fAte', 'fCar', 'fUf'].forEach(function (id) {
+    $(id).addEventListener('change', function () {
+      ui.f = { de: $('fDe').value, ate: $('fAte').value, transportadora: $('fCar').value, uf: $('fUf').value };
+      if (ui.f.de && ui.f.ate && ui.f.de > ui.f.ate) { var x = ui.f.de; ui.f.de = ui.f.ate; ui.f.ate = x; toast('Datas invertidas: o período foi corrigido.'); }
+      ui.limit = PAGE; render();
+    });
+  });
+  $('fPer').addEventListener('change', function () {
+    ui.per = this.value;
+    if (ui.per === 'custom') { ui.f.de = ui.f.de || C.addDays(store.today(), -27); ui.f.ate = ui.f.ate || store.today(); }
+    else if (ui.per) { ui.f.de = C.addDays(store.today(), 1 - Number(ui.per)); ui.f.ate = ''; }
+    else { ui.f.de = ''; ui.f.ate = ''; }
+    ui.limit = PAGE; render();
+  });
+  $('fClear').addEventListener('click', function () { ui.per = ''; ui.f = { de: '', ate: '', transportadora: '', uf: '' }; render(); $('fPer').focus(); });
+  $('fSit').addEventListener('change', function () { ui.situacao = this.value; ui.limit = PAGE; render(); });
+  var qTimer;
+  $('fQ').addEventListener('input', function () { var v = this.value; clearTimeout(qTimer); qTimer = setTimeout(function () { ui.q = v; ui.limit = PAGE; render(); }, 150); });
+
+  $('paramForm').addEventListener('input', function () { this.dataset.dirty = '1'; $('paramMsg').textContent = ''; renderRanges(); });
+  $('paramForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r = store.setParams(readParamForm()), msg = $('paramMsg');
+    ['meta', 'faixa', 'tolPrazo', 'tolQtd'].forEach(function (k) { $('e-' + k).textContent = ''; });
+    if (!r.ok) {
+      r.errors.forEach(function (e) { $('e-' + e.field).textContent = e.message; });
+      msg.className = 'msg bad'; msg.textContent = 'Parâmetros não salvos: corrija os campos marcados.'; return;
+    }
+    delete this.dataset.dirty;
+    var s = ctx().s;
+    msg.className = 'msg ok'; msg.textContent = 'Parâmetros salvos. Com eles, o OTIF do filtro atual é ' + pct(s.otif) + ' (' + LEVEL_TXT[s.level].toLowerCase() + ').';
+    renderParams(ctx(), true);
+  });
+  $('pDefault').addEventListener('click', function () {
+    var d = C.DEFAULT_PARAMS;
+    $('pMeta').value = d.meta; $('pFaixa').value = d.faixa; $('pTolPrazo').value = d.tolPrazo; $('pTolQtd').value = d.tolQtd;
+    $('paramForm').dataset.dirty = '1'; renderRanges(); $('paramMsg').textContent = 'Valores padrão preenchidos. Clique em Salvar parâmetros para aplicar.'; $('paramMsg').className = 'msg';
+  });
+
+  // abas pelo teclado (setas)
+  document.querySelector('.tabs').addEventListener('keydown', function (ev) {
+    var tabs = ['painel', 'pedidos', 'parametros'], i = tabs.indexOf(ui.tab);
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); setTab(tabs[(i + (ev.key === 'ArrowRight' ? 1 : 2)) % 3], true); }
+  });
+
+  /* tooltip */
+  var tip = $('tip');
+  function hideTip() { tip.hidden = true; }
+  function showTip(target, x, y) {
+    tip.innerHTML = target.getAttribute('data-tip'); tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight, vw = window.innerWidth;
+    var left = Math.min(vw - w - 8, Math.max(8, x + 14)), top = y - h - 12;
+    if (top < 8) top = y + 16;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  document.addEventListener('pointermove', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-tip]');
+    if (t) showTip(t, ev.clientX, ev.clientY); else hideTip();
+  });
+  document.addEventListener('focusin', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-tip]');
+    if (t) { var r = t.getBoundingClientRect(); showTip(t, r.left + r.width / 2, r.top); } else hideTip();
+  });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  var rz;
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(renderCharts, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderCharts);
+
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (['painel', 'pedidos', 'parametros'].indexOf(h) !== -1 && h !== ui.tab) setTab(h);
+  });
+  var start = (location.hash || '').replace('#', '');
+  setTab(['painel', 'pedidos', 'parametros'].indexOf(start) !== -1 ? start : 'painel');
+})();
+</script>
+</body>
+</html>
