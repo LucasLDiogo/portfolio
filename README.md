@@ -27,6 +27,9 @@ Sistemas para dores do dia a dia da operação. O [código](apps/README.md) de t
 <td width="50%" valign="top"><a href="projetos/otif-entregas/README.md"><img src="assets/otif-entregas/desktop.webp" alt="OTIF de Entregas"/></a><br/><b><a href="projetos/otif-entregas/README.md">OTIF de Entregas</a></b><br/><sub>No prazo e completo, com a causa de cada falha</sub></td>
 <td width="50%" valign="top"><a href="projetos/ponto-de-pedido/README.md"><img src="assets/ponto-de-pedido/desktop.webp" alt="Ponto de Pedido"/></a><br/><b><a href="projetos/ponto-de-pedido/README.md">Ponto de Pedido</a></b><br/><sub>Estoque de segurança, curva ABC e sugestão de compra</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><a href="projetos/conferencia-cega/README.md"><img src="assets/conferencia-cega/desktop.webp" alt="Conferência Cega"/></a><br/><b><a href="projetos/conferencia-cega/README.md">Conferência Cega</a></b><br/><sub>Recebimento às cegas, recontagem e NF perfeita por fornecedor</sub></td>
+</tr>
 </table>
 
 ## Destaques
@@ -78,6 +81,7 @@ Todos compartilham o mesmo núcleo de contas, cobrança e e-mail. [Ver a arquite
 | [Piso Mínimo de Frete ANTT](projetos/piso-minimo-antt/README.md) | Transporte · Cotação de frete | [código](apps/piso-minimo-antt/) |
 | [OTIF de Entregas](projetos/otif-entregas/README.md) | Transporte · Nível de serviço | [código](apps/otif-entregas/) |
 | [Ponto de Pedido](projetos/ponto-de-pedido/README.md) | Suprimentos · Estoque e reposição | [código](apps/ponto-de-pedido/) |
+| [Conferência Cega](projetos/conferencia-cega/README.md) | Armazenagem · Recebimento | [código](apps/conferencia-cega/) |
 | [WMS 3D](projetos/wms-3d/README.md) | Armazenagem · Inventário · 3D | repositório privado |
 | [LLD Works](projetos/lld-works-plataforma/README.md) | SaaS · Plataforma | [produtos.lldworks.com.br](https://produtos.lldworks.com.br/) |
 | [AgentWorks](projetos/agentworks/README.md) | SaaS · IA · WhatsApp | [agentworks.lldworks.com.br](https://agentworks.lldworks.com.br/) |

@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência Cega · recebimento e divergências</title>
+<meta name="description" content="Recebimento de mercadoria com conferência cega, recontagem, divergências por tipo e ranking de fornecedores, com dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --desk: #1739A6;
+  --desk-deep: #102C85;
+  --desk-ink: #FFFFFF;
+  --desk-muted: #CFDAF7;
+  --paper: #FFFFFF;
+  --soft: #F3F6FB;
+  --soft-2: #EAF0F9;
+  --ink: #0F1D3D;
+  --muted: #4A5878;
+  --line: #CDD6E6;
+  --line-soft: #E5EAF3;
+  --cobalt: #1739A6;
+  --sky: #29B6F6;
+  --sky-ink: #075E8C;
+  --sky-soft: #E2F4FD;
+  --focus: #0A6FB0;
+  --ok: #1B7F4B; --ok-bg: #E3F3EA;
+  --warn: #8A5A00; --warn-bg: #FBF1DC;
+  --bad: #B3261E; --bad-bg: #FBEAE8;
+  --t-falta: #B3261E; --t-falta-bg: #FBEAE8;
+  --t-avaria: #A8430A; --t-avaria-bg: #FDEDE2;
+  --t-sobra: #7A5800; --t-sobra-bg: #FAF1D6;
+  --t-np: #2E5877; --t-np-bg: #E4EDF5;
+  --t-conf: #1B7F4B; --t-conf-bg: #E3F3EA;
+  --radius: 10px;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; overflow-x: clip; }
+td, .num, input, .big, .tile-value { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--cobalt); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+
+/* ---------- mesa (fundo) e cabeçalho ---------- */
+.desk { min-height: 100vh; background-color: var(--desk); background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 18px 18px; }
+.mast { max-width: 1340px; margin: 0 auto; padding: 18px 24px 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--desk-ink); }
+.brand { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+.brand svg { flex: none; }
+.brand-name { font-size: 21px; font-weight: 700; letter-spacing: -.01em; display: block; }
+.brand-sub { font-size: 13px; color: var(--desk-muted); display: block; }
+.mast-kpi { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-size: 13px; color: var(--desk-muted); }
+.mast-kpi .k { display: flex; align-items: baseline; gap: 8px; }
+.mast-kpi b { color: #fff; font-size: 21px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.mast-kpi .sep { width: 1px; height: 22px; background: rgba(255,255,255,.25); }
+.pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 1px 10px; font-size: 12.5px; font-weight: 600; color: #fff; }
+.pill.ok { background: #1B7F4B; } .pill.atencao { background: #8A5A00; } .pill.critico { background: #B3261E; } .pill.vazio { background: #4B5C82; }
+
+.board { max-width: 1340px; margin: 0 auto; padding: 0 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: start; }
+.paper { position: relative; background: var(--paper); border-radius: 14px 0 14px 14px; padding: 38px 34px 26px; box-shadow: 0 18px 40px rgba(6, 18, 60, .35); min-width: 0; min-height: 70vh; }
+.clip { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); width: 168px; height: 34px; border-radius: 10px 10px 8px 8px; background: #C9D3E4; border: 1px solid #98A6C1; box-shadow: 0 3px 0 #8E9CB8; }
+.clip::before { content: ""; position: absolute; left: 50%; top: 7px; transform: translateX(-50%); width: 46px; height: 12px; border-radius: 8px; background: var(--desk); box-shadow: inset 0 2px 0 rgba(0,0,0,.25); }
+
+/* ---------- abas-índice ---------- */
+.tabs { display: flex; flex-direction: column; gap: 8px; padding-top: 70px; position: sticky; top: 0; }
+.tab { writing-mode: vertical-rl; display: flex; align-items: center; gap: 10px; min-height: 128px; padding: 16px 0; width: 46px; border: 0; border-radius: 0 12px 12px 0; background: #D6E0F4; color: #14306F; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: inset 4px 0 6px -3px rgba(6,18,60,.35); text-align: center; justify-content: center; }
+.tab:hover { background: #E7EDF9; }
+.tab[aria-selected="true"] { background: var(--paper); color: var(--cobalt); box-shadow: none; width: 52px; }
+.tab:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.tab svg { flex: none; }
+.tab .count { writing-mode: horizontal-tb; font-family: var(--mono); font-size: 12px; font-weight: 600; min-width: 22px; padding: 1px 5px; border-radius: 999px; background: var(--cobalt); color: #fff; }
+.tab .count:empty { display: none; }
+
+/* ---------- cabeçalho das folhas ---------- */
+.view-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky-ink); font-weight: 600; }
+.view-head h1 { font-size: 27px; font-weight: 700; letter-spacing: -.015em; margin-top: 4px; }
+.view-head p { color: var(--muted); margin-top: 4px; max-width: 720px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: #93A3C2; background: var(--soft); }
+.btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn.primary:hover { background: #12308E; }
+.btn.danger { color: var(--bad); border-color: #E6B9B4; }
+.btn.danger:hover { background: var(--bad-bg); }
+.btn.solid-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.small { min-height: 34px; padding: 4px 11px; font-size: 13px; }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.ghost:hover { background: var(--soft); }
+.btn svg { flex: none; }
+
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 16px; flex-wrap: wrap; padding: 16px 18px 12px; }
+.card-head h2 { font-size: 18px; font-weight: 700; }
+.card-head p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.card-body { padding: 0 18px 18px; }
+.stack { display: grid; gap: 20px; }
+
+.notice { padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--soft); display: flex; gap: 12px; align-items: flex-start; }
+.notice.warn { border-color: #E3C27E; background: var(--warn-bg); }
+.notice.err { border-color: #E6B9B4; background: var(--bad-bg); }
+.notice.good { border-color: #A8D5BA; background: var(--ok-bg); }
+.notice.info { border-color: #A9DDF6; background: var(--sky-soft); }
+.notice ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.notice svg { flex: none; margin-top: 2px; }
+#storageWarn { margin-bottom: 16px; }
+
+/* ---------- selos ---------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 2px 9px 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.s-aguardando { color: var(--sky-ink); background: var(--sky-soft); }
+.s-recontagem { color: var(--warn); background: var(--warn-bg); }
+.s-concluido { color: #3F5873; background: #E8EDF3; }
+.t-falta { color: var(--t-falta); background: var(--t-falta-bg); }
+.t-avaria { color: var(--t-avaria); background: var(--t-avaria-bg); }
+.t-sobra { color: var(--t-sobra); background: var(--t-sobra-bg); }
+.t-nao_previsto { color: var(--t-np); background: var(--t-np-bg); }
+.t-conforme { color: var(--t-conf); background: var(--t-conf-bg); }
+.r-perfeita { color: var(--ok); background: var(--ok-bg); }
+.r-divergente { color: var(--bad); background: var(--bad-bg); }
+.l-ok { color: var(--ok); background: var(--ok-bg); } .l-atencao { color: var(--warn); background: var(--warn-bg); } .l-critico { color: var(--bad); background: var(--bad-bg); } .l-vazio { color: var(--muted); background: var(--soft); }
+.tag { display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); background: var(--paper); white-space: nowrap; }
+.tag.fix { color: var(--sky-ink); border-color: #9FD3EE; background: var(--sky-soft); }
+.tag.conf { color: var(--warn); border-color: #E3C27E; background: var(--warn-bg); }
+.escalar { color: #fff; background: var(--bad); }
+.escalar::before { background: #fff; }
+
+/* ---------- painel ---------- */
+.dash { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; }
+.hero { padding: 18px 20px; display: grid; gap: 8px; align-content: start; border-left: 6px solid var(--line); }
+.hero.ok { border-left-color: var(--ok); } .hero.atencao { border-left-color: var(--warn); } .hero.critico { border-left-color: var(--bad); }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.kpi-label { font-size: 14px; font-weight: 600; color: var(--muted); }
+.state { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.big { font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.hero-base { font-size: 14px; color: var(--muted); }
+.meter-wrap { position: relative; margin-top: 6px; }
+.meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; }
+.meter span { height: 100%; }
+.meter .z-cr { background: #F2CFCB; } .meter .z-at { background: #F1DDB2; } .meter .z-ok { background: #CDE9D8; }
+.meter-mark { position: absolute; top: -4px; width: 4px; height: 20px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); }
+.meter-scale { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+.alert-text { font-size: 14.5px; font-weight: 500; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.tile-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.tile-value { font-size: 27px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.tile-note { font-size: 12.5px; color: var(--muted); }
+.tile .btn { justify-self: start; margin-top: 4px; }
+.types { padding: 14px 18px; display: grid; grid-template-columns: minmax(200px, 1fr) auto; gap: 8px 24px; align-items: center; }
+.types h2 { font-size: 15px; font-weight: 700; }
+.types-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line-soft); margin-top: 8px; }
+.types-bar span { height: 100%; }
+.types-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.types-legend .badge b { font-family: var(--mono); }
+.pbar { display: inline-block; width: 64px; height: 7px; border-radius: 4px; background: var(--line-soft); overflow: hidden; vertical-align: middle; }
+.pbar span { display: block; height: 100%; }
+.pct-cell { display: inline-flex; gap: 8px; align-items: center; justify-content: flex-end; }
+
+/* ---------- tabelas ---------- */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { text-align: left; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 9px 10px; border-bottom: 1px solid var(--line); background: var(--soft); white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+th.r, td.r { text-align: right; }
+tbody tr:hover { background: #F8FAFD; }
+.nf-btn { border: 0; background: none; padding: 0; cursor: pointer; font-family: var(--mono); font-weight: 600; color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #9DB0DD; }
+.nf-btn:hover { text-decoration-color: currentColor; }
+.wrap-text { overflow-wrap: anywhere; }
+.sub { display: block; font-size: 12.5px; color: var(--muted); }
+.muted { color: var(--muted); }
+.row-actions { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+.empty { text-align: center; padding: 34px 16px; display: grid; gap: 10px; justify-items: center; }
+.empty h3 { font-size: 17px; }
+.empty p { color: var(--muted); max-width: 520px; }
+.alert-row td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+
+/* ---------- recebimentos ---------- */
+.io { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.io .sep { width: 1px; background: var(--line); margin: 4px 4px; }
+.filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 10px 12px; padding: 14px 16px; background: var(--soft); border: 1px solid var(--line-soft); border-radius: var(--radius); margin-bottom: 12px; }
+.field { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.field label, .field .lbl { font-size: 13px; font-weight: 600; }
+.hint { font-size: 12px; color: var(--muted); }
+.field .err { color: var(--bad); font-size: 12.5px; font-weight: 500; }
+.field .err:empty { display: none; }
+input[type="text"], input[type="search"], input[type="date"], select { width: 100%; min-height: 40px; border: 1px solid #B9C5DA; border-radius: 8px; padding: 7px 10px; background: #fff; min-width: 0; }
+input:hover, select:hover { border-color: #8798BA; }
+input[aria-invalid="true"] { border-color: var(--bad); background: #FFF7F6; box-shadow: 0 0 0 1px var(--bad); }
+.count-line { font-size: 13px; color: var(--muted); margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- conferência ---------- */
+.queue { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.qcard { padding: 14px 16px; display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--sky); }
+.qcard.rec { border-top-color: #D69A1E; }
+.qcard .nfno { font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.qcard .meta { font-size: 13.5px; color: var(--muted); }
+.qcard .btn { margin-top: 6px; justify-self: start; }
+.sheet { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.sheet-head { padding: 16px 18px; background: var(--soft); border-bottom: 2px dashed var(--line); display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; align-items: flex-start; }
+.sheet-head h2 { font-family: var(--mono); font-size: 26px; font-weight: 600; margin-top: 2px; }
+.sheet-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 8px 0 0; }
+.sheet-meta div { display: grid; }
+.sheet-meta dt { font-size: 12px; color: var(--muted); }
+.sheet-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.blind { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+.sheet-body { padding: 16px 18px 18px; display: grid; gap: 14px; }
+table.count td { padding: 8px 10px; }
+table.count .c-n { font-family: var(--mono); color: var(--muted); width: 44px; }
+table.count .c-sku { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+table.count .c-in { width: 150px; }
+table.count .c-x { width: 56px; }
+table.count [data-desc-m] { display: none; }
+.qty { width: 100%; min-height: 44px !important; font-family: var(--mono); font-size: 18px; text-align: right; padding: 6px 10px !important; }
+.qty::placeholder { color: #8C98B2; font-size: 14px; }
+.extras { border: 1px dashed #9FB0CF; border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 10px; background: #FBFCFE; }
+.extras-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.extras-head h3 { font-size: 15px; }
+.extras-head p { font-size: 13px; color: var(--muted); }
+.xrow { display: grid; grid-template-columns: 1.1fr 2fr 1fr 1fr auto; gap: 10px; align-items: start; }
+.sheet-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+.progress { font-size: 13.5px; color: var(--muted); font-family: var(--mono); }
+.verdict { padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--line); display: grid; gap: 8px; }
+.verdict.ok { background: var(--ok-bg); border-color: #A8D5BA; }
+.verdict.bad { background: var(--bad-bg); border-color: #E6B9B4; }
+.verdict h2 { font-size: 23px; font-weight: 700; }
+.verdict.ok h2 { color: #135F38; } .verdict.bad h2 { color: #8E1D17; }
+.escalate { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px solid #E6B9B4; font-size: 14px; }
+.cnt-cell { font-family: var(--mono); white-space: nowrap; }
+.diff { font-family: var(--mono); font-weight: 600; }
+.diff.zero { color: var(--muted); font-weight: 400; }
+.recent { margin-top: 22px; }
+
+/* ---------- parâmetros ---------- */
+.params-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pgroup { padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+.pgroup h2 { font-size: 16px; }
+.pgroup p { font-size: 13.5px; color: var(--muted); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.params-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.danger-zone { margin-top: 22px; padding: 16px 18px; border: 1px solid #E6B9B4; border-radius: var(--radius); display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.danger-zone p { font-size: 14px; color: var(--muted); max-width: 560px; }
+
+.foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- aviso flutuante ---------- */
+#toast { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: min(460px, calc(100vw - 24px)); box-shadow: 0 12px 30px rgba(6,18,60,.28); background: var(--paper); }
+#toast .msg { flex: 1; min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+#toast .msg .actions { margin-top: 8px; }
+
+/* ---------- diálogos ---------- */
+dialog { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 24px); color: var(--ink); }
+dialog::backdrop { background: rgba(10, 22, 60, .55); }
+dialog form { display: flex; flex-direction: column; max-height: calc(100vh - 26px); }
+.dlg-head { padding: 18px 20px 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.dlg-head h2 { font-size: 20px; }
+.dlg-head p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.dlg-body { padding: 8px 20px 14px; overflow-y: auto; display: grid; gap: 14px; }
+.dlg-foot { padding: 12px 20px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line-soft); }
+.nf-grid { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 12px; }
+.lines-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lines-head h3 { font-size: 15px; }
+.lrow { display: grid; grid-template-columns: 34px 1.2fr 2.2fr 0.9fr 1fr 40px; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.lrow .ln { font-family: var(--mono); color: var(--muted); padding-top: 9px; font-size: 13px; }
+.lrow-head { border-top: 0; padding: 0; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.lrow .btn.ghost { padding: 4px; min-height: 40px; }
+.preview { font-size: 14px; color: var(--muted); font-family: var(--mono); }
+#confirmDialog { width: min(470px, calc(100vw - 24px)); }
+
+/* ---------- telas médias ---------- */
+@media (max-width: 1180px) {
+  .dash { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* ---------- celular e tablet estreito: abas viram barra inferior ---------- */
+@media (max-width: 900px) {
+  .mast { padding: 12px 14px 22px; }
+  .brand-name { font-size: 18px; }
+  .brand-sub { display: none; }
+  .mast-kpi b { font-size: 17px; }
+  .board { grid-template-columns: 1fr; padding: 0 8px 92px; }
+  .paper { border-radius: 12px; padding: 30px 16px 20px; }
+  .clip { width: 120px; height: 28px; top: -14px; }
+  .clip::before { width: 36px; height: 10px; top: 6px; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 20; flex-direction: row; gap: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--desk-deep); box-shadow: 0 -6px 18px rgba(6,18,60,.3); }
+  .tab { writing-mode: horizontal-tb; flex: 1; min-height: 56px; width: auto; flex-direction: column; gap: 2px; padding: 6px 2px; border-radius: 10px; background: transparent; color: #DCE5FA; box-shadow: none; font-size: 12px; position: relative; }
+  .tab:hover { background: rgba(255,255,255,.08); }
+  .tab[aria-selected="true"] { width: auto; background: #fff; color: var(--cobalt); }
+  .tab .count { position: absolute; top: 3px; right: calc(50% - 26px); background: var(--sky); color: #04263B; font-size: 11px; }
+  #toast { right: 12px; left: 12px; bottom: 84px; width: auto; }
+  .view-head h1 { font-size: 23px; }
+  .filters { grid-template-columns: 1fr 1fr; padding: 12px; }
+  .filters .f-q { grid-column: 1 / -1; order: -1; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .types { grid-template-columns: 1fr; }
+  .params-grid { grid-template-columns: 1fr; }
+  .nf-grid { grid-template-columns: 1fr 1fr; }
+  .nf-grid .f-forn { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 760px) {
+  .big { font-size: 46px; }
+  .tile-value { font-size: 22px; }
+  .tile { padding: 12px 13px; }
+  .card-head { padding: 14px 14px 10px; }
+  .card-body { padding: 0 14px 14px; }
+  .io { display: grid; grid-template-columns: 1fr 1fr; }
+  .io .sep { display: none; }
+  .io .btn { white-space: normal; text-align: center; line-height: 1.25; }
+  .io .btn.primary { grid-column: 1 / -1; }
+  /* tabelas viram cartões */
+  .tbl-wrap { border: 0; overflow: visible; }
+  table.rt, table.rt tbody, table.rt tr, table.rt td { display: block; }
+  table.rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  table.rt tbody tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  table.rt td.d-only { display: none; }
+  table.rt td.m-only { display: flex; }
+  table.rt tbody tr:hover { background: transparent; }
+  table.rt td { border: 0; padding: 3px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; text-align: right; min-width: 0; }
+  table.rt td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 12.5px; font-weight: 500; text-align: left; flex: none; font-family: var(--sans); letter-spacing: 0; }
+  table.rt.rt2 tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; }
+  table.rt td.full { grid-column: 1 / -1; }
+  table.rt td.head { grid-column: 1 / -1; display: block; text-align: left; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); margin-bottom: 4px; }
+  table.rt td.head::before { content: none; }
+  table.rt td.acts { grid-column: 1 / -1; justify-content: flex-end; border-top: 1px solid var(--line-soft); padding-top: 8px; margin-top: 4px; }
+  table.rt td.acts::before { content: none; }
+  table.rt .alert-row td:first-child { box-shadow: none; }
+  table.rt tr.alert-row { border-left: 5px solid var(--bad); }
+  /* folha de contagem */
+  table.count tbody tr { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  table.count td.c-n, table.count td.desc-d { display: none; }
+  table.count [data-desc-m] { display: block; }
+  table.count td.c-in { display: grid; gap: 4px; width: auto; text-align: left; align-content: start; }
+  table.count td.c-in::before { font-weight: 600; color: var(--ink); }
+  table.count td.c-x { width: auto; }
+  .xrow { grid-template-columns: 1fr 1fr; }
+  .xrow .x-desc { grid-column: 1 / -1; order: -1; }
+  .xrow .x-sku { grid-column: 1 / -1; order: -2; }
+  .xrow .x-del { grid-column: 1 / -1; justify-self: end; }
+  .verdict h2 { font-size: 20px; }
+  .sheet-head h2 { font-size: 22px; }
+  .lrow { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 0; }
+  .lrow-head { display: none; }
+  .lrow .ln { grid-column: 1; grid-row: 1; padding-top: 6px; }
+  .lrow .f-desc { grid-column: 1 / -1; }
+  .lrow .f-sku { grid-column: 1 / -1; }
+  .lrow .btn.ghost { justify-self: end; grid-column: 2; grid-row: 1; min-height: 32px; }
+  .lrow .lbl-m { display: block !important; }
+}
+@media (max-width: 430px) {
+  .mast-kpi .sep { display: none; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .big { font-size: 42px; }
+  .view-head .actions, .view-head .actions .btn { width: 100%; }
+}
+.m-only { display: none; }
+.lbl-m { display: none; font-size: 12px; font-weight: 600; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .meter-mark, .types-bar span, .pbar span { transition: left .35s ease, width .35s ease; }
+  .view:not([hidden]) { animation: rise .22s ease-out; }
+  @keyframes rise { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="desk">
+  <header class="mast">
+    <a class="brand" href="#painel" data-view-link="painel">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect x="7" y="6" width="28" height="33" rx="4" fill="#fff"/>
+        <rect x="14" y="3" width="14" height="7" rx="2.5" fill="#29B6F6"/>
+        <path d="M12 17h18M12 23h18M12 29h11" stroke="#1739A6" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="31" cy="31" r="7.5" fill="#102C85" stroke="#fff" stroke-width="1.6"/>
+        <path d="M27.2 31c1.2-1.6 2.5-2.4 3.8-2.4s2.6.8 3.8 2.4c-1.2 1.6-2.5 2.4-3.8 2.4s-2.6-.8-3.8-2.4z" fill="none" stroke="#fff" stroke-width="1.3"/>
+        <path d="M27.5 34.5l7-7" stroke="#29B6F6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Conferência Cega</span><span class="brand-sub">Recebimento às cegas · divergências por fornecedor</span></span>
+    </a>
+    <div class="mast-kpi" aria-live="polite">
+      <span class="k">NF perfeita <b id="mPct">—</b> <span class="pill vazio" id="mPill">—</span></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="k">Fila <b id="mQueue">0</b></span>
+    </div>
+  </header>
+
+  <div class="board">
+    <main class="paper" id="paper">
+      <div class="clip" aria-hidden="true"></div>
+      <div id="storageWarn" class="notice warn" role="status" hidden><p>O navegador não deixou salvar os dados. Tudo funciona, mas as alterações valem só enquanto esta aba estiver aberta.</p></div>
+
+      <!-- =============== PAINEL =============== -->
+      <section class="view" id="v-painel" role="tabpanel" aria-labelledby="tab-painel">
+        <div class="view-head">
+          <div><span class="eyebrow">Folha 1 · Painel</span><h1 tabindex="-1">Painel do recebimento</h1><p>Quantas NFs chegaram sem nenhuma divergência, que tipo de divergência aparece e quais fornecedores pedem ação.</p></div>
+          <div class="actions"><button class="btn primary" type="button" data-act="go-queue">Abrir fila de conferência</button></div>
+        </div>
+        <div class="stack">
+          <div class="dash">
+            <article class="hero card" id="hero" aria-labelledby="heroLabel">
+              <div class="hero-top"><span class="kpi-label" id="heroLabel">NF perfeita</span><span class="state l-vazio" id="hState">—</span></div>
+              <div class="big" id="hPct">—</div>
+              <div class="hero-base" id="hBase"></div>
+              <div class="meter-wrap" aria-hidden="true">
+                <div class="meter" id="meter"><span class="z-cr"></span><span class="z-at"></span><span class="z-ok"></span></div>
+                <div class="meter-mark" id="meterMark" style="left:0"></div>
+              </div>
+              <div class="meter-scale" aria-hidden="true"><span id="mMin"></span><span id="mMid"></span><span>100%</span></div>
+              <p class="alert-text" id="hAlert">—</p>
+              <div class="actions" id="hActions"><button class="btn small" type="button" data-act="go-divergentes">Ver NFs divergentes</button></div>
+            </article>
+            <div class="tiles" id="tiles"></div>
+          </div>
+          <div class="types card" id="typesCard">
+            <div><h2>Linhas divergentes por tipo</h2><div class="types-bar" id="typesBar" aria-hidden="true"></div></div>
+            <div class="types-legend" id="typesLegend"></div>
+          </div>
+          <section class="card" aria-labelledby="rankTitle">
+            <div class="card-head">
+              <div><h2 id="rankTitle">Fornecedores, do pior para o melhor</h2><p id="rankSub">Só NFs concluídas.</p></div>
+              <button class="btn small" type="button" data-act="export-ranking">Exportar ranking (CSV)</button>
+            </div>
+            <div class="card-body" id="rankBody"></div>
+          </section>
+          <section class="card" aria-labelledby="divTitle">
+            <div class="card-head">
+              <div><h2 id="divTitle">Últimas divergências</h2><p>Base para abrir ocorrência ou nota de débito com o fornecedor.</p></div>
+              <button class="btn small" type="button" data-act="export-div">Exportar divergências (CSV)</button>
+            </div>
+            <div class="card-body" id="divBody"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- =============== RECEBIMENTOS =============== -->
+      <section class="view" id="v-recebimentos" role="tabpanel" aria-labelledby="tab-recebimentos" hidden>
+        <div class="view-head">
+          <div><span class="eyebrow">Folha 2 · Recebimentos</span><h1 tabindex="-1">Recebimentos</h1><p>Cada NF que chega à doca: cadastre à mão ou importe o aviso de recebimento em CSV, filtre e exporte.</p></div>
+        </div>
+        <div class="io">
+          <button class="btn primary" type="button" data-act="new">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Novo recebimento</button>
+          <button class="btn" type="button" data-act="import">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3m0 0L4.5 6.5M8 3l3.5 3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Importar CSV</button>
+          <button class="btn ghost" type="button" data-act="template">Baixar modelo de CSV</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="btn" type="button" data-act="export-list">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar lista</button>
+          <button class="btn" type="button" data-act="export-div">Exportar divergências</button>
+        </div>
+        <div class="filters" role="search" aria-label="Filtros de recebimentos">
+          <div class="field"><label for="fDe">De</label><input type="date" id="fDe"></div>
+          <div class="field"><label for="fAte">Até</label><input type="date" id="fAte"></div>
+          <div class="field"><label for="fForn">Fornecedor</label><select id="fForn"></select></div>
+          <div class="field"><label for="fStatus">Status</label><select id="fStatus"></select></div>
+          <div class="field"><label for="fRes">Resultado</label><select id="fRes"><option value="">Todos</option><option value="perfeita">NF perfeita</option><option value="divergente">NF divergente</option></select></div>
+          <div class="field f-q"><label for="fQ">Buscar</label><input type="search" id="fQ" placeholder="NF, fornecedor, SKU ou descrição" autocomplete="off"></div>
+        </div>
+        <div class="count-line"><span id="countLine" aria-live="polite"></span><span id="dateWarn" class="muted"></span><button class="btn small ghost" type="button" data-act="clear-filters" id="clearFilters" hidden>Limpar filtros</button></div>
+        <div class="tbl-wrap" id="recWrap">
+          <table class="rt">
+            <caption class="sr-only">Recebimentos com status, resultado da conferência e valor em falta e avaria</caption>
+            <thead><tr><th scope="col">NF</th><th scope="col">Fornecedor</th><th scope="col">Data</th><th scope="col" class="r">Linhas</th><th scope="col">Status</th><th scope="col">Resultado</th><th scope="col" class="r">Falta + avaria</th><th scope="col" class="r"><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="recBody"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="recEmpty" hidden></div>
+      </section>
+
+      <!-- =============== CONFERÊNCIA =============== -->
+      <section class="view" id="v-conferencia" role="tabpanel" aria-labelledby="tab-conferencia" hidden>
+        <div id="confBody"></div>
+      </section>
+
+      <!-- =============== PARÂMETROS =============== -->
+      <section class="view" id="v-parametros" role="tabpanel" aria-labelledby="tab-parametros" hidden>
+        <div class="view-head">
+          <div><span class="eyebrow">Folha 4 · Parâmetros</span><h1 tabindex="-1">Parâmetros</h1><p>Meta do indicador, tolerância de contagem e quando um fornecedor entra em alerta.</p></div>
+        </div>
+        <form id="paramsForm" novalidate>
+          <div id="paramsErr" class="notice err" role="alert" hidden style="margin-bottom:14px"></div>
+          <div class="params-grid">
+            <fieldset class="pgroup card" style="margin:0">
+              <legend class="sr-only">Meta de NF perfeita</legend>
+              <h2 aria-hidden="true">Meta de NF perfeita</h2>
+              <div class="duo">
+                <div class="field"><label for="p-meta">Meta mínima (%)</label><input type="text" inputmode="decimal" id="p-meta" name="meta" aria-describedby="p-meta-e"><span class="err" id="p-meta-e"></span></div>
+                <div class="field"><label for="p-faixa">Faixa de atenção (p.p.)</label><input type="text" inputmode="decimal" id="p-faixa" name="faixa" aria-describedby="p-faixa-e"><span class="err" id="p-faixa-e"></span></div>
+              </div>
+              <p>OK a partir da meta; atenção até a meta menos a faixa; crítico abaixo. Vale para o painel e para cada fornecedor.</p>
+            </fieldset>
+            <fieldset class="pgroup card" style="margin:0">
+              <legend class="sr-only">Contagem e alerta</legend>
+              <h2 aria-hidden="true">Contagem e alerta de fornecedor</h2>
+              <div class="duo">
+                <div class="field"><label for="p-tolerancia">Tolerância por linha (%)</label><input type="text" inputmode="decimal" id="p-tolerancia" name="tolerancia" aria-describedby="p-tolerancia-h p-tolerancia-e"><span class="hint" id="p-tolerancia-h">0 a 20%. Unidades = piso(qtd da NF × %).</span><span class="err" id="p-tolerancia-e"></span></div>
+                <div class="field"><label for="p-nfsMinimas">NFs mínimas para alerta</label><input type="text" inputmode="numeric" id="p-nfsMinimas" name="nfsMinimas" aria-describedby="p-nfsMinimas-h p-nfsMinimas-e"><span class="hint" id="p-nfsMinimas-h">Inteiro de 1 a 100.</span><span class="err" id="p-nfsMinimas-e"></span></div>
+              </div>
+              <p>A tolerância vale para as próximas conferências: cada NF guarda a tolerância usada quando foi contada. Avaria não tem tolerância.</p>
+            </fieldset>
+          </div>
+          <div class="params-actions">
+            <button class="btn primary" type="submit">Salvar parâmetros</button>
+            <button class="btn" type="button" id="paramsDefault">Voltar aos padrões</button>
+          </div>
+        </form>
+        <div class="danger-zone">
+          <p>Os dados ficam só neste navegador. Restaurar refaz os 36 recebimentos fictícios e os parâmetros padrão.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-act="reset">Restaurar cenário inicial</button>
+            <button class="btn danger" type="button" data-act="clear">Apagar todos os recebimentos</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot"><span>Desenvolvido por Lucas L. Diogo — 2026</span><span>Dados fictícios de demonstração</span></footer>
+    </main>
+
+    <nav class="tabs" role="tablist" aria-label="Folhas" aria-orientation="vertical" id="tabs">
+      <button class="tab" role="tab" id="tab-painel" aria-controls="v-painel" data-view="painel" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15V9m4 6V4m4 11v-5m4 5V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Painel</button>
+      <button class="tab" role="tab" id="tab-recebimentos" aria-controls="v-recebimentos" data-view="recebimentos" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M3 9h12M3 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Recebimentos</button>
+      <button class="tab" role="tab" id="tab-conferencia" aria-controls="v-conferencia" data-view="conferencia" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="3" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 9.5l1.8 1.8 3.4-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Conferência<span class="count" id="tabQueue"></span></button>
+      <button class="tab" role="tab" id="tab-parametros" aria-controls="v-parametros" data-view="parametros" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h7m4 0h1M3 13h1m4 0h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Parâmetros</button>
+    </nav>
+  </div>
+</div>
+
+<div id="toast" class="notice" role="status" aria-live="polite" hidden></div>
+
+<dialog id="nfDialog" aria-labelledby="nfTitle">
+  <form id="nfForm" novalidate>
+    <div class="dlg-head">
+      <div><h2 id="nfTitle">Novo recebimento</h2><p>Dados da NF como vieram no aviso. O conferente não verá a quantidade na contagem.</p></div>
+      <button class="btn ghost small" type="button" data-close>Fechar</button>
+    </div>
+    <div class="dlg-body">
+      <div id="nfErr" class="notice err" role="alert" hidden></div>
+      <div class="nf-grid">
+        <div class="field"><label for="n-nf">Número da NF *</label><input type="text" id="n-nf" inputmode="numeric" autocomplete="off" aria-describedby="n-nf-h n-nf-e"><span class="hint" id="n-nf-h">Só dígitos, até 9</span><span class="err" id="n-nf-e"></span></div>
+        <div class="field f-forn"><label for="n-fornecedor">Fornecedor *</label><input type="text" id="n-fornecedor" list="fornList" autocomplete="off" aria-describedby="n-fornecedor-e"><datalist id="fornList"></datalist><span class="err" id="n-fornecedor-e"></span></div>
+        <div class="field"><label for="n-data">Data da NF *</label><input type="text" id="n-data" inputmode="numeric" placeholder="DD/MM/AAAA" autocomplete="off" aria-describedby="n-data-h n-data-e"><span class="hint" id="n-data-h">DD/MM/AAAA</span><span class="err" id="n-data-e"></span></div>
+      </div>
+      <div>
+        <div class="lines-head"><h3>Linhas da NF</h3><span class="preview" id="nfPreview" aria-live="polite"></span></div>
+        <div class="lrow lrow-head" aria-hidden="true"><span>#</span><span>SKU *</span><span>Descrição *</span><span>Qtd da NF *</span><span>Custo unit. (R$)</span><span></span></div>
+        <div id="nfLines"></div>
+        <span class="err" id="n-linhas-e" style="display:block;color:var(--bad);font-size:13px"></span>
+        <button class="btn small" type="button" id="addLine" style="margin-top:8px">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Adicionar linha</button>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <span class="hint">* obrigatório. Custo em branco vale R$ 0.</span>
+      <div class="actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Salvar recebimento</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" aria-labelledby="cfTitle" aria-describedby="cfText">
+  <div class="dlg-head"><div><h2 id="cfTitle">Confirmar</h2><p id="cfText"></p></div></div>
+  <div class="dlg-foot" style="justify-content:flex-end">
+    <button class="btn" type="button" id="cfNo">Cancelar</button>
+    <button class="btn solid-danger" type="button" id="cfYes">Confirmar</button>
+  </div>
+</dialog>
+
+<input type="file" id="fileCsv" accept=".csv,text/csv,text/plain" hidden>
+<noscript><p style="color:#fff;padding:16px">Esta ferramenta precisa de JavaScript ligado.</p></noscript>
+
+<script src="conferencia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.ConferenciaCore;
+  var esc = C.escapeHtml;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ls = null;
+  try { ls = window.localStorage; } catch (e) { ls = null; }
+  var HOJE = C.todayIso();
+  var store = C.createStore(ls, HOJE);
+  var state = store.load();
+  var VIEWS = ['painel', 'recebimentos', 'conferencia', 'parametros'];
+  var ui = { view: 'painel', current: null, filters: { de: '', ate: '', fornecedor: '', status: '', resultado: '', q: '' }, drafts: {}, nfLines: [], nfTouched: {} };
+  var sum = null, ranking = [];
+
+  /* ---------- formatos ---------- */
+  var nfCache = {};
+  function nf(n, max, min) {
+    var k = (max || 0) + '-' + (min === undefined ? 0 : min);
+    if (!nfCache[k]) nfCache[k] = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: max || 0, minimumFractionDigits: min === undefined ? 0 : min });
+    return nfCache[k].format(n);
+  }
+  var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  function money(n) { return brl.format(n); }
+  function pct(n) { return n === null || n === undefined ? '—' : nf(n, 1, 1) + '%'; }
+  function nfNo(s) { return nf(Number(s)); }
+  function plural(n, one, many) { return nf(n) + ' ' + (n === 1 ? one : many); }
+  var LEVEL = { ok: 'OK', atencao: 'Atenção', critico: 'Crítico', vazio: 'Sem dados' };
+  var TYPE_COLOR = { falta: '#B3261E', avaria: '#A8430A', sobra: '#B88700', nao_previsto: '#2E5877' };
+  function badge(cls, text) { return '<span class="badge ' + cls + '">' + esc(text) + '</span>'; }
+  function stBadge(s) { return badge('s-' + s, C.STATUS[s].short); }
+  function tyBadge(t) { return badge('t-' + t, C.TYPES[t].label); }
+  function find(id) { return state.receipts.filter(function (r) { return r.id === id; })[0] || null; }
+  function cnt(c) { return c ? nf(c.boa) + (c.avaria ? ' + ' + nf(c.avaria) + ' av.' : '') : '—'; }
+
+  /* ---------- aviso flutuante ---------- */
+  var toastTimer = null;
+  function say(kind, html, sticky) {
+    var el = $('toast');
+    el.className = 'notice ' + (kind || '');
+    el.innerHTML = '<div class="msg">' + html + '</div><button class="btn ghost small" type="button" data-close-toast>Fechar</button>';
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    if (!sticky) toastTimer = setTimeout(function () { el.hidden = true; }, 7000);
+  }
+  $('toast').addEventListener('click', function (e) { if (e.target.closest('[data-close-toast]')) $('toast').hidden = true; });
+
+  /* ---------- navegação entre folhas ---------- */
+  function show(view, focus) {
+    if (VIEWS.indexOf(view) < 0) view = 'painel';
+    ui.view = view;
+    VIEWS.forEach(function (v) {
+      $('v-' + v).hidden = v !== view;
+      var t = $('tab-' + v);
+      t.setAttribute('aria-selected', v === view ? 'true' : 'false');
+      t.tabIndex = v === view ? 0 : -1;
+    });
+    if (location.hash !== '#' + view) { try { history.replaceState(null, '', '#' + view); } catch (e) { /* file:// em alguns navegadores */ } }
+    renderView();
+    window.scrollTo(0, 0);
+    if (focus) { var h = $('v-' + view).querySelector('h1, h2'); if (h) { if (!h.hasAttribute('tabindex')) h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  }
+  $('tabs').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-view]'); if (!t) return;
+    // pela aba, uma NF já concluída dá lugar à fila; contagem em andamento continua aberta
+    if (t.dataset.view === 'conferencia' && ui.current) { var c = find(ui.current); if (!c || c.status === 'concluido') ui.current = null; }
+    show(t.dataset.view, false);
+  });
+  $('tabs').addEventListener('keydown', function (e) {
+    var keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    if (!(e.key in keys) && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    var i = VIEWS.indexOf(ui.view);
+    i = e.key === 'Home' ? 0 : e.key === 'End' ? VIEWS.length - 1 : (i + keys[e.key] + VIEWS.length) % VIEWS.length;
+    show(VIEWS[i], false); $('tab-' + VIEWS[i]).focus();
+  });
+
+  /* ---------- render geral ---------- */
+  function recompute() {
+    sum = C.summary(state.receipts, state.params);
+    ranking = C.supplierRanking(state.receipts, state.params);
+  }
+  function render() {
+    recompute();
+    $('storageWarn').hidden = store.storageOk();
+    $('mPct').textContent = pct(sum.pctPerfeita);
+    $('mPill').className = 'pill ' + sum.nivel; $('mPill').textContent = LEVEL[sum.nivel];
+    var fila = sum.aguardando + sum.recontagem;
+    $('mQueue').textContent = nf(fila);
+    $('tabQueue').textContent = fila ? String(fila) : '';
+    $('tab-conferencia').setAttribute('aria-label', 'Conferência' + (fila ? ', ' + plural(fila, 'NF na fila', 'NFs na fila') : ''));
+    renderView();
+  }
+  function renderView() {
+    if (ui.view === 'painel') renderPainel();
+    else if (ui.view === 'recebimentos') renderRecebimentos();
+    else if (ui.view === 'conferencia') renderConf();
+    else renderParams();
+  }
+
+  /* ---------- painel ---------- */
+  function renderPainel() {
+    var p = state.params, lv = sum.nivel;
+    $('hero').className = 'hero card ' + lv;
+    $('hPct').textContent = pct(sum.pctPerfeita);
+    $('hState').className = 'state l-' + lv; $('hState').textContent = LEVEL[lv];
+    $('hBase').textContent = sum.concluidas ? nf(sum.perfeitas) + ' de ' + plural(sum.concluidas, 'NF concluída', 'NFs concluídas') + ' sem nenhuma linha divergente · meta ≥ ' + nf(p.meta, 1) + '%' : 'Meta ≥ ' + nf(p.meta, 1) + '%';
+    $('hAlert').textContent = sum.alerta;
+    $('hActions').hidden = !(sum.concluidas > sum.perfeitas);
+    var low = Math.max(0, Math.floor(Math.min(p.meta - p.faixa - 10, sum.pctPerfeita === null ? 100 : sum.pctPerfeita - 5) / 10) * 10);
+    if (low >= 100) low = 90;
+    var span = 100 - low;
+    var cr = Math.max(0, Math.min(100, p.meta - p.faixa) - low), at = Math.max(0, Math.min(100, p.meta) - Math.max(low, p.meta - p.faixa));
+    var bars = $('meter').children;
+    bars[0].style.width = (cr / span * 100) + '%'; bars[1].style.width = (at / span * 100) + '%'; bars[2].style.width = ((span - cr - at) / span * 100) + '%';
+    $('meterMark').hidden = sum.pctPerfeita === null;
+    $('meterMark').style.left = (Math.max(0, sum.pctPerfeita - low) / span * 100) + '%';
+    $('mMin').textContent = nf(low) + '%';
+    $('mMid').textContent = 'atenção ≥ ' + nf(Math.max(0, p.meta - p.faixa), 1) + '% · ok ≥ ' + nf(p.meta, 1) + '%';
+
+    var corrigidas = sum.linhas - sum.primeiraOk, confirmadas = sum.recontadas - corrigidas;
+    var fila = sum.aguardando + sum.recontagem;
+    var tiles = [
+      ['Acurácia de linhas', pct(sum.acuraciaLinhas), sum.linhas ? nf(sum.conformes) + ' de ' + plural(sum.linhas, 'linha conforme', 'linhas conformes') : 'sem linhas conferidas'],
+      ['Unidades divergentes', sum.pctUnidadesDiv === null ? '—' : nf(sum.pctUnidadesDiv, 2, 2) + '%', nf(sum.unidadesDiv) + ' de ' + nf(sum.esperado) + ' un (falta + sobra + avaria)'],
+      ['Falta + avaria', money(sum.valor), 'Σ (falta + avaria) × custo; sobra não entra'],
+      ['Acurácia da 1ª contagem', pct(sum.acuraciaPrimeira), sum.linhas ? nf(sum.primeiraOk) + ' de ' + nf(sum.linhas) + ' linhas: 1ª contagem = final' : 'sem linhas conferidas'],
+      ['Linhas recontadas', nf(sum.recontadas), nf(corrigidas) + (corrigidas === 1 ? ' corrigida' : ' corrigidas') + ' · ' + nf(confirmadas) + (confirmadas === 1 ? ' confirmada' : ' confirmadas')],
+      ['Fila de conferência', nf(fila), nf(sum.aguardando) + ' aguardando · ' + nf(sum.recontagem) + ' em recontagem', true]
+    ];
+    $('tiles').innerHTML = tiles.map(function (t) {
+      return '<div class="tile card"><span class="tile-label">' + esc(t[0]) + '</span><span class="tile-value">' + esc(t[1]) + '</span><span class="tile-note">' + esc(t[2]) + '</span>' +
+        (t[3] && fila ? '<button class="btn small" type="button" data-act="go-queue">Conferir agora</button>' : '') + '</div>';
+    }).join('');
+
+    var divTotal = C.DIV_TYPES.reduce(function (a, t) { return a + sum.porTipo[t]; }, 0);
+    $('typesBar').innerHTML = divTotal ? C.DIV_TYPES.filter(function (t) { return sum.porTipo[t]; }).map(function (t) {
+      return '<span style="width:' + (sum.porTipo[t] / divTotal * 100) + '%;background:' + TYPE_COLOR[t] + '"></span>';
+    }).join('') : '';
+    $('typesLegend').innerHTML = C.DIV_TYPES.map(function (t) {
+      return '<span class="badge t-' + t + '">' + esc(C.TYPES[t].label) + ' <b>' + nf(sum.porTipo[t]) + '</b></span>';
+    }).join('') + '<span class="badge t-conforme">Conforme <b>' + nf(sum.porTipo.conforme) + '</b></span>';
+
+    // ranking
+    var alertas = ranking.filter(function (g) { return g.alerta; }).length;
+    $('rankSub').textContent = ranking.length ? 'Só NFs concluídas. Alerta quando o fornecedor tem pelo menos ' + plural(p.nfsMinimas, 'NF', 'NFs') + ' e não está OK' + (alertas ? ' · ' + plural(alertas, 'fornecedor em alerta', 'fornecedores em alerta') + '.' : '.') : 'Só NFs concluídas.';
+    if (!ranking.length) {
+      $('rankBody').innerHTML = '<div class="empty"><h3>Nenhum fornecedor para comparar</h3><p>O ranking aparece quando houver NF concluída. Confira uma NF da fila ou restaure o cenário de demonstração.</p><div class="actions"><button class="btn primary" type="button" data-act="go-queue">Abrir fila</button><button class="btn" type="button" data-act="reset">Restaurar cenário inicial</button></div></div>';
+    } else {
+      $('rankBody').innerHTML = '<div class="tbl-wrap"><table class="rt"><caption class="sr-only">Ranking de fornecedores por % de NF perfeita</caption><thead><tr>' +
+        '<th scope="col">Fornecedor</th><th scope="col" class="r">NFs</th><th scope="col" class="r">NF perfeita</th><th scope="col" class="r">Falta</th><th scope="col" class="r">Avaria</th><th scope="col" class="r">Sobra</th><th scope="col" class="r">Não prev.</th><th scope="col">Tipo principal</th><th scope="col" class="r">Falta + avaria</th><th scope="col">Decisão</th></tr></thead><tbody>' +
+        ranking.map(function (g) {
+          var dec = g.alerta ? badge('escalar', 'Escalar fornecedor') : g.nivel === 'ok' ? badge('l-ok', 'OK') : badge('l-' + g.nivel, 'Acompanhar (poucas NFs)');
+          var col = g.nivel === 'ok' ? '#1B7F4B' : g.nivel === 'atencao' ? '#B88700' : '#B3261E';
+          return '<tr' + (g.alerta ? ' class="alert-row"' : '') + '>' +
+            '<td class="head"><button type="button" class="nf-btn" style="font-family:var(--sans)" data-forn="' + esc(g.fornecedor) + '" aria-label="Ver NFs de ' + esc(g.fornecedor) + '">' + esc(g.fornecedor) + '</button></td>' +
+            '<td class="r" data-label="NFs">' + nf(g.nfs) + '</td>' +
+            '<td class="r" data-label="NF perfeita"><span class="pct-cell"><span class="pbar" aria-hidden="true"><span style="width:' + g.pctPerfeita + '%;background:' + col + '"></span></span><b>' + pct(g.pctPerfeita) + '</b></span></td>' +
+            ['falta', 'avaria', 'sobra', 'nao_previsto'].map(function (t) { return '<td class="r d-only" data-label="' + esc(C.TYPES[t].label) + '">' + (g.porTipo[t] ? '<b>' + nf(g.porTipo[t]) + '</b>' : '<span class="muted">0</span>') + '</td>'; }).join('') +
+            '<td class="m-only" data-label="Linhas divergentes">' + esc(['falta', 'avaria', 'sobra', 'nao_previsto'].map(function (t) { return C.TYPES[t].label + ' ' + nf(g.porTipo[t]); }).join(' · ')) + '</td>' +
+            '<td data-label="Tipo principal">' + (g.tipoPrincipal ? tyBadge(g.tipoPrincipal) : '<span class="muted">—</span>') + '</td>' +
+            '<td class="r" data-label="Falta + avaria">' + money(g.valor) + '</td>' +
+            '<td class="full" data-label="Decisão">' + dec + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    // últimas divergências
+    var divs = C.divergences(state.receipts);
+    if (!divs.length) {
+      $('divBody').innerHTML = '<div class="empty"><h3>Nenhuma divergência registrada</h3><p>Quando uma NF concluída tiver falta, sobra, avaria ou item não previsto, a linha aparece aqui.</p></div>';
+    } else {
+      var shown = divs.slice(0, 8);
+      $('divBody').innerHTML = '<div class="tbl-wrap"><table class="rt"><caption class="sr-only">Últimas linhas divergentes</caption><thead><tr>' +
+        '<th scope="col">Data</th><th scope="col">NF</th><th scope="col">Fornecedor</th><th scope="col">SKU</th><th scope="col" class="r">NF × contado</th><th scope="col">Tipo</th><th scope="col">Recontagem</th><th scope="col" class="r">Valor</th></tr></thead><tbody>' +
+        shown.map(function (d) {
+          return '<tr><td data-label="Data">' + esc(C.formatDate(d.data)) + '</td>' +
+            '<td data-label="NF"><button type="button" class="nf-btn" data-open="' + esc(d.id) + '" aria-label="Ver resultado da NF ' + esc(d.nf) + '">' + esc(nfNo(d.nf)) + '</button></td>' +
+            '<td class="full wrap-text" data-label="Fornecedor">' + esc(d.fornecedor) + '</td>' +
+            '<td class="head wrap-text"><span class="mono">' + esc(d.sku) + '</span><span class="sub">' + esc(d.descricao) + '</span></td>' +
+            '<td class="r cnt-cell" data-label="NF × contado">' + nf(d.esperado) + ' × ' + esc(cnt({ boa: d.boa, avaria: d.avaria })) + '</td>' +
+            '<td data-label="Tipo">' + tyBadge(d.resultado) + '</td>' +
+            '<td data-label="Recontagem">' + (d.recontagem === 'corrigida' ? '<span class="tag fix">corrigida</span>' : d.recontagem === 'confirmada' ? '<span class="tag conf">confirmada</span>' : '<span class="muted">—</span>') + '</td>' +
+            '<td class="r" data-label="Valor">' + (d.valor ? money(d.valor) : '<span class="muted">' + money(0) + '</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        (divs.length > shown.length ? '<p class="hint" style="margin-top:8px">Mostrando as ' + shown.length + ' mais recentes de ' + plural(divs.length, 'linha divergente', 'linhas divergentes') + '. O CSV traz todas.</p>' : '');
+    }
+  }
+
+  /* ---------- recebimentos ---------- */
+  function suppliers() {
+    var seen = {}, out = [];
+    state.receipts.forEach(function (r) { var k = C.keyText(r.fornecedor); if (!seen[k]) { seen[k] = true; out.push(r.fornecedor); } });
+    return out.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+  }
+  function filtersActive() { var f = ui.filters; return !!(f.de || f.ate || f.fornecedor || f.status || f.resultado || f.q); }
+  function syncFilters() {
+    var f = ui.filters, list = suppliers();
+    if (f.fornecedor && !list.some(function (s) { return C.keyText(s) === C.keyText(f.fornecedor); })) list.push(f.fornecedor);
+    $('fForn').innerHTML = '<option value="">Todos</option>' + list.map(function (s) { return '<option value="' + esc(s) + '"' + (C.keyText(s) === C.keyText(f.fornecedor) ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
+    $('fStatus').innerHTML = '<option value="">Todos</option>' + C.STATUS_ORDER.map(function (s) {
+      var n = state.receipts.filter(function (r) { return r.status === s; }).length;
+      return '<option value="' + s + '"' + (f.status === s ? ' selected' : '') + '>' + esc(C.STATUS[s].short) + ' (' + n + ')</option>';
+    }).join('');
+    $('fDe').value = f.de; $('fAte').value = f.ate; $('fRes').value = f.resultado;
+    if (document.activeElement !== $('fQ')) $('fQ').value = f.q;
+  }
+  function primaryAction(r) {
+    if (r.status === 'aguardando') return '<button class="btn small primary" type="button" data-open="' + esc(r.id) + '">Conferir</button>';
+    if (r.status === 'recontagem') return '<button class="btn small primary" type="button" data-open="' + esc(r.id) + '">Recontar</button>';
+    return '<button class="btn small" type="button" data-open="' + esc(r.id) + '">Ver resultado</button>';
+  }
+  function renderRecebimentos() {
+    syncFilters();
+    var f = ui.filters;
+    $('dateWarn').textContent = f.de && f.ate && f.de > f.ate ? 'A data inicial está depois da final.' : '';
+    var list = C.filterReceipts(state.receipts, f).sort(C.byDateDesc);
+    $('clearFilters').hidden = !filtersActive();
+    var body = $('recBody'), empty = $('recEmpty');
+    if (!state.receipts.length) {
+      body.innerHTML = ''; $('recWrap').hidden = true; empty.hidden = false;
+      empty.innerHTML = '<h3>Nenhum recebimento cadastrado</h3><p>Cadastre a primeira NF, importe o aviso de recebimento em CSV ou volte ao cenário de demonstração.</p><div class="actions"><button class="btn primary" type="button" data-act="new">Novo recebimento</button><button class="btn" type="button" data-act="import">Importar CSV</button><button class="btn" type="button" data-act="reset">Restaurar cenário inicial</button></div>';
+      $('countLine').textContent = '';
+      return;
+    }
+    if (!list.length) {
+      body.innerHTML = ''; $('recWrap').hidden = true; empty.hidden = false;
+      empty.innerHTML = '<h3>Nenhum recebimento com esses filtros</h3><p>Amplie o período, troque o fornecedor ou limpe a busca.</p><button class="btn" type="button" data-act="clear-filters">Limpar filtros</button>';
+      $('countLine').textContent = '0 de ' + plural(state.receipts.length, 'recebimento', 'recebimentos');
+      return;
+    }
+    empty.hidden = true; $('recWrap').hidden = false;
+    var val = list.reduce(function (a, r) { return a + (r.status === 'concluido' ? C.evaluateReceipt(r).valor : 0); }, 0);
+    $('countLine').textContent = (list.length === state.receipts.length ? plural(list.length, 'recebimento', 'recebimentos') : nf(list.length) + ' de ' + plural(state.receipts.length, 'recebimento', 'recebimentos')) + ' · ' + money(val) + ' em falta + avaria';
+    body.innerHTML = list.map(function (r) {
+      var e = C.evaluateReceipt(r), done = r.status === 'concluido';
+      var res = '<span class="muted">—</span>';
+      if (done) {
+        res = e.perfeita ? badge('r-perfeita', 'Perfeita') : badge('r-divergente', 'Divergente · ' + plural(e.divergentes, 'linha', 'linhas'));
+      } else if (r.status === 'recontagem') {
+        res = '<span class="muted">' + plural(r.linhas.filter(function (l) { return l.recontar; }).length, 'linha a recontar', 'linhas a recontar') + '</span>';
+      }
+      return '<tr>' +
+        '<td class="head"><button type="button" class="nf-btn" data-open="' + esc(r.id) + '" aria-label="Abrir NF ' + esc(r.nf) + '">NF ' + esc(nfNo(r.nf)) + '</button></td>' +
+        '<td class="full wrap-text" data-label="Fornecedor">' + esc(r.fornecedor) + '</td>' +
+        '<td data-label="Data">' + esc(C.formatDate(r.data)) + '</td>' +
+        '<td class="r" data-label="Linhas">' + nf(r.linhas.length) + '</td>' +
+        '<td data-label="Status">' + stBadge(r.status) + '</td>' +
+        '<td class="full" data-label="Resultado">' + res + '</td>' +
+        '<td class="r" data-label="Falta + avaria">' + (done ? (e.valor ? money(e.valor) : '<span class="muted">' + money(0) + '</span>') : '<span class="muted">—</span>') + '</td>' +
+        '<td class="r acts"><div class="row-actions">' + primaryAction(r) + '<button class="btn small ghost danger" type="button" data-del="' + esc(r.id) + '" aria-label="Excluir NF ' + esc(r.nf) + ' de ' + esc(r.fornecedor) + '">Excluir</button></div></td></tr>';
+    }).join('');
+  }
+  function onFilter() {
+    ui.filters.de = $('fDe').value; ui.filters.ate = $('fAte').value; ui.filters.fornecedor = $('fForn').value;
+    ui.filters.status = $('fStatus').value; ui.filters.resultado = $('fRes').value; ui.filters.q = $('fQ').value;
+    renderRecebimentos();
+  }
+  ['fDe', 'fAte', 'fForn', 'fStatus', 'fRes'].forEach(function (id) { $(id).addEventListener('change', onFilter); });
+  $('fQ').addEventListener('input', onFilter);
+
+  /* ---------- conferência ---------- */
+  function draftKey(r) { return r.id + '#' + r.status; }
+  function draft(r) {
+    var k = draftKey(r);
+    if (!ui.drafts[k]) ui.drafts[k] = { counts: {}, extras: [] };
+    return ui.drafts[k];
+  }
+  function renderConf() {
+    var r = ui.current ? find(ui.current) : null;
+    if (!r) { ui.current = null; renderQueue(); return; }
+    if (r.status === 'concluido') renderResult(r);
+    else renderSheet(r);
+  }
+  function renderQueue() {
+    var q = state.receipts.filter(function (r) { return r.status !== 'concluido'; }).sort(function (a, b) {
+      return (a.status === 'recontagem' ? 0 : 1) - (b.status === 'recontagem' ? 0 : 1) || (a.data < b.data ? -1 : a.data > b.data ? 1 : 0) || Number(a.nf) - Number(b.nf);
+    });
+    var done = state.receipts.filter(function (r) { return r.status === 'concluido'; }).sort(C.byDateDesc).slice(0, 4);
+    var h = '<div class="view-head"><div><span class="eyebrow">Folha 3 · Conferência</span><h1 tabindex="-1">Fila de conferência</h1><p>Escolha a NF que está na doca. Recontagens primeiro, depois da mais antiga para a mais nova.</p></div>' +
+      '<div class="actions"><button class="btn" type="button" data-act="new">Novo recebimento</button></div></div>';
+    if (!q.length) {
+      h += '<div class="card empty"><h3>Nenhuma NF na fila</h3><p>Todas as NFs cadastradas já foram conferidas. Cadastre ou importe o próximo aviso de recebimento.</p><div class="actions"><button class="btn primary" type="button" data-act="new">Novo recebimento</button><button class="btn" type="button" data-act="import">Importar CSV</button></div></div>';
+    } else {
+      h += '<div class="queue">' + q.map(function (r) {
+        var rec = r.status === 'recontagem', n = r.linhas.filter(function (l) { return l.recontar; }).length;
+        return '<article class="qcard card' + (rec ? ' rec' : '') + '"><div>' + stBadge(r.status) + '</div>' +
+          '<div class="nfno">NF ' + esc(nfNo(r.nf)) + '</div>' +
+          '<div class="wrap-text"><b>' + esc(r.fornecedor) + '</b></div>' +
+          '<div class="meta">' + esc(C.formatDate(r.data)) + ' · ' + plural(r.linhas.length, 'linha', 'linhas') + (rec ? ' · ' + plural(n, 'a recontar', 'a recontar') : '') + '</div>' +
+          '<button class="btn primary" type="button" data-open="' + esc(r.id) + '">' + (rec ? 'Recontar ' + plural(n, 'linha', 'linhas') : 'Iniciar 1ª contagem') + '</button></article>';
+      }).join('') + '</div>';
+    }
+    if (done.length) {
+      h += '<div class="recent"><h2 style="font-size:16px;margin-bottom:10px">Concluídas recentemente</h2><div class="tbl-wrap"><table class="rt"><caption class="sr-only">Últimas NFs concluídas</caption><thead><tr><th scope="col">NF</th><th scope="col">Fornecedor</th><th scope="col">Data</th><th scope="col">Resultado</th><th scope="col" class="r"><span class="sr-only">Ações</span></th></tr></thead><tbody>' +
+        done.map(function (r) {
+          var e = C.evaluateReceipt(r);
+          return '<tr><td class="head"><span class="mono" style="font-weight:600">NF ' + esc(nfNo(r.nf)) + '</span></td><td class="full wrap-text" data-label="Fornecedor">' + esc(r.fornecedor) + '</td><td data-label="Data">' + esc(C.formatDate(r.data)) + '</td>' +
+            '<td data-label="Resultado">' + (e.perfeita ? badge('r-perfeita', 'Perfeita') : badge('r-divergente', 'Divergente')) + '</td>' +
+            '<td class="r acts"><button class="btn small" type="button" data-open="' + esc(r.id) + '">Ver resultado</button></td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    }
+    $('confBody').innerHTML = h;
+  }
+
+  function qtyInput(id, label, value) {
+    return '<input class="qty" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="' + id + '" value="' + esc(value || '') + '" placeholder="contar" aria-label="' + esc(label) + '" aria-describedby="' + id + '-e"><span class="err" id="' + id + '-e" style="color:var(--bad);font-size:12.5px"></span>';
+  }
+  function renderSheet(r) {
+    var rec = r.status === 'recontagem', d = draft(r);
+    var idx = []; r.linhas.forEach(function (l, i) { if (!rec || l.recontar) idx.push(i); });
+    var tol = rec ? r.tolerancia : state.params.tolerancia;
+    var h = '<div class="view-head"><div><span class="eyebrow">Folha 3 · Conferência</span><h1 tabindex="-1">' + (rec ? 'Recontagem cega' : '1ª contagem cega') + '</h1><p>' +
+      (rec ? 'Reconte só as linhas abaixo. A 2ª contagem prevalece sobre a 1ª.' : 'Conte o que chegou fisicamente, separando o que está bom do que está avariado.') + '</p></div>' +
+      '<div class="actions"><button class="btn" type="button" data-act="queue">Voltar à fila</button></div></div>';
+    h += '<div class="sheet"><div class="sheet-head"><div><span class="eyebrow">Folha de conferência cega · ' + (rec ? '2ª contagem' : '1ª contagem') + '</span>' +
+      '<h2>NF ' + esc(nfNo(r.nf)) + '</h2><dl class="sheet-meta"><div><dt>Fornecedor</dt><dd>' + esc(r.fornecedor) + '</dd></div><div><dt>Data da NF</dt><dd>' + esc(C.formatDate(r.data)) + '</dd></div>' +
+      '<div><dt>' + (rec ? 'Linhas a recontar' : 'Linhas') + '</dt><dd>' + nf(idx.length) + (rec ? ' de ' + nf(r.linhas.length) : '') + '</dd></div><div><dt>Tolerância</dt><dd>' + nf(tol, 1) + '% por linha</dd></div></dl></div>' +
+      '<span class="blind"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9c2-3 4.4-4.5 7-4.5S14 6 16 9c-2 3-4.4 4.5-7 4.5S4 12 2 9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9" r="2.2" fill="currentColor"/><path d="M3 15L15 3" stroke="#29B6F6" stroke-width="2" stroke-linecap="round"/></svg>Quantidade da NF escondida</span></div>';
+    h += '<div class="sheet-body">';
+    if (rec) {
+      h += '<div class="notice warn" role="note"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l7.5 13h-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7v4m0 2.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p><strong>A 1ª contagem divergiu em ' + plural(idx.length, 'linha', 'linhas') + ' de ' + nf(r.linhas.length) + '.</strong> Reconte sem olhar a contagem anterior: se a 2ª repetir a 1ª, a divergência está confirmada; se bater com a NF, a 1ª estava errada.</p></div>';
+    } else {
+      h += '<div class="notice info" role="note"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8v5m0-7.5v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p>Preencha <strong>boa</strong> e <strong>avariada</strong> em todas as linhas. Campo em branco não vale zero: se não chegou nada, digite <strong>0</strong>. Chegou um produto que não está na lista? Use <em>item não previsto</em>.</p></div>';
+    }
+    h += '<div id="countErr" class="notice err" role="alert" hidden></div><form id="countForm" novalidate>';
+    h += '<div class="tbl-wrap"><table class="rt count"><caption class="sr-only">Linhas para contar, sem a quantidade da NF</caption><thead><tr><th scope="col">#</th><th scope="col">SKU</th><th scope="col">Descrição</th><th scope="col">Boa</th><th scope="col">Avariada</th></tr></thead><tbody>' +
+      idx.map(function (i, k) {
+        var l = r.linhas[i], v = d.counts[i] || {};
+        return '<tr><td class="c-n">' + String(k + 1).padStart(2, '0') + '</td>' +
+          '<td class="head c-sku"><span class="mono">' + esc(l.sku) + '</span>' + (l.naoPrevisto ? ' <span class="tag">não previsto</span>' : '') + '<span class="sub" style="font-family:var(--sans);font-weight:400" data-desc-m>' + esc(l.descricao) + '</span></td>' +
+          '<td class="desc-d wrap-text">' + esc(l.descricao) + '</td>' +
+          '<td class="c-in" data-label="Boa">' + qtyInput('l' + i + '-boa', 'Quantidade boa de ' + l.sku, v.boa) + '</td>' +
+          '<td class="c-in" data-label="Avariada">' + qtyInput('l' + i + '-avaria', 'Quantidade avariada de ' + l.sku, v.avaria) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    if (!rec) {
+      h += '<div class="extras" id="extras"></div>';
+    }
+    h += '<div class="sheet-foot"><span class="progress" id="progress" aria-live="polite"></span><div class="actions"><button class="btn" type="button" data-act="queue">Voltar à fila</button><button class="btn primary" type="submit">' + (rec ? 'Finalizar recontagem' : 'Finalizar 1ª contagem') + '</button></div></div>';
+    h += '</form></div></div>';
+    $('confBody').innerHTML = h;
+    if (!rec) renderExtras(r);
+    updateProgress(r);
+  }
+  function renderExtras(r) {
+    var d = draft(r), box = $('extras');
+    if (!box) return;
+    var h = '<div class="extras-head"><div><h3>Itens não previstos</h3><p>Produto que chegou e não está na lista acima. Vai para recontagem e para a ocorrência.</p></div>' +
+      '<button class="btn small" type="button" data-act="add-extra"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Adicionar item não previsto</button></div>';
+    h += d.extras.map(function (x, j) {
+      var p = 'x' + j + '-';
+      return '<div class="xrow" data-x="' + j + '">' +
+        '<div class="field x-sku"><label for="' + p + 'sku">SKU *</label><input type="text" id="' + p + 'sku" value="' + esc(x.sku) + '" autocomplete="off" style="text-transform:uppercase;font-family:var(--mono)" aria-describedby="' + p + 'sku-e"><span class="err" id="' + p + 'sku-e"></span></div>' +
+        '<div class="field x-desc"><label for="' + p + 'descricao">Descrição</label><input type="text" id="' + p + 'descricao" value="' + esc(x.descricao) + '" autocomplete="off" aria-describedby="' + p + 'descricao-e"><span class="err" id="' + p + 'descricao-e"></span></div>' +
+        '<div class="field"><label for="' + p + 'boa">Boa *</label>' + qtyInput(p + 'boa', 'Quantidade boa do item não previsto ' + (j + 1), x.boa).replace(' aria-label="Quantidade boa do item não previsto ' + (j + 1) + '"', '') + '</div>' +
+        '<div class="field"><label for="' + p + 'avaria">Avariada *</label>' + qtyInput(p + 'avaria', 'x', x.avaria).replace(' aria-label="x"', '') + '</div>' +
+        '<div class="x-del" style="padding-top:24px"><button class="btn small ghost danger" type="button" data-del-extra="' + j + '" aria-label="Remover item não previsto ' + (j + 1) + '">Remover</button></div></div>';
+    }).join('');
+    box.innerHTML = h;
+  }
+  function updateProgress(r) {
+    var form = $('countForm'); if (!form) return;
+    var ins = form.querySelectorAll('input.qty'), filled = 0;
+    ins.forEach(function (i) { if (i.value.trim() !== '') filled++; });
+    $('progress').textContent = filled + ' de ' + ins.length + ' campos preenchidos';
+  }
+  function readCount(r) {
+    var rec = r.status === 'recontagem', counts = {}, extras = [];
+    r.linhas.forEach(function (l, i) {
+      if (rec && !l.recontar) return;
+      var b = $('l' + i + '-boa'), a = $('l' + i + '-avaria');
+      counts[i] = { boa: b ? b.value : '', avaria: a ? a.value : '' };
+    });
+    if (!rec) draft(r).extras.forEach(function (x, j) {
+      extras.push({ sku: $('x' + j + '-sku').value, descricao: $('x' + j + '-descricao').value, boa: $('x' + j + '-boa').value, avaria: $('x' + j + '-avaria').value });
+    });
+    return { counts: counts, extras: extras };
+  }
+  function clearFieldErrors(scope) {
+    scope.querySelectorAll('[aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    scope.querySelectorAll('.err').forEach(function (el) { el.textContent = ''; });
+  }
+  function showErrors(boxId, errors, prefix, scope) {
+    clearFieldErrors(scope);
+    var first = null;
+    errors.forEach(function (er) {
+      var el = $(prefix + er.field), msg = $(prefix + er.field + '-e');
+      if (el) { el.setAttribute('aria-invalid', 'true'); if (!first) first = el; }
+      if (msg && !msg.textContent) msg.textContent = er.message.replace(/^Quantidade (boa|avariada) de [^:]+: /, '').replace(/^campo em branco/, 'Em branco');
+    });
+    var box = $(boxId);
+    var shown = errors.slice(0, 6);
+    box.innerHTML = '<div><p><strong>' + plural(errors.length, 'campo precisa', 'campos precisam') + ' de ajuste.</strong></p><ul>' + shown.map(function (e) { return '<li>' + esc(e.message) + '</li>'; }).join('') +
+      (errors.length > shown.length ? '<li>e mais ' + (errors.length - shown.length) + '.</li>' : '') + '</ul></div>';
+    box.hidden = false;
+    if (first) first.focus(); else box.scrollIntoView({ block: 'center' });
+  }
+  $('confBody').addEventListener('input', function (e) {
+    var r = ui.current ? find(ui.current) : null;
+    if (!r || r.status === 'concluido') return;
+    var t = e.target, d = draft(r), m;
+    if ((m = /^l(\d+)-(boa|avaria)$/.exec(t.id))) { (d.counts[m[1]] = d.counts[m[1]] || {})[m[2]] = t.value; }
+    else if ((m = /^x(\d+)-(sku|descricao|boa|avaria)$/.exec(t.id))) { if (d.extras[m[1]]) d.extras[m[1]][m[2]] = t.value; }
+    if (t.getAttribute('aria-invalid') === 'true') { t.removeAttribute('aria-invalid'); var er = $(t.id + '-e'); if (er) er.textContent = ''; }
+    updateProgress(r);
+  });
+  $('confBody').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches('#countForm input')) return;
+    e.preventDefault();
+    var ins = Array.prototype.slice.call($('countForm').querySelectorAll('input'));
+    var i = ins.indexOf(e.target);
+    if (i >= 0 && i < ins.length - 1) ins[i + 1].focus();
+  });
+  $('confBody').addEventListener('submit', function (e) {
+    if (e.target.id !== 'countForm') return;
+    e.preventDefault();
+    var r = find(ui.current); if (!r) return;
+    var rec = r.status === 'recontagem';
+    var input = readCount(r);
+    var res = rec ? store.recount(r.id, input) : store.firstCount(r.id, input);
+    if (!res.ok) { showErrors('countErr', res.errors, '', $('countForm')); return; }
+    delete ui.drafts[draftKey(r)];
+    state = store.get();
+    render();
+    var nr = find(r.id);
+    $('paper').scrollIntoView({ block: 'start' });
+    if (nr.status === 'recontagem') {
+      say('warn', '<strong>' + plural(res.recount.length, 'linha divergiu', 'linhas divergiram') + ' na 1ª contagem.</strong> A NF foi para recontagem: reconte só ' + (res.recount.length === 1 ? 'essa linha' : 'essas linhas') + ', ainda sem ver a quantidade da NF.');
+      var first = $('confBody').querySelector('input.qty'); if (first) first.focus();
+    } else {
+      var ev = C.evaluateReceipt(nr);
+      var extra = res.removed && res.removed.length ? ' Item não previsto zerado na recontagem saiu da NF: ' + esc(res.removed.join(', ')) + '.' : '';
+      say(ev.perfeita ? 'good' : 'err', (ev.perfeita ? '<strong>NF ' + esc(nfNo(nr.nf)) + ' concluída sem divergência.</strong>' : '<strong>NF ' + esc(nfNo(nr.nf)) + ' concluída com ' + plural(ev.divergentes, 'linha divergente', 'linhas divergentes') + '.</strong>') + extra);
+      var h = $('confBody').querySelector('h1'); if (h) h.focus({ preventScroll: true });
+    }
+  });
+
+  function renderResult(r) {
+    var e = C.evaluateReceipt(r);
+    var g = ranking.filter(function (x) { return C.keyText(x.fornecedor) === C.keyText(r.fornecedor); })[0];
+    var types = C.DIV_TYPES.filter(function (t) { return e.porTipo[t]; }).map(function (t) { return nf(e.porTipo[t]) + ' ' + C.TYPES[t].label.toLowerCase(); });
+    var h = '<div class="view-head"><div><span class="eyebrow">Folha 3 · Resultado da conferência</span><h1 tabindex="-1">NF ' + esc(nfNo(r.nf)) + ' · NF × contado</h1><p class="wrap-text">' + esc(r.fornecedor) + ' · ' + esc(C.formatDate(r.data)) + ' · tolerância aplicada: ' + nf(r.tolerancia, 1) + '% por linha</p></div>' +
+      '<div class="actions"><button class="btn" type="button" data-act="queue">Voltar à fila</button><button class="btn" type="button" data-act="go-list">Ver recebimentos</button></div></div>';
+    h += '<div class="verdict ' + (e.perfeita ? 'ok' : 'bad') + '">';
+    if (e.perfeita) {
+      h += '<h2>NF perfeita: pode aceitar a NF</h2><p>' + plural(e.linhas.length, 'linha conferida', 'linhas conferidas') + ', todas conformes' + (e.recontadas ? ' (' + plural(e.recontadas, 'linha recontada', 'linhas recontadas') + ': a 1ª contagem estava errada e a 2ª bateu com a NF)' : '') + '.</p>';
+    } else {
+      h += '<h2>NF divergente: abrir ocorrência com o fornecedor</h2><p>' + nf(e.divergentes) + ' de ' + plural(e.linhas.length, 'linha', 'linhas') + ' divergentes (' + esc(types.join(', ')) + ') · ' +
+        nf(e.falta) + ' un em falta, ' + nf(e.avaria) + ' avariadas, ' + nf(e.sobra) + ' em sobra · <strong>' + money(e.valor) + '</strong> em falta + avaria para a nota de débito.</p>' +
+        '<div class="actions"><button class="btn primary" type="button" data-act="export-one" data-id="' + esc(r.id) + '">Exportar divergências desta NF (CSV)</button></div>';
+    }
+    if (g && g.alerta) {
+      h += '<div class="escalate"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex:none;color:#B3261E"><path d="M9 2l7.5 13h-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7v4m0 2.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p><strong>Fornecedor em alerta:</strong> ' + esc(g.fornecedor) + ' tem ' + pct(g.pctPerfeita) + ' de NF perfeita em ' + plural(g.nfs, 'NF concluída', 'NFs concluídas') + (g.tipoPrincipal ? ', principalmente ' + esc(C.TYPES[g.tipoPrincipal].label.toLowerCase()) : '') + '. Escale o fornecedor.</p></div>';
+    }
+    h += '</div>';
+    h += '<div class="tbl-wrap" style="margin-top:16px"><table class="rt rt2"><caption class="sr-only">Comparação da quantidade da NF com o contado, linha a linha</caption><thead><tr>' +
+      '<th scope="col">SKU</th><th scope="col" class="r">Qtd NF</th><th scope="col" class="r">1ª contagem</th><th scope="col" class="r">2ª contagem</th><th scope="col" class="r">Boa</th><th scope="col" class="r">Avariada</th><th scope="col" class="r">Falta</th><th scope="col" class="r">Sobra</th><th scope="col">Resultado</th><th scope="col" class="r">Valor</th></tr></thead><tbody>' +
+      e.linhas.map(function (l) {
+        var d = function (n) { return '<span class="diff' + (n ? '' : ' zero') + '">' + nf(n) + '</span>'; };
+        return '<tr><td class="head wrap-text"><span class="mono" style="font-weight:600">' + esc(l.sku) + '</span><span class="sub">' + esc(l.descricao) + '</span></td>' +
+          '<td class="r" data-label="Qtd NF"><span class="mono">' + nf(l.esperado) + '</span></td>' +
+          '<td class="r cnt-cell full" data-label="1ª contagem">' + esc(cnt(l.c1)) + '</td>' +
+          '<td class="r cnt-cell full" data-label="2ª contagem">' + (l.c2 ? '<span>' + esc(cnt(l.c2)) + ' <span class="tag ' + (l.recontagem === 'corrigida' ? 'fix' : 'conf') + '">' + esc(l.recontagem) + '</span></span>' : '<span class="muted">—</span>') + '</td>' +
+          '<td class="r" data-label="Boa"><span class="mono">' + nf(l.boa) + '</span></td>' +
+          '<td class="r" data-label="Avariada">' + d(l.avaria) + '</td>' +
+          '<td class="r" data-label="Falta">' + d(l.falta) + '</td>' +
+          '<td class="r" data-label="Sobra">' + d(l.sobra) + '</td>' +
+          '<td class="full" data-label="Resultado">' + tyBadge(l.resultado) + '</td>' +
+          '<td class="r full" data-label="Valor">' + (l.valor ? money(l.valor) : '<span class="muted">—</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    h += '<p class="hint" style="margin-top:10px">Falta = máx(0, NF − boa − avariada); sobra = máx(0, boa + avariada − NF); valor = (falta + avaria) × custo unitário. Contagem que prevalece: a 2ª, quando houve recontagem.</p>';
+    $('confBody').innerHTML = h;
+  }
+
+  function openReceipt(id) {
+    ui.current = id;
+    show('conferencia', true);
+  }
+
+  /* ---------- novo recebimento ---------- */
+  function blankLine() { return { sku: '', descricao: '', esperado: '', custo: '' }; }
+  function renderNfLines() {
+    $('nfLines').innerHTML = ui.nfLines.map(function (l, i) {
+      var p = 'n-l' + i + '-';
+      function fld(key, label, extra, cls) {
+        return '<div class="field ' + (cls || '') + '"><label class="lbl-m" for="' + p + key + '">' + label + '</label><input type="text" id="' + p + key + '" data-line="' + i + '" data-key="' + key + '" value="' + esc(l[key]) + '" autocomplete="off" aria-label="' + label + ' da linha ' + (i + 1) + '" aria-describedby="' + p + key + '-e"' + (extra || '') + '><span class="err" id="' + p + key + '-e"></span></div>';
+      }
+      return '<div class="lrow"><span class="ln">' + String(i + 1).padStart(2, '0') + '</span>' +
+        fld('sku', 'SKU', ' style="text-transform:uppercase;font-family:var(--mono)"', 'f-sku') + fld('descricao', 'Descrição', '', 'f-desc') +
+        fld('esperado', 'Qtd da NF', ' inputmode="numeric" style="text-align:right;font-family:var(--mono)"') + fld('custo', 'Custo unit. (R$)', ' inputmode="decimal" style="text-align:right;font-family:var(--mono)"') +
+        '<button class="btn ghost small danger" type="button" data-del-line="' + i + '" aria-label="Remover linha ' + (i + 1) + '"' + (ui.nfLines.length === 1 ? ' disabled' : '') + '>✕</button></div>';
+    }).join('');
+    nfPreview();
+  }
+  function readNf() {
+    return { nf: $('n-nf').value, fornecedor: $('n-fornecedor').value, data: $('n-data').value, linhas: ui.nfLines };
+  }
+  function nfPreview() {
+    var n = 0, q = 0, v = 0;
+    ui.nfLines.forEach(function (l) {
+      var e = C.parseQty(l.esperado), c = C.parseNumber(l.custo);
+      if (l.sku.trim()) n++;
+      if (e.ok) { q += e.value; if (!isNaN(c) && c > 0) v += e.value * c; }
+    });
+    $('nfPreview').textContent = plural(n, 'linha', 'linhas') + ' · ' + nf(q) + ' un · ' + money(v);
+  }
+  function nfValidateTouched() {
+    var v = C.validateReceipt(readNf(), state.receipts.map(function (r) { return r.id; }));
+    if (!v.errors.some(function (x) { return x.field === 'linhas'; })) $('n-linhas-e').textContent = '';
+    var form = $('nfForm');
+    form.querySelectorAll('input').forEach(function (el) {
+      if (!ui.nfTouched[el.id]) return;
+      var f = el.id.replace(/^n-/, ''), er = v.errors.filter(function (x) { return x.field === f; })[0];
+      var msg = $(el.id + '-e');
+      if (er) { el.setAttribute('aria-invalid', 'true'); if (msg) msg.textContent = er.message; }
+      else { el.removeAttribute('aria-invalid'); if (msg) msg.textContent = ''; }
+    });
+  }
+  function openNew() {
+    ui.nfLines = [blankLine(), blankLine()]; ui.nfTouched = {};
+    $('n-nf').value = ''; $('n-fornecedor').value = ''; $('n-data').value = C.formatDate(HOJE);
+    $('fornList').innerHTML = suppliers().map(function (s) { return '<option value="' + esc(s) + '"></option>'; }).join('');
+    clearFieldErrors($('nfForm')); $('nfErr').hidden = true; $('n-linhas-e').textContent = '';
+    renderNfLines();
+    $('nfDialog').showModal();
+    $('n-nf').focus();
+  }
+  $('nfLines').addEventListener('input', function (e) {
+    var t = e.target; if (!t.dataset.key) return;
+    ui.nfLines[+t.dataset.line][t.dataset.key] = t.value;
+    nfPreview();
+    if (ui.nfTouched[t.id]) nfValidateTouched();
+  });
+  $('nfForm').addEventListener('focusout', function (e) {
+    if (e.target.tagName !== 'INPUT') return;
+    var t = e.target;
+    if (t.value.trim() !== '' || ui.nfTouched[t.id] || /^n-(nf|fornecedor|data)$/.test(t.id)) { ui.nfTouched[t.id] = true; nfValidateTouched(); }
+  });
+  ['n-nf', 'n-fornecedor', 'n-data'].forEach(function (id) { $(id).addEventListener('input', function () { if (ui.nfTouched[id]) nfValidateTouched(); }); });
+  $('addLine').addEventListener('click', function () {
+    ui.nfLines.push(blankLine()); renderNfLines(); nfValidateTouched();
+    $('n-l' + (ui.nfLines.length - 1) + '-sku').focus();
+  });
+  $('nfLines').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del-line]'); if (!b) return;
+    ui.nfLines.splice(+b.dataset.delLine, 1);
+    var t = {}; Object.keys(ui.nfTouched).forEach(function (k) { if (!/^n-l\d/.test(k)) t[k] = true; }); ui.nfTouched = t;
+    renderNfLines(); nfValidateTouched();
+    var next = $('n-l' + Math.min(+b.dataset.delLine, ui.nfLines.length - 1) + '-sku'); if (next) next.focus();
+  });
+  $('nfForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var res = store.add(readNf());
+    if (!res.ok) {
+      $('nfForm').querySelectorAll('input').forEach(function (el) { ui.nfTouched[el.id] = true; });
+      showErrors('nfErr', res.errors, 'n-', $('nfForm'));
+      var le = res.errors.filter(function (x) { return x.field === 'linhas'; })[0];
+      $('n-linhas-e').textContent = le ? le.message : '';
+      return;
+    }
+    $('nfDialog').close();
+    state = store.get(); render();
+    say('good', '<strong>NF ' + esc(nfNo(res.value.nf)) + '</strong> de ' + esc(res.value.fornecedor) + ' cadastrada com ' + plural(res.value.linhas.length, 'linha', 'linhas') + '. Está na fila de conferência.<div class="actions"><button class="btn small primary" type="button" data-open="' + esc(res.value.id) + '">Conferir agora</button></div>', true);
+  });
+  document.querySelectorAll('#nfDialog [data-close]').forEach(function (b) { b.addEventListener('click', function () { $('nfDialog').close(); }); });
+
+  /* ---------- parâmetros ---------- */
+  var PARAM_KEYS = ['meta', 'faixa', 'tolerancia', 'nfsMinimas'];
+  function renderParams() {
+    PARAM_KEYS.forEach(function (k) {
+      var el = $('p-' + k);
+      if (document.activeElement !== el) { el.value = nf(state.params[k], 2); el.removeAttribute('aria-invalid'); $('p-' + k + '-e').textContent = ''; }
+    });
+  }
+  $('paramsForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var raw = {}; PARAM_KEYS.forEach(function (k) { raw[k] = $('p-' + k).value; });
+    var v = store.setParams(raw);
+    if (!v.ok) { showErrors('paramsErr', v.errors, 'p-', $('paramsForm')); return; }
+    $('paramsErr').hidden = true;
+    clearFieldErrors($('paramsForm'));
+    state = store.get();
+    PARAM_KEYS.forEach(function (k) { $('p-' + k).blur(); });
+    render();
+    say('good', 'Parâmetros salvos. NF perfeita: <strong>' + esc(pct(sum.pctPerfeita)) + '</strong> (' + esc(LEVEL[sum.nivel]) + ') · ' + plural(ranking.filter(function (g) { return g.alerta; }).length, 'fornecedor em alerta', 'fornecedores em alerta') + '.');
+  });
+  $('paramsDefault').addEventListener('click', function () {
+    store.setParams(C.DEFAULT_PARAMS); state = store.get(); $('paramsErr').hidden = true; render();
+    say('good', 'Parâmetros voltaram aos padrões: meta 95%, faixa 5 p.p., tolerância 0%, 3 NFs mínimas.');
+  });
+
+  /* ---------- confirmação ---------- */
+  var cfAction = null;
+  function confirmAction(title, text, yes, fn) {
+    $('cfTitle').textContent = title; $('cfText').textContent = text; $('cfYes').textContent = yes;
+    cfAction = fn; $('confirmDialog').showModal(); $('cfNo').focus();
+  }
+  $('cfNo').addEventListener('click', function () { $('confirmDialog').close(); });
+  $('cfYes').addEventListener('click', function () { $('confirmDialog').close(); var f = cfAction; cfAction = null; if (f) f(); });
+
+  /* ---------- arquivos ---------- */
+  function download(name, text) {
+    var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function errList(errors) {
+    if (!errors.length) return '';
+    var shown = errors.slice(0, 8);
+    return '<ul>' + shown.map(function (e) { return '<li>Linha ' + e.line + ': ' + esc(e.message) + '</li>'; }).join('') + (errors.length > shown.length ? '<li>e mais ' + (errors.length - shown.length) + ' linhas com erro.</li>' : '') + '</ul>';
+  }
+  $('fileCsv').addEventListener('change', function () {
+    var input = this, f = input.files && input.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      input.value = '';
+      var r = C.importReceipts(String(fr.result), state.receipts.map(function (x) { return x.id; }));
+      if (!r.receipts.length) { say('err', '<p><strong>Nenhuma NF importada de ' + esc(f.name) + '.</strong></p>' + errList(r.errors), true); return; }
+      var res = store.import(r.receipts);
+      state = store.get(); ui.filters.status = 'aguardando'; render();
+      var lines = r.receipts.reduce(function (a, x) { return a + x.linhas.length; }, 0);
+      say(r.errors.length ? 'warn' : 'good', '<p><strong>' + plural(res.added, 'NF importada', 'NFs importadas') + ' de ' + esc(f.name) + '</strong> (' + plural(lines, 'linha', 'linhas') + '), na fila como aguardando.' +
+        (r.rejected.length ? ' ' + plural(r.rejected.length, 'NF ficou de fora', 'NFs ficaram de fora') + ':' : '') + '</p>' + errList(r.errors), r.errors.length > 0);
+    };
+    fr.onerror = function () { input.value = ''; say('err', 'Não foi possível ler o arquivo ' + esc(f.name) + '.', true); };
+    fr.readAsText(f, 'utf-8');
+  });
+
+  /* ---------- ações ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act],[data-open],[data-del],[data-forn],[data-del-extra],[data-view-link]');
+    if (!t) return;
+    if (t.dataset.viewLink) { e.preventDefault(); show(t.dataset.viewLink, true); return; }
+    if (t.dataset.open) { $('toast').hidden = true; openReceipt(t.dataset.open); return; }
+    if (t.dataset.forn) { ui.filters = { de: '', ate: '', fornecedor: t.dataset.forn, status: '', resultado: '', q: '' }; show('recebimentos', true); return; }
+    if (t.dataset.delExtra !== undefined) {
+      var r0 = find(ui.current); if (!r0) return;
+      readIntoDraft(r0); draft(r0).extras.splice(+t.dataset.delExtra, 1); renderExtras(r0); updateProgress(r0); return;
+    }
+    if (t.dataset.del) {
+      var r = find(t.dataset.del); if (!r) return;
+      confirmAction('Excluir a NF ' + nfNo(r.nf) + '?', 'A NF de ' + r.fornecedor + ' sai da lista, do indicador e do ranking' + (r.status !== 'aguardando' ? ', junto com a contagem já feita' : '') + '. Não dá para desfazer.', 'Excluir NF', function () {
+        store.remove(r.id); if (ui.current === r.id) ui.current = null; state = store.get(); render();
+        say('good', 'NF <strong>' + esc(nfNo(r.nf)) + '</strong> de ' + esc(r.fornecedor) + ' excluída.');
+      });
+      return;
+    }
+    switch (t.dataset.act) {
+      case 'new': openNew(); break;
+      case 'import': $('fileCsv').click(); break;
+      case 'template': download('modelo-aviso-recebimento.csv', C.templateCSV()); say('good', 'Modelo baixado: modelo-aviso-recebimento.csv'); break;
+      case 'go-queue': ui.current = null; show('conferencia', true); break;
+      case 'queue': ui.current = null; show('conferencia', true); break;
+      case 'go-list': show('recebimentos', true); break;
+      case 'go-divergentes': ui.filters = { de: '', ate: '', fornecedor: '', status: '', resultado: 'divergente', q: '' }; show('recebimentos', true); break;
+      case 'clear-filters': ui.filters = { de: '', ate: '', fornecedor: '', status: '', resultado: '', q: '' }; $('fQ').value = ''; renderRecebimentos(); break;
+      case 'add-extra':
+        var rx = find(ui.current); if (!rx) break;
+        readIntoDraft(rx); draft(rx).extras.push({ sku: '', descricao: '', boa: '', avaria: '0' }); renderExtras(rx); updateProgress(rx);
+        $('x' + (draft(rx).extras.length - 1) + '-sku').focus(); break;
+      case 'export-div':
+        var nd = C.divergences(state.receipts).length;
+        if (!nd) { say('warn', 'Nenhuma linha divergente em NF concluída para exportar.'); break; }
+        download('divergencias-' + HOJE + '.csv', C.exportDivergences(state.receipts));
+        say('good', 'Divergências exportadas: <strong>' + plural(nd, 'linha', 'linhas') + '</strong>, ' + esc(money(sum.valor)) + ' em falta + avaria.'); break;
+      case 'export-one':
+        var ro = find(t.dataset.id); if (!ro) break;
+        download('divergencias-nf-' + ro.nf + '.csv', C.exportDivergences([ro]));
+        say('good', 'Divergências da NF <strong>' + esc(nfNo(ro.nf)) + '</strong> exportadas.'); break;
+      case 'export-list':
+        if (!state.receipts.length) { say('warn', 'Não há recebimentos para exportar.'); break; }
+        var lst = C.filterReceipts(state.receipts, ui.filters);
+        if (!lst.length) { say('warn', 'Nenhum recebimento com os filtros atuais.'); break; }
+        download('recebimentos-' + HOJE + '.csv', C.exportReceipts(lst));
+        say('good', 'Lista exportada: ' + plural(lst.length, 'recebimento', 'recebimentos') + (filtersActive() ? ' (com os filtros atuais).' : '.')); break;
+      case 'export-ranking':
+        if (!ranking.length) { say('warn', 'O ranking está vazio: nenhuma NF concluída.'); break; }
+        download('ranking-fornecedores-' + HOJE + '.csv', C.exportRanking(ranking)); say('good', 'Ranking exportado: ' + plural(ranking.length, 'fornecedor', 'fornecedores') + '.'); break;
+      case 'reset':
+        confirmAction('Restaurar cenário inicial?', 'Os recebimentos e parâmetros atuais serão trocados pelos 36 recebimentos fictícios e pelos padrões.', 'Restaurar', function () {
+          state = store.reset(); ui.current = null; ui.drafts = {}; ui.filters = { de: '', ate: '', fornecedor: '', status: '', resultado: '', q: '' }; $('fQ').value = ''; render();
+          say('good', 'Cenário inicial restaurado: 36 recebimentos fictícios de 6 fornecedores.');
+        }); break;
+      case 'clear':
+        confirmAction('Apagar todos os recebimentos?', 'Os ' + state.receipts.length + ' recebimentos e as contagens serão apagados deste navegador. Os parâmetros continuam.', 'Apagar todos', function () {
+          state = store.clear(); ui.current = null; ui.drafts = {}; render(); say('good', 'Todos os recebimentos foram apagados.');
+        }); break;
+    }
+  });
+  function readIntoDraft(r) {
+    var d = draft(r);
+    d.extras.forEach(function (x, j) { ['sku', 'descricao', 'boa', 'avaria'].forEach(function (k) { var el = $('x' + j + '-' + k); if (el) x[k] = el.value; }); });
+  }
+
+  /* ---------- início ---------- */
+  var start = (location.hash || '').replace('#', '');
+  render();
+  show(VIEWS.indexOf(start) >= 0 ? start : 'painel', false);
+})();
+</script>
+</body>
+</html>
