@@ -29,6 +29,7 @@ Sistemas para dores do dia a dia da operação. O [código](apps/README.md) de t
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="projetos/conferencia-cega/README.md"><img src="assets/conferencia-cega/desktop.webp" alt="Conferência Cega"/></a><br/><b><a href="projetos/conferencia-cega/README.md">Conferência Cega</a></b><br/><sub>Recebimento às cegas, recontagem e NF perfeita por fornecedor</sub></td>
+<td width="50%" valign="top"><a href="projetos/cubagem-carga/README.md"><img src="assets/cubagem-carga/desktop.webp" alt="Cubagem e Ocupação de Carga"/></a><br/><b><a href="projetos/cubagem-carga/README.md">Cubagem e Ocupação de Carga</a></b><br/><sub>Veículo sugerido por carga e custo do espaço vazio</sub></td>
 </tr>
 </table>
 
@@ -82,6 +83,7 @@ Todos compartilham o mesmo núcleo de contas, cobrança e e-mail. [Ver a arquite
 | [OTIF de Entregas](projetos/otif-entregas/README.md) | Transporte · Nível de serviço | [código](apps/otif-entregas/) |
 | [Ponto de Pedido](projetos/ponto-de-pedido/README.md) | Suprimentos · Estoque e reposição | [código](apps/ponto-de-pedido/) |
 | [Conferência Cega](projetos/conferencia-cega/README.md) | Armazenagem · Recebimento | [código](apps/conferencia-cega/) |
+| [Cubagem e Ocupação de Carga](projetos/cubagem-carga/README.md) | Transporte · Expedição | [código](apps/cubagem-carga/) |
 | [WMS 3D](projetos/wms-3d/README.md) | Armazenagem · Inventário · 3D | repositório privado |
 | [LLD Works](projetos/lld-works-plataforma/README.md) | SaaS · Plataforma | [produtos.lldworks.com.br](https://produtos.lldworks.com.br/) |
 | [AgentWorks](projetos/agentworks/README.md) | SaaS · IA · WhatsApp | [agentworks.lldworks.com.br](https://agentworks.lldworks.com.br/) |
